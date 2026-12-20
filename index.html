@@ -35,7 +35,7 @@
           window.__onOneSignalReady(OneSignal);
         }
       } catch (_) {
-        // Ignora errori di origine/sandbox senza bloccare il login o l'app
+        // Ignora errori di origine/sandbox senza bloccare l'app
       }
     });
   </script>
@@ -136,6 +136,7 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
     }
     .input:focus, .select:focus, .textarea:focus {
       background: #fff;
@@ -277,6 +278,10 @@
       font-size: 10.5px;
       font-weight: 800;
     }
+    .pill-count-dark {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
 
     /* ==================== MAIN LAYOUT & CARDS ==================== */
     .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
@@ -293,7 +298,7 @@
     .card-title { margin: 0; font-size: 15.5px; font-weight: 800; }
     .muted { color: var(--text-soft); font-size: 12.5px; }
 
-    /* ==================== WEEK TOOLBAR & CLEAN SHIFT TABLE ==================== */
+    /* ==================== WEEK TOOLBAR & COMPACT SHIFT TABLE ==================== */
     .week-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .week-nav { display: flex; align-items: center; gap: 8px; }
     .week-label { font-size: 15px; font-weight: 800; color: var(--text); text-align: center; min-width: 170px; }
@@ -337,6 +342,7 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
+      position: relative;
     }
     .grid-cell:hover { background: #f1f5f9; }
     .grid-cell.empty { align-items: center; justify-content: center; color: #94a3b8; font-size: 18px; }
@@ -353,6 +359,7 @@
     }
     .shift-hours { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
     .shift-note { font-size: 10px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell-tags { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; margin-top: 2px; }
     .override-tag {
       display: inline-block;
       font-size: 9.5px;
@@ -361,8 +368,15 @@
       background: #fef3c7;
       border-radius: 5px;
       padding: 1px 5px;
-      align-self: flex-start;
-      margin-top: 1px;
+    }
+    .pending-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #1e40af;
+      background: #dbeafe;
+      border-radius: 5px;
+      padding: 1px 5px;
     }
     .holiday-pill {
       display: inline-flex;
@@ -459,6 +473,32 @@
       flex-wrap: wrap;
     }
 
+    .pending-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+    }
+    .pending-row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+    .pending-row-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -491,6 +531,9 @@
       cursor: pointer;
       font-size: 18px;
       font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
@@ -514,7 +557,7 @@
     /* ==================== PRINT / PDF ==================== */
     .print-header { display: none; }
     @media print {
-      .topbar, .tabs-bar, .week-actions, .quick-row, .btn, .modal-backdrop, .toast-wrap, #push-status-banner { display: none !important; }
+      .topbar, .tabs-bar, .week-actions, .quick-row, .btn, .modal-backdrop, .toast-wrap, #push-status-banner, .pending-tag { display: none !important; }
       body, .container, .container-narrow, .card, .table-wrap {
         background: #fff !important;
         box-shadow: none !important;
@@ -614,20 +657,22 @@
         <div class="card">
           <div class="week-bar">
             <div class="week-nav">
-              <button type="button" id="btn-prev-week" class="btn btn-soft btn-sm">&larr;</button>
+              <button type="button" id="btn-prev-week" class="btn btn-soft btn-sm" aria-label="Settimana precedente">&larr;</button>
               <div id="week-label" class="week-label">Settimana</div>
-              <button type="button" id="btn-next-week" class="btn btn-soft btn-sm">&rarr;</button>
+              <button type="button" id="btn-next-week" class="btn btn-soft btn-sm" aria-label="Settimana successiva">&rarr;</button>
             </div>
             <div class="week-actions">
               <button type="button" id="btn-this-week" class="btn btn-soft btn-sm">Oggi</button>
               <button type="button" id="btn-open-plan-week" class="btn btn-primary btn-sm">Pianifica settimana</button>
               <button type="button" id="btn-reset-weekend" class="btn btn-warn btn-sm">Ripristina weekend</button>
               <button type="button" id="btn-admin-pdf" class="btn btn-soft btn-sm">Scarica PDF</button>
-              <button type="button" id="btn-notify-all" class="btn btn-wa btn-sm">Invia notifica a tutti</button>
+              <button type="button" id="btn-open-notify-center" class="btn btn-wa btn-sm">
+                Invia notifiche <span id="pending-total-badge" class="pill-count pill-count-dark hidden">0</span>
+              </button>
             </div>
           </div>
           <div class="muted" style="margin-top:8px;">
-            Base settimanale Lun–Ven <strong>per singolo collega</strong>; Sab–Dom e singoli giorni modificabili manualmente tramite <strong>override</strong> protetto.
+            Base settimanale Lun–Ven <strong>per singolo collega</strong>; clicca una cella per creare un <strong>override</strong> e scegliere se salvarlo in silenzio o notificare subito solo quel collega.
           </div>
         </div>
 
@@ -639,7 +684,7 @@
         </div>
       </div>
 
-      <!-- TAB: CERCA TURNI -->
+      <!-- TAB: CERCA TURNI (ADMIN) -->
       <div id="admin-tab-search" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -723,7 +768,7 @@
         </div>
       </div>
 
-      <!-- TAB: NOTIFICHE -->
+      <!-- TAB: NOTIFICHE (STORICO ADMIN) -->
       <div id="admin-tab-notifs" class="hidden">
         <div class="card">
           <div class="card-header">
@@ -760,12 +805,13 @@
           </div>
         </div>
         <div class="card">
-          <h2 class="card-title" style="margin-bottom:10px;">OneSignal REST API (opzionale per invio automatico)</h2>
+          <h2 class="card-title" style="margin-bottom:10px;">OneSignal &amp; Firebase (opzionali)</h2>
           <form id="form-integrations" class="form-stack">
             <div class="grid-2">
               <div class="field"><label for="set-os-appid">OneSignal App ID</label><input id="set-os-appid" class="input" type="text" /></div>
               <div class="field"><label for="set-os-restkey">OneSignal REST API Key</label><input id="set-os-restkey" class="input" type="password" /></div>
             </div>
+            <div class="field"><label for="set-fb-config">Firebase Config JSON (opzionale)</label><textarea id="set-fb-config" class="textarea" rows="3" placeholder='{"apiKey":"...","projectId":"..."}'></textarea></div>
             <div style="display:flex; justify-content:flex-end;"><button type="submit" class="btn btn-primary">Salva configurazioni</button></div>
           </form>
         </div>
@@ -799,6 +845,7 @@
     <main class="container-narrow">
       <div id="col-print-header" class="print-header"></div>
 
+      <!-- Banner persistente di stato notifiche push -->
       <div id="push-status-banner" class="card alert-info" style="margin-bottom:16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <div>
@@ -862,7 +909,7 @@
   </section>
 
   <!-- ==================== MODAL: MODIFICA / INSERISCI OVERRIDE ==================== -->
-  <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sm-title">
     <div class="modal-box">
       <div class="modal-head">
         <div>
@@ -887,9 +934,10 @@
         </div>
         <div class="field"><label for="sm-notes">Note (opzionale)</label><textarea id="sm-notes" class="textarea" rows="2"></textarea></div>
         <div class="modal-actions">
-          <button type="button" id="sm-delete" class="btn btn-danger hidden" style="margin-right:auto;">Elimina override</button>
+          <button type="button" id="sm-delete" class="btn btn-danger hidden" style="margin-right:auto;">Ripristina base</button>
           <button type="button" id="sm-cancel" class="btn btn-soft">Annulla</button>
-          <button type="submit" class="btn btn-primary">Salva override</button>
+          <button type="button" id="sm-save-silent" class="btn btn-soft">Salva silenzioso</button>
+          <button type="button" id="sm-save-notify" class="btn btn-wa">Salva e notifica solo lui</button>
         </div>
       </form>
     </div>
@@ -907,10 +955,7 @@
       </div>
       <form id="form-plan-week" class="form-stack">
         <div class="grid-2">
-          <div class="field">
-            <label for="pw-colleague">Collega</label>
-            <select id="pw-colleague" class="select"></select>
-          </div>
+          <div class="field"><label for="pw-colleague">Collega</label><select id="pw-colleague" class="select"></select></div>
           <div class="field" style="justify-content:flex-end;">
             <label>&nbsp;</label>
             <button type="button" id="pw-copy-mon" class="btn btn-soft btn-sm">Copia Lunedì su Mar–Ven</button>
@@ -925,20 +970,42 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: RIEPILOGO NOTIFICA A TUTTI ==================== -->
-  <div id="notify-all-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <!-- ==================== MODAL: GESTIONE INVIO NOTIFICHE (SINGOLO / COLLETTIVO) ==================== -->
+  <div id="notify-center-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
-          <h3 class="modal-title">Riepilogo notifiche settimanali</h3>
-          <p class="muted" style="margin:2px 0 0;">Una notifica raggruppata per collega (solo delta reali rispetto all'ultimo invio).</p>
+          <h3 class="modal-title">Gestione Invio Notifiche</h3>
+          <p class="muted" style="margin:2px 0 0;">Scegli se inviare a un singolo collega o collettivamente ai selezionati.</p>
         </div>
-        <button type="button" id="na-close" class="modal-close" aria-label="Chiudi">&times;</button>
+        <button type="button" id="nc-close" class="modal-close" aria-label="Chiudi">&times;</button>
       </div>
-      <div id="na-list" style="max-height:55vh; overflow-y:auto;"></div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <button type="button" id="nc-toggle-all" class="btn btn-soft btn-sm">Seleziona tutti</button>
+        <span class="muted" id="nc-selected-count">0 selezionati</span>
+      </div>
+      <div id="nc-list" style="max-height:52vh; overflow-y:auto;"></div>
       <div class="modal-actions">
-        <button type="button" id="na-cancel" class="btn btn-soft">Chiudi</button>
-        <button type="button" id="na-confirm" class="btn btn-wa">Registra e invia a tutti</button>
+        <button type="button" id="nc-cancel" class="btn btn-soft">Chiudi</button>
+        <button type="button" id="nc-send-selected" class="btn btn-wa">Invia a tutti i selezionati</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ANTEPRIMA WHATSAPP ==================== -->
+  <div id="wa-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 class="modal-title">Turno salvato e notificato!</h3>
+          <p class="muted" style="margin:2px 0 0;">La notifica interna è stata registrata per il collega.</p>
+        </div>
+        <button type="button" id="wa-close" class="modal-close" aria-label="Chiudi">&times;</button>
+      </div>
+      <div id="wa-preview" class="alert alert-wa" style="margin-bottom:14px; white-space:pre-line;"></div>
+      <div class="modal-actions">
+        <button type="button" id="wa-skip" class="btn btn-soft">Chiudi</button>
+        <a id="wa-send-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Avvisa su WhatsApp</a>
       </div>
     </div>
   </div>
@@ -947,9 +1014,9 @@
     (function () {
       'use strict';
 
-      const LS_STATE = 'turni_reparto_v5_state';
-      const LS_CONFIG = 'turni_reparto_v5_config';
-      const PRESET_NAMES = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato', 'Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
+      const LS_STATE = 'turni_reparto_v6_state';
+      const LS_CONFIG = 'turni_reparto_v6_config';
+      const PRESET_NAMES = ['Mattina', 'Pomeriggio', 'Sera', 'Personalizzato', 'Spezzato', 'Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
       const NO_HOURS_PRESETS = ['Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
       const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
       const DAYS_LONG = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
@@ -964,15 +1031,16 @@
         colleagues: [],
         weekBaseByColleague: {}, // { [colleagueId]: { mon, tue, wed, thu, fri } }
         overrides: {},           // { [dateStr]: { [colleagueId]: shiftObj } }
+        pendingQueue: {},        // { [colleagueId]: { [dateStr]: summaryText } }
         holidays: [],
-        notifications: [],
-        lastNotifiedSnapshots: {} // { [colleagueId]: { [dateStr]: signature } }
+        notifications: []
       };
 
       let config = {
         adminPassword: 'admin123',
         oneSignalAppId: '67057e31-9741-4d38-b7fb-fa6597e088ff',
         oneSignalRestKey: '',
+        firebaseConfigJson: '',
         presetHours: {
           Mattina: { start: '07:00', end: '13:30' },
           Pomeriggio: { start: '13:30', end: '20:00' },
@@ -988,26 +1056,14 @@
       let editingHolidayId = null;
       let editingShiftCtx = null;
       let selectedPresetType = 'Mattina';
-      let pendingBatchNotifications = [];
+      let selectedPendingIds = new Set();
 
       function safeGetLS(key) {
-        try {
-          if (window.localStorage) return window.localStorage.getItem(key);
-        } catch (_) {
-          usingMemoryFallback = true;
-        }
+        try { if (window.localStorage) return window.localStorage.getItem(key); } catch (_) { usingMemoryFallback = true; }
         return null;
       }
-
       function safeSetLS(key, val) {
-        try {
-          if (window.localStorage) {
-            window.localStorage.setItem(key, val);
-            return true;
-          }
-        } catch (_) {
-          usingMemoryFallback = true;
-        }
+        try { if (window.localStorage) { window.localStorage.setItem(key, val); return true; } } catch (_) { usingMemoryFallback = true; }
         return false;
       }
 
@@ -1054,6 +1110,18 @@
         return h1 || h2 || '';
       }
 
+      function makeDayShift(type, start, end, start2, end2, notes) {
+        return {
+          type: type || 'Mattina',
+          label: type || 'Mattina',
+          start: start || '',
+          end: end || '',
+          start2: type === 'Spezzato' ? (start2 || '') : '',
+          end2: type === 'Spezzato' ? (end2 || '') : '',
+          notes: notes || ''
+        };
+      }
+
       function defaultHolidays(year) {
         return [
           { id: 'h_' + year + '_0101', date: year + '-01-01', name: 'Capodanno', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
@@ -1069,45 +1137,32 @@
         ];
       }
 
-      function makeDayShift(type, start, end, start2, end2, notes) {
-        return {
-          type: type || 'Mattina',
-          label: type || 'Mattina',
-          start: start || '',
-          end: end || '',
-          start2: type === 'Spezzato' ? (start2 || '') : '',
-          end2: type === 'Spezzato' ? (end2 || '') : '',
-          notes: notes || ''
-        };
-      }
-
       function seedDemo() {
         const mon = getMonday(new Date());
         const c1 = { id: 'col_mario', name: 'Mario Rossi', username: 'mario', pin: '1234', phone: '+393331112233' };
         const c2 = { id: 'col_giulia', name: 'Giulia Verdi', username: 'giulia', pin: '5678', phone: '+393334445566' };
-        const weekBaseByColleague = {
-          [c1.id]: {
-            mon: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
-            tue: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
-            wed: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
-            thu: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
-            fri: makeDayShift('Mattina', '07:00', '13:30', '', '', '')
-          },
-          [c2.id]: {
-            mon: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
-            tue: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
-            wed: makeDayShift('Spezzato', '07:00', '12:00', '16:00', '20:00', 'Rientro inventario'),
-            thu: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
-            fri: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', '')
-          }
-        };
         return {
           colleagues: [c1, c2],
-          weekBaseByColleague,
+          weekBaseByColleague: {
+            [c1.id]: {
+              mon: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
+              tue: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
+              wed: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
+              thu: makeDayShift('Mattina', '07:00', '13:30', '', '', ''),
+              fri: makeDayShift('Mattina', '07:00', '13:30', '', '', '')
+            },
+            [c2.id]: {
+              mon: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
+              tue: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
+              wed: makeDayShift('Spezzato', '07:00', '12:00', '16:00', '20:00', 'Rientro inventario'),
+              thu: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', ''),
+              fri: makeDayShift('Pomeriggio', '13:30', '20:00', '', '', '')
+            }
+          },
           overrides: {},
+          pendingQueue: {},
           holidays: defaultHolidays(mon.getFullYear()),
-          notifications: [],
-          lastNotifiedSnapshots: {}
+          notifications: []
         };
       }
 
@@ -1125,9 +1180,7 @@
         const rawCfg = safeGetLS(LS_CONFIG);
         if (rawCfg) {
           try { config = Object.assign({}, config, JSON.parse(rawCfg)); } catch (_) { config = memoryConfig || config; }
-        } else if (memoryConfig) {
-          config = memoryConfig;
-        }
+        } else if (memoryConfig) { config = memoryConfig; }
 
         const rawState = safeGetLS(LS_STATE);
         if (rawState) {
@@ -1137,20 +1190,16 @@
               state = Object.assign({}, state, p);
               state.weekBaseByColleague = state.weekBaseByColleague || {};
               state.overrides = state.overrides || {};
+              state.pendingQueue = state.pendingQueue || {};
               state.holidays = Array.isArray(state.holidays) ? state.holidays : [];
               state.notifications = Array.isArray(state.notifications) ? state.notifications : [];
-              state.lastNotifiedSnapshots = state.lastNotifiedSnapshots || {};
               memoryState = JSON.parse(JSON.stringify(state));
               updateSyncBadges();
               return;
             }
           } catch (_) {}
         }
-        if (memoryState) {
-          state = memoryState;
-          updateSyncBadges();
-          return;
-        }
+        if (memoryState) { state = memoryState; updateSyncBadges(); return; }
         state = seedDemo();
         saveState();
       }
@@ -1160,7 +1209,6 @@
         safeSetLS(LS_STATE, JSON.stringify(state));
         updateSyncBadges();
       }
-
       function saveConfig() {
         memoryConfig = JSON.parse(JSON.stringify(config));
         safeSetLS(LS_CONFIG, JSON.stringify(config));
@@ -1173,9 +1221,49 @@
         el.className = 'toast ' + (kind || '');
         el.textContent = msg;
         wrap.appendChild(el);
-        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
       }
 
+      // -------------------- PENDING QUEUE HELPERS --------------------
+      function getPendingColleagueIds() {
+        return state.colleagues
+          .map((c) => c.id)
+          .filter((id) => state.pendingQueue[id] && Object.keys(state.pendingQueue[id]).length > 0);
+      }
+
+      function getPendingTotalCount() {
+        return getPendingColleagueIds().length;
+      }
+
+      function isCellPending(colId, dateStr) {
+        return Boolean(state.pendingQueue[colId] && state.pendingQueue[colId][dateStr]);
+      }
+
+      function markPending(colId, dateStr, summaryText) {
+        if (!state.pendingQueue[colId]) state.pendingQueue[colId] = {};
+        state.pendingQueue[colId][dateStr] = summaryText;
+      }
+
+      function clearPendingDate(colId, dateStr) {
+        if (state.pendingQueue[colId]) {
+          delete state.pendingQueue[colId][dateStr];
+          if (Object.keys(state.pendingQueue[colId]).length === 0) delete state.pendingQueue[colId];
+        }
+      }
+
+      function clearPendingColleague(colId) {
+        if (state.pendingQueue[colId]) delete state.pendingQueue[colId];
+      }
+
+      function updatePendingBadge() {
+        const cnt = getPendingTotalCount();
+        const badge = document.getElementById('pending-total-badge');
+        if (!badge) return;
+        badge.textContent = String(cnt);
+        badge.classList.toggle('hidden', cnt === 0);
+      }
+
+      // -------------------- SHIFT & HOLIDAY HELPERS --------------------
       function getActiveHoliday(iso) {
         return (state.holidays || []).find((h) => h.date === iso && h.active !== false) || null;
       }
@@ -1193,16 +1281,46 @@
         return { shift: null, isOverride: false };
       }
 
-      function shiftSignature(sh) {
-        if (!sh) return 'NONE';
-        return [sh.type || '', sh.label || '', sh.start || '', sh.end || '', sh.start2 || '', sh.end2 || '', sh.notes || ''].join('|');
-      }
-
       function buildWhatsAppUrl(phone, text) {
         const digits = String(phone || '').replace(/[^\d]/g, '');
         return (digits ? 'https://wa.me/' + digits : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
       }
 
+      function formatShiftSummary(dateStr, shift) {
+        const hrs = formatHours(shift);
+        const note = shift.notes ? ' [' + shift.notes + ']' : '';
+        return formatDateIT(dateStr) + ': ' + (shift.label || shift.type) + (hrs ? ' (' + hrs + ')' : '') + note;
+      }
+
+      function sendNotificationToColleague(col, message) {
+        state.notifications.unshift({
+          id: uid('nf'),
+          colleagueId: col.id,
+          colleagueName: col.name,
+          message,
+          createdAt: Date.now(),
+          read: false
+        });
+        if (state.notifications.length > 300) state.notifications = state.notifications.slice(0, 300);
+
+        if (config.oneSignalAppId && config.oneSignalRestKey) {
+          try {
+            fetch('https://api.onesignal.com/notifications', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + config.oneSignalRestKey },
+              body: JSON.stringify({
+                app_id: config.oneSignalAppId,
+                include_aliases: { external_id: [col.username] },
+                target_channel: 'push',
+                headings: { it: 'Turni Reparto', en: 'Turni Reparto' },
+                contents: { it: message, en: message }
+              })
+            }).catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      // -------------------- NAVIGATION --------------------
       function showView(name) {
         document.getElementById('login-view').classList.toggle('hidden', name !== 'login');
         document.getElementById('admin-view').classList.toggle('hidden', name !== 'admin');
@@ -1232,11 +1350,12 @@
         if (tab === 'notifs') renderColNotifs();
       }
 
-      // -------------------- RENDER ADMIN GRID --------------------
+      // -------------------- RENDER ADMIN GRID (CLEAN & COMPACT) --------------------
       function renderAdminGrid() {
         document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
         document.getElementById('count-holidays').textContent = String((state.holidays || []).filter((h) => h.active !== false).length);
         document.getElementById('week-label').textContent = formatWeekLabel(adminWeekStart);
+        updatePendingBadge();
 
         const todayIso = toISO(new Date());
         const head = document.getElementById('admin-grid-head');
@@ -1270,6 +1389,7 @@
           for (let i = 0; i < 7; i++) {
             const iso = toISO(addDays(adminWeekStart, i));
             const { shift, isOverride } = getEffectiveShift(col.id, iso);
+            const isPend = isCellPending(col.id, iso);
             if (!shift) {
               bHtml += '<td><div class="grid-cell empty" data-col="' + esc(col.id) + '" data-date="' + iso + '">+</div></td>';
             } else {
@@ -1278,7 +1398,10 @@
                 '<span class="shift-chip ' + typeClass(shift.type) + '">' + esc(shift.label || shift.type) + '</span>' +
                 (hrs ? '<span class="shift-hours">' + esc(hrs) + '</span>' : '') +
                 (shift.notes ? '<span class="shift-note" title="' + esc(shift.notes) + '">' + esc(shift.notes) + '</span>' : '') +
-                (isOverride ? '<span class="override-tag">Override</span>' : '') +
+                ((isOverride || isPend) ? '<div class="cell-tags">' +
+                  (isOverride ? '<span class="override-tag">Override</span>' : '') +
+                  (isPend ? '<span class="pending-tag">Da inviare</span>' : '') +
+                '</div>' : '') +
                 '</div></td>';
             }
           }
@@ -1287,10 +1410,7 @@
         body.innerHTML = bHtml;
 
         body.querySelectorAll('.btn-plan-col').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openPlanWeekModal(btn.dataset.col);
-          });
+          btn.addEventListener('click', (e) => { e.stopPropagation(); openPlanWeekModal(btn.dataset.col); });
         });
         body.querySelectorAll('.grid-cell').forEach((cell) => {
           cell.addEventListener('click', () => openShiftModal(cell.dataset.col, cell.dataset.date));
@@ -1300,10 +1420,7 @@
       // -------------------- MODAL PIANIFICA SETTIMANA (PER COLLEGA) --------------------
       function openPlanWeekModal(preferredColId) {
         const sel = document.getElementById('pw-colleague');
-        if (!state.colleagues.length) {
-          toast('Aggiungi prima almeno un collega', 'info');
-          return;
-        }
+        if (!state.colleagues.length) { toast('Aggiungi prima almeno un collega', 'info'); return; }
         sel.innerHTML = state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
         sel.value = preferredColId && state.colleagues.some((c) => c.id === preferredColId) ? preferredColId : state.colleagues[0].id;
         renderPlanWeekDays(sel.value);
@@ -1346,28 +1463,19 @@
             const p = sel.value;
             lbl.value = p;
             if (p === 'Spezzato') {
-              st.value = st.value || '07:00';
-              en.value = en.value || '12:00';
+              st.value = st.value || '07:00'; en.value = en.value || '12:00';
               sp.classList.remove('hidden');
-              st2.value = st2.value || '16:00';
-              en2.value = en2.value || '20:00';
+              st2.value = st2.value || '16:00'; en2.value = en2.value || '20:00';
             } else {
-              sp.classList.add('hidden');
-              st2.value = '';
-              en2.value = '';
-              if (config.presetHours[p]) {
-                st.value = config.presetHours[p].start;
-                en.value = config.presetHours[p].end;
-              } else if (NO_HOURS_PRESETS.includes(p)) {
-                st.value = '';
-                en.value = '';
-              }
+              sp.classList.add('hidden'); st2.value = ''; en2.value = '';
+              if (config.presetHours[p]) { st.value = config.presetHours[p].start; en.value = config.presetHours[p].end; }
+              else if (NO_HOURS_PRESETS.includes(p)) { st.value = ''; en.value = ''; }
             }
           });
         });
       }
 
-      // -------------------- SHIFT MODAL (OVERRIDE) --------------------
+      // -------------------- SHIFT MODAL (SILENT vs SINGLE NOTIFY) --------------------
       function toggleSplitFields(show) {
         const wrap = document.getElementById('sm-split-wrap');
         wrap.classList.toggle('hidden', !show);
@@ -1446,6 +1554,47 @@
         editingShiftCtx = null;
       }
 
+      function handleSaveShift(sendNow) {
+        if (!editingShiftCtx) return;
+        const { colleagueId, dateStr } = editingShiftCtx;
+        const col = state.colleagues.find((c) => c.id === colleagueId);
+        if (!col) return;
+
+        const shiftObj = {
+          type: selectedPresetType || 'Personalizzato',
+          label: document.getElementById('sm-label').value.trim() || selectedPresetType,
+          start: document.getElementById('sm-start').value,
+          end: document.getElementById('sm-end').value,
+          start2: document.getElementById('sm-start2').value,
+          end2: document.getElementById('sm-end2').value,
+          notes: document.getElementById('sm-notes').value.trim()
+        };
+
+        if (!state.overrides[dateStr]) state.overrides[dateStr] = {};
+        state.overrides[dateStr][colleagueId] = shiftObj;
+
+        const summary = formatShiftSummary(dateStr, shiftObj);
+
+        if (sendNow) {
+          const msg = 'Ciao ' + col.name + ', aggiornamento turno:\n' + summary;
+          sendNotificationToColleague(col, msg);
+          clearPendingDate(colleagueId, dateStr);
+          saveState();
+          closeShiftModal();
+          renderAdminGrid();
+          toast('Salvato e notificato solo a ' + col.name, 'success');
+          document.getElementById('wa-preview').textContent = msg;
+          document.getElementById('wa-send-link').href = buildWhatsAppUrl(col.phone, msg);
+          document.getElementById('wa-modal').classList.remove('hidden');
+        } else {
+          markPending(colleagueId, dateStr, summary);
+          saveState();
+          closeShiftModal();
+          renderAdminGrid();
+          toast('Salvato silenzioso (aggiunto alla coda notifiche)', 'info');
+        }
+      }
+
       function resetWeekendOverrides() {
         for (let i = 5; i < 7; i++) {
           const iso = toISO(addDays(adminWeekStart, i));
@@ -1456,93 +1605,89 @@
         toast('Override del weekend rimossi', 'info');
       }
 
-      // -------------------- NOTIFICA A TUTTI (DELTA ANTI-SPAM) --------------------
-      function openNotifyAllModal() {
-        const wkLabel = formatWeekLabel(adminWeekStart);
-        pendingBatchNotifications = [];
-        const wrap = document.getElementById('na-list');
-        let html = '';
+      // -------------------- GESTIONE INVIO NOTIFICHE (SINGOLO / COLLETTIVO) --------------------
+      function openNotifyCenterModal() {
+        const pendingIds = getPendingColleagueIds();
+        selectedPendingIds = new Set(pendingIds);
+        renderNotifyCenterList();
+        document.getElementById('notify-center-modal').classList.remove('hidden');
+      }
 
-        state.colleagues.forEach((col) => {
-          const prevMap = state.lastNotifiedSnapshots[col.id] || {};
-          const lines = [];
-          const changedDates = [];
-          const weekSnapshot = {};
+      function buildPendingMessageForColleague(col) {
+        const entries = state.pendingQueue[col.id] || {};
+        const dates = Object.keys(entries).sort();
+        const lines = dates.map((d) => '• ' + entries[d]);
+        return 'Ciao ' + col.name + ', aggiornamenti turni:\n' + lines.join('\n');
+      }
 
-          for (let i = 0; i < 7; i++) {
-            const iso = toISO(addDays(adminWeekStart, i));
-            const { shift } = getEffectiveShift(col.id, iso);
-            const sig = shiftSignature(shift);
-            weekSnapshot[iso] = sig;
-            if (shift) {
-              const hrs = formatHours(shift);
-              const changed = prevMap[iso] !== sig;
-              if (changed) changedDates.push(iso);
-              lines.push((changed ? '* ' : '') + DAYS_SHORT[i] + ' ' + parseISO(iso).getDate() + ': ' + (shift.label || shift.type) + (hrs ? ' (' + hrs + ')' : ''));
-            } else if (prevMap[iso] && prevMap[iso] !== 'NONE') {
-              changedDates.push(iso);
-              lines.push('* ' + DAYS_SHORT[i] + ' ' + parseISO(iso).getDate() + ': Rimosso');
-            }
-          }
+      function updateNotifyCenterCounters() {
+        const pendingIds = getPendingColleagueIds();
+        const selCount = Array.from(selectedPendingIds).filter((id) => pendingIds.includes(id)).length;
+        document.getElementById('nc-selected-count').textContent = selCount + (selCount === 1 ? ' selezionato' : ' selezionati');
+        document.getElementById('nc-toggle-all').textContent = (selCount === pendingIds.length && pendingIds.length > 0) ? 'Deseleziona tutti' : 'Seleziona tutti';
+        document.getElementById('nc-send-selected').disabled = selCount === 0;
+        document.getElementById('nc-send-selected').classList.toggle('hidden', pendingIds.length === 0);
+      }
 
-          if (!changedDates.length) {
-            html += '<div class="list-item"><div class="muted"><strong>' + esc(col.name) + '</strong>: nessuna modifica rispetto all\'ultimo invio.</div></div>';
-            return;
-          }
+      function renderNotifyCenterList() {
+        const pendingIds = getPendingColleagueIds();
+        const wrap = document.getElementById('nc-list');
 
-          const msg = 'Turni ' + wkLabel + ' per ' + col.name + ':\n' + lines.join('\n');
-          pendingBatchNotifications.push({ colleague: col, message: msg, weekSnapshot });
-          const waUrl = buildWhatsAppUrl(col.phone, msg);
-          html += '<div class="list-item">' +
-            '<div style="white-space:pre-line; font-size:12.5px;"><strong>' + esc(col.name) + '</strong>\n' + esc(msg) + '</div>' +
-            '<a class="btn btn-wa btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+        if (!pendingIds.length) {
+          wrap.innerHTML = '<div class="alert alert-wa">Nessuna modifica in sospeso: tutti i colleghi sono già aggiornati.</div>';
+          updateNotifyCenterCounters();
+          return;
+        }
+
+        wrap.innerHTML = pendingIds.map((id) => {
+          const col = state.colleagues.find((c) => c.id === id);
+          if (!col) return '';
+          const msg = buildPendingMessageForColleague(col);
+          const countDays = Object.keys(state.pendingQueue[id]).length;
+          const checked = selectedPendingIds.has(id) ? ' checked' : '';
+          return '<div class="pending-row">' +
+            '<div class="pending-row-left">' +
+              '<input type="checkbox" class="nc-check" data-id="' + esc(id) + '"' + checked + ' />' +
+              '<div style="min-width:0;">' +
+                '<strong>' + esc(col.name) + '</strong> <span class="muted">(' + countDays + (countDays === 1 ? ' giorno' : ' giorni') + ')</span>' +
+                '<div class="muted" style="white-space:pre-line; font-size:12px; margin-top:4px;">' + esc(msg) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:flex; flex-direction:column; gap:6px;">' +
+              '<button type="button" class="btn btn-primary btn-sm nc-send-one" data-id="' + esc(id) + '">Invia</button>' +
+              '<a class="btn btn-soft btn-sm" href="' + esc(buildWhatsAppUrl(col.phone, msg)) + '" target="_blank" rel="noopener noreferrer">WA</a>' +
+            '</div>' +
           '</div>';
-        });
+        }).join('');
 
-        wrap.innerHTML = html || '<p class="muted">Nessun cambiamento da notificare.</p>';
-        document.getElementById('na-confirm').classList.toggle('hidden', pendingBatchNotifications.length === 0);
-        document.getElementById('notify-all-modal').classList.remove('hidden');
-      }
-
-      function confirmNotifyAll() {
-        pendingBatchNotifications.forEach((item) => {
-          state.notifications.unshift({
-            id: uid('nf'),
-            colleagueId: item.colleague.id,
-            colleagueName: item.colleague.name,
-            message: item.message,
-            createdAt: Date.now(),
-            read: false
+        wrap.querySelectorAll('.nc-check').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            if (chk.checked) selectedPendingIds.add(chk.dataset.id);
+            else selectedPendingIds.delete(chk.dataset.id);
+            updateNotifyCenterCounters();
           });
-          state.lastNotifiedSnapshots[item.colleague.id] = Object.assign(
-            {},
-            state.lastNotifiedSnapshots[item.colleague.id] || {},
-            item.weekSnapshot
-          );
-          if (config.oneSignalAppId && config.oneSignalRestKey) {
-            try {
-              fetch('https://api.onesignal.com/notifications', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + config.oneSignalRestKey },
-                body: JSON.stringify({
-                  app_id: config.oneSignalAppId,
-                  include_aliases: { external_id: [item.colleague.username] },
-                  target_channel: 'push',
-                  headings: { it: 'Turni Reparto' },
-                  contents: { it: item.message }
-                })
-              }).catch(() => {});
-            } catch (_) {}
-          }
         });
-        if (state.notifications.length > 300) state.notifications = state.notifications.slice(0, 300);
-        saveState();
-        document.getElementById('notify-all-modal').classList.add('hidden');
-        renderAdminNotifs();
-        toast('Notifiche raggruppate inviate a ' + pendingBatchNotifications.length + ' colleghi', 'success');
+
+        wrap.querySelectorAll('.nc-send-one').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const col = state.colleagues.find((c) => c.id === btn.dataset.id);
+            if (!col) return;
+            const msg = buildPendingMessageForColleague(col);
+            sendNotificationToColleague(col, msg);
+            clearPendingColleague(col.id);
+            selectedPendingIds.delete(col.id);
+            saveState();
+            renderNotifyCenterList();
+            renderAdminGrid();
+            renderAdminNotifs();
+            toast('Notifica inviata a ' + col.name, 'success');
+          });
+        });
+
+        updateNotifyCenterCounters();
       }
 
-      // -------------------- RICERCA (VUOTA FINCHÉ NON FILTRATA) --------------------
+      // -------------------- RICERCA (FILTRO OBBLIGATORIO) --------------------
       function populateAdminSearchSelect() {
         const sel = document.getElementById('adm-s-colleague');
         const cur = sel.value;
@@ -1585,15 +1730,9 @@
           return;
         }
 
-        const startIso = exact || from || toISO(addDays(new Date(), -30));
-        const endIso = exact || to || toISO(addDays(new Date(), 30));
-        const rows = collectShiftsInRange(startIso, endIso, colFilter);
+        const rows = collectShiftsInRange(exact || from || toISO(addDays(new Date(), -30)), exact || to || toISO(addDays(new Date(), 30)), colFilter);
         document.getElementById('admin-search-count').textContent = rows.length + (rows.length === 1 ? ' risultato' : ' risultati');
-
-        if (!rows.length) {
-          wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>';
-          return;
-        }
+        if (!rows.length) { wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>'; return; }
 
         wrap.innerHTML = rows.map((r) => {
           const st = getDayStatus(r.date);
@@ -1617,7 +1756,6 @@
         sel.innerHTML = '<option value="">Nessun override collega</option>' + state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
         sel.value = cur;
       }
-
       function resetHolidayForm() {
         editingHolidayId = null;
         document.getElementById('form-holiday').reset();
@@ -1625,7 +1763,6 @@
         document.getElementById('btn-save-holiday').textContent = '+ Salva';
         document.getElementById('btn-cancel-holiday').classList.add('hidden');
       }
-
       function renderHolidaysList() {
         const list = (state.holidays || []).slice().sort((a, b) => a.date.localeCompare(b.date));
         document.getElementById('count-holidays').textContent = String(list.filter((h) => h.active !== false).length);
@@ -1651,17 +1788,11 @@
 
         wrap.querySelectorAll('.btn-hol-toggle').forEach((b) => b.addEventListener('click', () => {
           const h = state.holidays.find((x) => x.id === b.dataset.id);
-          if (!h) return;
-          h.active = h.active === false;
-          saveState();
-          renderHolidaysList();
-          renderAdminGrid();
+          if (!h) return; h.active = h.active === false; saveState(); renderHolidaysList(); renderAdminGrid();
         }));
         wrap.querySelectorAll('.btn-hol-edit').forEach((b) => b.addEventListener('click', () => {
           const h = state.holidays.find((x) => x.id === b.dataset.id);
-          if (!h) return;
-          editingHolidayId = h.id;
-          populateHolidaySelect();
+          if (!h) return; editingHolidayId = h.id; populateHolidaySelect();
           document.getElementById('fh-date').value = h.date;
           document.getElementById('fh-name').value = h.name;
           document.getElementById('fh-colleague').value = h.colleagueId || '';
@@ -1672,14 +1803,11 @@
         }));
         wrap.querySelectorAll('.btn-hol-del').forEach((b) => b.addEventListener('click', () => {
           state.holidays = state.holidays.filter((x) => x.id !== b.dataset.id);
-          saveState();
-          renderHolidaysList();
-          renderAdminGrid();
-          toast('Festività eliminata', 'info');
+          saveState(); renderHolidaysList(); renderAdminGrid(); toast('Festività eliminata', 'info');
         }));
       }
 
-      // -------------------- COLLEGHI & NOTIFICHE & IMPOSTAZIONI --------------------
+      // -------------------- COLLEGHI, NOTIFICHE, IMPOSTAZIONI --------------------
       function renderColleaguesList() {
         document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
         const wrap = document.getElementById('colleagues-list');
@@ -1691,8 +1819,7 @@
 
         wrap.querySelectorAll('.btn-col-edit').forEach((b) => b.addEventListener('click', () => {
           const c = state.colleagues.find((x) => x.id === b.dataset.id);
-          if (!c) return;
-          editingColId = c.id;
+          if (!c) return; editingColId = c.id;
           document.getElementById('col-form-title').textContent = 'Modifica collega';
           document.getElementById('fc-name').value = c.name;
           document.getElementById('fc-user').value = c.username;
@@ -1701,9 +1828,9 @@
           document.getElementById('btn-cancel-col-edit').classList.remove('hidden');
         }));
         wrap.querySelectorAll('.btn-col-del').forEach((b) => b.addEventListener('click', () => {
+          clearPendingColleague(b.dataset.id);
           state.colleagues = state.colleagues.filter((x) => x.id !== b.dataset.id);
-          saveState();
-          renderColleaguesList();
+          saveState(); renderColleaguesList(); updatePendingBadge();
         }));
       }
 
@@ -1723,29 +1850,34 @@
         document.getElementById('pre-s-end').value = config.presetHours.Sera.end;
         document.getElementById('set-os-appid').value = config.oneSignalAppId || '';
         document.getElementById('set-os-restkey').value = config.oneSignalRestKey || '';
+        document.getElementById('set-fb-config').value = config.firebaseConfigJson || '';
       }
 
-      // -------------------- RENDER COLLEGA & PUSH BANNER --------------------
+      // -------------------- COLLEGA VIEW & PUSH BANNER --------------------
       function refreshPushBanner() {
         const banner = document.getElementById('push-status-banner');
         const title = document.getElementById('push-status-title');
         const desc = document.getElementById('push-status-desc');
+        const btn = document.getElementById('btn-enable-push');
         const perm = ('Notification' in window) ? Notification.permission : 'default';
         const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
         const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
 
         if (perm === 'granted') {
           banner.className = 'card alert-wa';
-          title.textContent = 'Notifiche attive';
+          title.textContent = 'Notifiche attive sul telefono';
           desc.textContent = 'Il dispositivo è abilitato a ricevere gli avvisi push dei turni.';
+          btn.classList.add('hidden');
         } else if (isIos && !isStandalone) {
           banner.className = 'card alert-info';
           title.textContent = 'iPhone: aggiungi alla schermata Home';
           desc.innerHTML = 'In Safari tocca <strong>Condividi &rarr; Aggiungi a Home</strong>, poi apri l\'icona e tocca <strong>Attiva notifiche sul telefono</strong>.';
+          btn.classList.remove('hidden');
         } else {
           banner.className = 'card alert-info';
           title.textContent = 'Notifiche sul telefono';
           desc.innerHTML = 'Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi a Home</em>, poi apri l\'icona e attiva le notifiche.';
+          btn.classList.remove('hidden');
         }
       }
 
@@ -1824,6 +1956,7 @@
         window.print();
       }
 
+      // -------------------- EVENT BINDING --------------------
       function bindEvents() {
         const tabCol = document.getElementById('login-tab-collega');
         const tabAdm = document.getElementById('login-tab-admin');
@@ -1841,13 +1974,10 @@
           const found = state.colleagues.find((c) => c.username.toLowerCase() === u && String(c.pin) === p);
           if (!found) { err.textContent = 'Nome utente o PIN non validi.'; err.classList.remove('hidden'); return; }
           err.classList.add('hidden');
-          sessionRole = 'collega';
-          sessionColleague = found;
+          sessionRole = 'collega'; sessionColleague = found;
           document.getElementById('col-avatar').textContent = (found.name || 'C').charAt(0).toUpperCase();
           document.getElementById('col-greeting').textContent = 'Ciao, ' + found.name;
-          showView('collega');
-          switchColTab('shifts');
-          loginOneSignalExternalId(found.username);
+          showView('collega'); switchColTab('shifts'); loginOneSignalExternalId(found.username);
         });
 
         formAdm.addEventListener('submit', (e) => {
@@ -1856,9 +1986,7 @@
           const err = document.getElementById('adm-login-err');
           if (pass !== config.adminPassword) { err.textContent = 'Password admin errata.'; err.classList.remove('hidden'); return; }
           err.classList.add('hidden');
-          sessionRole = 'admin';
-          showView('admin');
-          switchAdminTab('grid');
+          sessionRole = 'admin'; showView('admin'); switchAdminTab('grid');
         });
 
         document.getElementById('btn-admin-logout').addEventListener('click', () => { sessionRole = null; showView('login'); });
@@ -1933,67 +2061,68 @@
 
         document.getElementById('btn-reset-weekend').addEventListener('click', resetWeekendOverrides);
 
-        // Notifica a tutti
-        document.getElementById('btn-notify-all').addEventListener('click', openNotifyAllModal);
-        document.getElementById('na-close').addEventListener('click', () => document.getElementById('notify-all-modal').classList.add('hidden'));
-        document.getElementById('na-cancel').addEventListener('click', () => document.getElementById('notify-all-modal').classList.add('hidden'));
-        document.getElementById('na-confirm').addEventListener('click', confirmNotifyAll);
-
-        // Shift modal (override)
+        // Shift modal (Salva silenzioso vs Salva e notifica solo lui)
         document.getElementById('sm-close').addEventListener('click', closeShiftModal);
         document.getElementById('sm-cancel').addEventListener('click', closeShiftModal);
-        document.getElementById('form-shift').addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!editingShiftCtx) return;
-          const { colleagueId, dateStr } = editingShiftCtx;
-          if (!state.overrides[dateStr]) state.overrides[dateStr] = {};
-          state.overrides[dateStr][colleagueId] = {
-            type: selectedPresetType || 'Personalizzato',
-            label: document.getElementById('sm-label').value.trim() || selectedPresetType,
-            start: document.getElementById('sm-start').value,
-            end: document.getElementById('sm-end').value,
-            start2: document.getElementById('sm-start2').value,
-            end2: document.getElementById('sm-end2').value,
-            notes: document.getElementById('sm-notes').value.trim()
-          };
-          saveState();
-          closeShiftModal();
-          renderAdminGrid();
-          toast('Override salvato', 'success');
-        });
+        document.getElementById('sm-save-silent').addEventListener('click', () => handleSaveShift(false));
+        document.getElementById('sm-save-notify').addEventListener('click', () => handleSaveShift(true));
+        document.getElementById('form-shift').addEventListener('submit', (e) => { e.preventDefault(); handleSaveShift(false); });
         document.getElementById('sm-delete').addEventListener('click', () => {
           if (!editingShiftCtx) return;
           const { colleagueId, dateStr } = editingShiftCtx;
           if (state.overrides[dateStr]) delete state.overrides[dateStr][colleagueId];
-          saveState();
-          closeShiftModal();
-          renderAdminGrid();
-          toast('Override rimosso', 'info');
+          clearPendingDate(colleagueId, dateStr);
+          saveState(); closeShiftModal(); renderAdminGrid(); toast('Override rimosso (ripristinata base)', 'info');
         });
 
-        // Ricerca Admin & Collega (vuota finché non filtrata)
+        // Gestione Invio Notifiche (Singolo / Collettivo)
+        document.getElementById('btn-open-notify-center').addEventListener('click', openNotifyCenterModal);
+        document.getElementById('nc-close').addEventListener('click', () => document.getElementById('notify-center-modal').classList.add('hidden'));
+        document.getElementById('nc-cancel').addEventListener('click', () => document.getElementById('notify-center-modal').classList.add('hidden'));
+        document.getElementById('nc-toggle-all').addEventListener('click', () => {
+          const pendingIds = getPendingColleagueIds();
+          if (selectedPendingIds.size === pendingIds.length) selectedPendingIds.clear();
+          else selectedPendingIds = new Set(pendingIds);
+          renderNotifyCenterList();
+        });
+        document.getElementById('nc-send-selected').addEventListener('click', () => {
+          const pendingIds = getPendingColleagueIds().filter((id) => selectedPendingIds.has(id));
+          if (!pendingIds.length) return;
+          pendingIds.forEach((id) => {
+            const col = state.colleagues.find((c) => c.id === id);
+            if (!col) return;
+            const msg = buildPendingMessageForColleague(col);
+            sendNotificationToColleague(col, msg);
+            clearPendingColleague(id);
+            selectedPendingIds.delete(id);
+          });
+          saveState();
+          renderNotifyCenterList();
+          renderAdminGrid();
+          renderAdminNotifs();
+          toast('Notifiche inviate a ' + pendingIds.length + ' colleghi selezionati', 'success');
+        });
+
+        // WhatsApp modal
+        document.getElementById('wa-close').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
+        document.getElementById('wa-skip').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
+
+        // Ricerca Admin & Collega
         ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderAdminSearch(false)));
         document.getElementById('adm-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'adm'); renderAdminSearch(true); });
         document.getElementById('adm-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'adm'); renderAdminSearch(true); });
         document.getElementById('adm-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'adm'); renderAdminSearch(true); });
-        document.getElementById('adm-q-reset').addEventListener('click', () => {
-          ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => { document.getElementById(id).value = ''; });
-          renderAdminSearch(false);
-        });
+        document.getElementById('adm-q-reset').addEventListener('click', () => { ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => { document.getElementById(id).value = ''; }); renderAdminSearch(false); });
 
         ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderColSearch(false)));
         document.getElementById('col-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'col'); renderColSearch(true); });
         document.getElementById('col-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'col'); renderColSearch(true); });
         document.getElementById('col-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'col'); renderColSearch(true); });
-        document.getElementById('col-q-reset').addEventListener('click', () => {
-          ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => { document.getElementById(id).value = ''; });
-          renderColSearch(false);
-        });
+        document.getElementById('col-q-reset').addEventListener('click', () => { ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => { document.getElementById(id).value = ''; }); renderColSearch(false); });
 
         // Colleghi CRUD
         document.getElementById('btn-cancel-col-edit').addEventListener('click', () => {
-          editingColId = null;
-          document.getElementById('form-colleague').reset();
+          editingColId = null; document.getElementById('form-colleague').reset();
           document.getElementById('col-form-title').textContent = 'Aggiungi collega';
           document.getElementById('btn-cancel-col-edit').classList.add('hidden');
         });
@@ -2017,22 +2146,16 @@
               fri: makeDayShift('Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', '')
             };
           }
-          saveState();
-          editingColId = null;
-          document.getElementById('form-colleague').reset();
+          saveState(); editingColId = null; document.getElementById('form-colleague').reset();
           document.getElementById('col-form-title').textContent = 'Aggiungi collega';
           document.getElementById('btn-cancel-col-edit').classList.add('hidden');
-          renderColleaguesList();
-          toast('Collega salvato', 'success');
+          renderColleaguesList(); toast('Collega salvato', 'success');
         });
 
         // Festività CRUD
         document.getElementById('btn-seed-holidays').addEventListener('click', () => {
           state.holidays = defaultHolidays(adminWeekStart.getFullYear());
-          saveState();
-          renderHolidaysList();
-          renderAdminGrid();
-          toast('Festività IT caricate', 'success');
+          saveState(); renderHolidaysList(); renderAdminGrid(); toast('Festività IT caricate', 'success');
         });
         document.getElementById('btn-cancel-holiday').addEventListener('click', resetHolidayForm);
         document.getElementById('form-holiday').addEventListener('submit', (e) => {
@@ -2049,9 +2172,8 @@
           if (editingHolidayId) {
             const idx = state.holidays.findIndex((x) => x.id === editingHolidayId);
             if (idx >= 0) state.holidays[idx] = item;
-          } else {
-            state.holidays.push(item);
-          }
+          } else { state.holidays.push(item); }
+
           if (item.colleagueId) {
             if (!state.overrides[item.date]) state.overrides[item.date] = {};
             const preset = config.presetHours[item.shiftType] || { start: '', end: '' };
@@ -2066,20 +2188,15 @@
               notes: item.notes
             };
           }
-          saveState();
-          resetHolidayForm();
-          renderHolidaysList();
-          renderAdminGrid();
-          toast('Festività salvata', 'success');
+          saveState(); resetHolidayForm(); renderHolidaysList(); renderAdminGrid(); toast('Festività salvata', 'success');
         });
 
         // Notifiche & Impostazioni
-        document.getElementById('btn-clear-notifs').addEventListener('click', () => { state.notifications = []; saveState(); renderAdminNotifs(); });
+        document.getElementById('btn-clear-notifs').addEventListener('click', () => { state.notifications = []; saveState(); renderAdminNotifs(); toast('Storico svuotato', 'info'); });
         document.getElementById('btn-mark-all-read').addEventListener('click', () => {
           if (!sessionColleague) return;
           state.notifications.forEach((n) => { if (n.colleagueId === sessionColleague.id) n.read = true; });
-          saveState();
-          renderColNotifs();
+          saveState(); renderColNotifs();
         });
         document.getElementById('btn-enable-push').addEventListener('click', async () => {
           try {
@@ -2094,10 +2211,8 @@
         });
 
         document.getElementById('form-admin-pass').addEventListener('submit', (e) => {
-          e.preventDefault();
-          config.adminPassword = document.getElementById('set-admin-pass').value.trim();
-          saveConfig();
-          toast('Password aggiornata', 'success');
+          e.preventDefault(); config.adminPassword = document.getElementById('set-admin-pass').value.trim();
+          saveConfig(); toast('Password aggiornata', 'success');
         });
         document.getElementById('form-presets').addEventListener('submit', (e) => {
           e.preventDefault();
@@ -2106,22 +2221,19 @@
             Pomeriggio: { start: document.getElementById('pre-p-start').value, end: document.getElementById('pre-p-end').value },
             Sera: { start: document.getElementById('pre-s-start').value, end: document.getElementById('pre-s-end').value }
           };
-          saveConfig();
-          toast('Preset salvati', 'success');
+          saveConfig(); toast('Preset salvati', 'success');
         });
         document.getElementById('form-integrations').addEventListener('submit', (e) => {
           e.preventDefault();
           config.oneSignalAppId = document.getElementById('set-os-appid').value.trim();
           config.oneSignalRestKey = document.getElementById('set-os-restkey').value.trim();
-          saveConfig();
-          toast('Configurazioni salvate', 'success');
+          config.firebaseConfigJson = document.getElementById('set-fb-config').value.trim();
+          saveConfig(); toast('Configurazioni salvate', 'success');
         });
       }
 
       window.__onOneSignalReady = function () {
-        if (sessionRole === 'collega' && sessionColleague) {
-          loginOneSignalExternalId(sessionColleague.username);
-        }
+        if (sessionRole === 'collega' && sessionColleague) loginOneSignalExternalId(sessionColleague.username);
         refreshPushBanner();
       };
 

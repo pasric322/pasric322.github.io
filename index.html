@@ -1,18 +1,45 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-  <script>
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal) {
-      await OneSignal.init({
-        appId: "67057e31-9741-4d38-b7fb-fa6597e088ff",
-      });
-    });
-  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Turni Reparto</title>
+
+  <!-- OneSignal Web Push SDK v16 (inizializzazione sicura senza bloccare la UI) -->
+  <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.__osInstance = null;
+    window.__osReady = false;
+    window.__osPendingExternalId = null;
+
+    OneSignalDeferred.push(async function (OneSignal) {
+      try {
+        const proto = window.location.protocol;
+        if (proto !== 'https:' && proto !== 'http:') return;
+        await OneSignal.init({
+          appId: '67057e31-9741-4d38-b7fb-fa6597e088ff',
+          allowLocalhostAsSecureOrigin: true
+        });
+        window.__osInstance = OneSignal;
+        window.__osReady = true;
+
+        if (window.__osPendingExternalId && typeof OneSignal.login === 'function') {
+          try {
+            await OneSignal.login(window.__osPendingExternalId);
+            window.__osPendingExternalId = null;
+          } catch (_) {}
+        }
+
+        if (typeof window.__onOneSignalReady === 'function') {
+          window.__onOneSignalReady(OneSignal);
+        }
+      } catch (_) {
+        // Ignora errori di origine/sandbox senza bloccare il login o l'app
+      }
+    });
+  </script>
+
   <style>
     /* ==================== DESIGN TOKENS & RESET ==================== */
     :root {
@@ -44,9 +71,7 @@
       --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -59,13 +84,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    button, input, select, textarea {
-      font: inherit;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    button, input, select, textarea { font: inherit; }
+    .hidden { display: none !important; }
 
     /* ==================== BUTTONS & INPUTS ==================== */
     .btn {
@@ -83,68 +103,23 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .btn:active {
-      transform: scale(0.98);
-    }
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 12.5px;
-      border-radius: var(--radius-sm);
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-    .btn-dark {
-      background: var(--slate-dark);
-      color: #fff;
-    }
-    .btn-dark:hover {
-      background: #1e293b;
-    }
-    .btn-wa {
-      background: var(--wa);
-      color: #fff;
-    }
-    .btn-wa:hover {
-      background: var(--wa-hover);
-    }
-    .btn-soft {
-      background: var(--surface-alt);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-soft:hover {
-      background: #e2e8f0;
-    }
-    .btn-warn {
-      background: var(--warn-soft);
-      border-color: #fde68a;
-      color: #92400e;
-    }
-    .btn-warn:hover {
-      background: #fef3c7;
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      border-color: #fecaca;
-      color: var(--danger);
-    }
-    .btn-danger:hover {
-      background: #fee2e2;
-    }
-    .btn-full {
-      width: 100%;
-    }
+    .btn:active { transform: scale(0.98); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: var(--radius-sm); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-dark { background: var(--slate-dark); color: #fff; }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-wa { background: var(--wa); color: #fff; }
+    .btn-wa:hover { background: var(--wa-hover); }
+    .btn-soft { background: var(--surface-alt); border-color: var(--border); color: var(--text); }
+    .btn-soft:hover { background: #e2e8f0; }
+    .btn-warn { background: var(--warn-soft); border-color: #fde68a; color: #92400e; }
+    .btn-warn:hover { background: #fef3c7; }
+    .btn-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-full { width: 100%; }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .field { display: flex; flex-direction: column; gap: 5px; }
     .field label {
       font-size: 11.5px;
       font-weight: 700;
@@ -161,7 +136,6 @@
       color: var(--text);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
     }
     .input:focus, .select:focus, .textarea:focus {
       background: #fff;
@@ -205,20 +179,9 @@
       justify-content: center;
       font-size: 24px;
     }
-    .login-header h1 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .login-header p {
-      margin: 6px 0 0;
-      font-size: 13px;
-      color: #cbd5e1;
-    }
-    .login-body {
-      padding: 24px;
-    }
+    .login-header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .login-header p { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; }
+    .login-body { padding: 24px; }
     .segmented {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -238,49 +201,14 @@
       color: var(--text-muted);
       cursor: pointer;
     }
-    .seg-btn.active {
-      background: #fff;
-      color: var(--primary);
-      box-shadow: var(--shadow-sm);
-    }
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .alert {
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      font-size: 12.5px;
-      line-height: 1.4;
-    }
-    .alert-info {
-      background: var(--primary-soft);
-      border: 1px solid var(--primary-border);
-      color: #1e3a8a;
-    }
-    .alert-warn {
-      background: var(--warn-soft);
-      border: 1px solid #fde68a;
-      color: #92400e;
-    }
-    .alert-error {
-      background: var(--danger-soft);
-      border: 1px solid #fecaca;
-      color: var(--danger);
-      font-weight: 600;
-    }
-    .alert-wa {
-      background: var(--wa-soft);
-      border: 1px solid #bbf7d0;
-      color: #166534;
-    }
-    .login-footer {
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--text-soft);
-      text-align: center;
-    }
+    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
+    .form-stack { display: flex; flex-direction: column; gap: 14px; }
+    .alert { padding: 10px 12px; border-radius: var(--radius-md); font-size: 12.5px; line-height: 1.4; }
+    .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #1e3a8a; }
+    .alert-warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e; }
+    .alert-error { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); font-weight: 600; }
+    .alert-wa { background: var(--wa-soft); border: 1px solid #bbf7d0; color: #166534; }
+    .login-footer { margin-top: 16px; font-size: 12px; color: var(--text-soft); text-align: center; }
 
     /* ==================== APP HEADER & TABS ==================== */
     .topbar {
@@ -299,12 +227,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 38px;
       height: 38px;
@@ -318,56 +241,13 @@
       font-size: 15px;
       flex-shrink: 0;
     }
-    .brand-title {
-      margin: 0;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub {
-      margin: 0;
-      font-size: 11.5px;
-      color: var(--text-soft);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .sync-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      color: #475569;
-      background: #e2e8f0;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-    .sync-badge.cloud {
-      color: #166534;
-      background: #dcfce7;
-    }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .brand-title { margin: 0; font-size: 15px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { margin: 0; font-size: 11.5px; color: var(--text-soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sync-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #475569; background: #e2e8f0; padding: 1px 7px; border-radius: 999px; }
+    .sync-badge.cloud { color: #166534; background: #dcfce7; }
 
-    .tabs-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 0 12px;
-      overflow-x: auto;
-    }
-    .tabs-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      display: flex;
-      gap: 4px;
-    }
+    .tabs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 12px; overflow-x: auto; }
+    .tabs-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 4px; }
     .tab-btn {
       border: none;
       background: transparent;
@@ -382,13 +262,8 @@
       align-items: center;
       gap: 6px;
     }
-    .tab-btn:hover {
-      color: var(--text);
-    }
-    .tab-btn.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
     .pill-count {
       display: inline-flex;
       align-items: center;
@@ -404,16 +279,8 @@
     }
 
     /* ==================== MAIN LAYOUT & CARDS ==================== */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-    .container-narrow {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
+    .container-narrow { max-width: 820px; margin: 0 auto; padding: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -422,73 +289,25 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .card-title {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 800;
-    }
-    .muted {
-      color: var(--text-soft);
-      font-size: 12.5px;
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-title { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .muted { color: var(--text-soft); font-size: 12.5px; }
 
-    /* ==================== WEEK TOOLBAR & SHIFT TABLE ==================== */
-    .week-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .week-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .week-label {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-      text-align: center;
-      min-width: 170px;
-    }
-    .week-actions {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    table.shift-grid {
-      width: 100%;
-      min-width: 820px;
-      border-collapse: collapse;
-    }
-    table.shift-grid th,
-    table.shift-grid td {
+    /* ==================== WEEK TOOLBAR & CLEAN SHIFT TABLE ==================== */
+    .week-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .week-nav { display: flex; align-items: center; gap: 8px; }
+    .week-label { font-size: 15px; font-weight: 800; color: var(--text); text-align: center; min-width: 170px; }
+    .week-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: #fff; }
+    table.shift-grid { width: 100%; min-width: 760px; border-collapse: collapse; }
+    table.shift-grid th, table.shift-grid td {
       border-bottom: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      padding: 8px;
+      padding: 6px;
       vertical-align: top;
       text-align: left;
     }
-    table.shift-grid th:last-child,
-    table.shift-grid td:last-child {
-      border-right: none;
-    }
+    table.shift-grid th:last-child, table.shift-grid td:last-child { border-right: none; }
     table.shift-grid thead th {
       background: var(--surface-alt);
       font-size: 12px;
@@ -498,146 +317,91 @@
       position: sticky;
       top: 0;
     }
-    table.shift-grid thead th.today-col {
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    table.shift-grid thead th.weekend-col {
-      background: #fffbeb;
-      color: #92400e;
-      border-bottom: 2px solid var(--warn);
-    }
-    table.shift-grid tbody td.weekend-col {
-      background: #fffdf5;
-    }
+    table.shift-grid thead th.today-col { background: var(--primary-soft); color: var(--primary); }
+    table.shift-grid thead th.weekend-col { background: #fffbeb; color: #92400e; }
+    table.shift-grid thead th.holiday-col { background: #fef2f2; color: #991b1b; }
     table.shift-grid tbody td.col-name-cell {
       background: var(--surface-alt);
       font-weight: 700;
-      font-size: 13.5px;
-      width: 160px;
-      min-width: 140px;
+      font-size: 13px;
+      width: 150px;
+      min-width: 135px;
       vertical-align: middle;
     }
     .grid-cell {
       cursor: pointer;
-      min-height: 74px;
-      padding: 6px;
+      min-height: 54px;
+      padding: 5px 6px;
       border-radius: var(--radius-sm);
-      transition: background-color 0.12s, border-color 0.12s;
+      transition: background-color 0.12s;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      border: 1px solid transparent;
+      gap: 2px;
     }
-    .grid-cell:hover {
-      background: #f1f5f9;
-    }
-    .grid-cell.is-override {
-      border-color: #f59e0b;
-      background: #fffbeb;
-    }
-    .grid-cell.empty {
-      align-items: center;
-      justify-content: center;
-      color: #94a3b8;
-      font-size: 18px;
-      font-weight: 400;
-    }
-    .cell-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .override-badge {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-    }
+    .grid-cell:hover { background: #f1f5f9; }
+    .grid-cell.empty { align-items: center; justify-content: center; color: #94a3b8; font-size: 18px; }
+    .grid-cell.override-cell { box-shadow: inset 0 0 0 1.5px #f59e0b; background: #fffdf7; }
+
     .shift-chip {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 2px 7px;
       border-radius: 7px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       border: 1px solid transparent;
       max-width: 100%;
     }
-    .shift-hours {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-    .shift-note {
-      font-size: 10.5px;
-      color: var(--text-soft);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .cell-wa-link {
+    .shift-hours { font-size: 10.5px; font-weight: 600; color: var(--text-muted); }
+    .shift-note { font-size: 10px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .override-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border-radius: 5px;
+      padding: 1px 5px;
       align-self: flex-start;
+      margin-top: 1px;
+    }
+    .holiday-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
       font-weight: 700;
-      color: var(--wa);
-      text-decoration: none;
-      background: var(--wa-soft);
-      border: 1px solid #bbf7d0;
-      padding: 2px 6px;
-      border-radius: 6px;
-      margin-top: 2px;
-    }
-    .cell-wa-link:hover {
-      background: #dcfce7;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      margin-top: 3px;
     }
 
     /* Shift Type Colors */
     .t-Mattina        { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
     .t-Pomeriggio     { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
     .t-Sera           { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
-    .t-Personalizzato { background: #cffafe; color: #155e75; border-color: #a5f3fc; }
     .t-Spezzato       { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
+    .t-Personalizzato { background: #cffafe; color: #155e75; border-color: #a5f3fc; }
     .t-Riposo         { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .t-Festivo        { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
     .t-Ferie          { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
     .t-Malattia       { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
     .t-Permesso       { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .t-Legge104       { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
 
-    /* Status Badges */
-    .status-tag {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    .st-past   { background: #e2e8f0; color: #475569; }
-    .st-today  { background: #dbeafe; color: #1d4ed8; }
+    .status-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .st-past { background: #e2e8f0; color: #475569; }
+    .st-today { background: #dbeafe; color: #1d4ed8; }
     .st-future { background: #dcfce7; color: #15803d; }
 
-    /* ==================== GRIDS FOR FORMS & LISTS ==================== */
+    /* ==================== GRIDS, LISTS, MODALS, TOAST ==================== */
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 768px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
 
-    .quick-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .list-item {
       display: flex;
       align-items: center;
@@ -650,17 +414,9 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
-    .list-item.unread {
-      border-left: 4px solid var(--primary);
-      background: #f8fbff;
-    }
+    .list-item.unread { border-left: 4px solid var(--primary); background: #f8fbff; }
 
-    .preset-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
+    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .preset-pill {
       padding: 6px 10px;
       border-radius: 999px;
@@ -671,30 +427,8 @@
       color: var(--text);
       cursor: pointer;
     }
-    .preset-pill.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
+    .preset-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .split-box {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      background: var(--surface-alt);
-    }
-
-    /* ==================== COLLEAGUE SHIFT CARDS ==================== */
     .my-shift-card {
       display: flex;
       align-items: center;
@@ -707,16 +441,8 @@
       background: #fff;
       margin-bottom: 10px;
     }
-    .my-shift-card.is-today {
-      border-left-color: var(--wa);
-      background: #f0fdf4;
-    }
-    .my-shift-card.is-override {
-      border-left-color: var(--warn);
-      background: #fffbeb;
-    }
+    .my-shift-card.is-today { border-left-color: var(--wa); background: #f0fdf4; }
 
-    /* ==================== MODALS & TOAST ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -729,7 +455,7 @@
     }
     .modal-box {
       width: 100%;
-      max-width: 500px;
+      max-width: 520px;
       max-height: 92vh;
       overflow-y: auto;
       background: #fff;
@@ -737,18 +463,8 @@
       box-shadow: var(--shadow-lg);
       padding: 20px;
     }
-    .modal-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-title {
-      margin: 0;
-      font-size: 17px;
-      font-weight: 800;
-    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
     .modal-close {
       border: none;
       background: var(--bg);
@@ -759,18 +475,8 @@
       cursor: pointer;
       font-size: 18px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .modal-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-      flex-wrap: wrap;
-    }
+    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
 
     .toast-wrap {
       position: fixed;
@@ -784,23 +490,30 @@
       width: min(92vw, 380px);
       pointer-events: none;
     }
-    .toast {
-      background: #0f172a;
-      color: #fff;
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-md);
-      text-align: center;
-    }
+    .toast { background: #0f172a; color: #fff; padding: 11px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; text-align: center; box-shadow: var(--shadow-md); }
     .toast.success { background: #15803d; }
-    .toast.error   { background: #b91c1c; }
-    .toast.info    { background: #1e40af; }
+    .toast.error { background: #b91c1c; }
+    .toast.info { background: #1e40af; }
+
+    /* ==================== PRINT / PDF ==================== */
+    .print-header { display: none; }
+    @media print {
+      .topbar, .tabs-bar, .week-actions, .quick-row, .btn, .modal-backdrop, .toast-wrap, #push-status-banner { display: none !important; }
+      body, .container, .container-narrow, .card, .table-wrap {
+        background: #fff !important;
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      table.shift-grid { min-width: 100% !important; font-size: 11px; }
+      table.shift-grid th, table.shift-grid td { border: 1px solid #cbd5e1 !important; padding: 5px !important; }
+      .print-header { display: block !important; margin-bottom: 12px; border-bottom: 2px solid #0f172a; padding-bottom: 6px; }
+    }
   </style>
 </head>
 <body>
-
   <div id="toast-container" class="toast-wrap"></div>
 
   <!-- ==================== LOGIN SCREEN ==================== -->
@@ -843,14 +556,12 @@
           <div id="adm-login-err" class="alert alert-error hidden"></div>
           <button type="submit" class="btn btn-dark btn-full">Entra nel Pannello Admin</button>
           <div class="alert alert-warn">
-            <strong>Password demo:</strong> <code>admin123</code> (modificabile dalla scheda Impostazioni).
+            <strong>Password demo:</strong> <code>admin123</code> (modificabile in Impostazioni).
           </div>
         </form>
       </div>
     </div>
-    <p class="login-footer">
-      Stato archivio: <span id="login-sync-badge" class="sync-badge">&bull; Locale</span>
-    </p>
+    <p class="login-footer">Stato archivio: <span id="login-sync-badge" class="sync-badge">&bull; Locale</span></p>
   </section>
 
   <!-- ==================== ADMIN VIEW ==================== -->
@@ -861,15 +572,10 @@
           <div class="brand-icon">TR</div>
           <div>
             <p class="brand-title">Turni Reparto</p>
-            <p class="brand-sub">
-              <span>Pannello Admin</span>
-              <span id="admin-sync-badge" class="sync-badge">&bull; Locale</span>
-            </p>
+            <p class="brand-sub"><span>Pannello Admin</span><span id="admin-sync-badge" class="sync-badge">&bull; Locale</span></p>
           </div>
         </div>
-        <div class="topbar-actions">
-          <button type="button" id="btn-admin-logout" class="btn btn-soft btn-sm">Esci</button>
-        </div>
+        <button type="button" id="btn-admin-logout" class="btn btn-soft btn-sm">Esci</button>
       </div>
     </header>
 
@@ -878,30 +584,34 @@
         <button type="button" class="tab-btn active" data-admin-tab="grid">Griglia Turni</button>
         <button type="button" class="tab-btn" data-admin-tab="search">Cerca Turni</button>
         <button type="button" class="tab-btn" data-admin-tab="colleagues">Colleghi (<span id="count-colleagues">0</span>)</button>
+        <button type="button" class="tab-btn" data-admin-tab="holidays">Festività (<span id="count-holidays">0</span>)</button>
         <button type="button" class="tab-btn" data-admin-tab="notifs">Notifiche</button>
         <button type="button" class="tab-btn" data-admin-tab="settings">Impostazioni</button>
       </div>
     </nav>
 
     <main class="container">
+      <div id="admin-print-header" class="print-header"></div>
+
       <!-- TAB: GRIGLIA TURNI -->
       <div id="admin-tab-grid">
         <div class="card">
           <div class="week-bar">
             <div class="week-nav">
-              <button type="button" id="btn-prev-week" class="btn btn-soft btn-sm" aria-label="Settimana precedente">&larr;</button>
+              <button type="button" id="btn-prev-week" class="btn btn-soft btn-sm">&larr;</button>
               <div id="week-label" class="week-label">Settimana</div>
-              <button type="button" id="btn-next-week" class="btn btn-soft btn-sm" aria-label="Settimana successiva">&rarr;</button>
+              <button type="button" id="btn-next-week" class="btn btn-soft btn-sm">&rarr;</button>
             </div>
             <div class="week-actions">
               <button type="button" id="btn-this-week" class="btn btn-soft btn-sm">Oggi</button>
-              <button type="button" id="btn-open-plan-week" class="btn btn-primary btn-sm">Pianifica settimana</button>
-              <button type="button" id="btn-reset-weekend" class="btn btn-warn btn-sm">Ripristina weekend a base</button>
-              <button type="button" id="btn-save-week-notify" class="btn btn-wa btn-sm">Salva settimana e notifica</button>
+              <button type="button" id="btn-apply-lun-ven" class="btn btn-primary btn-sm">Applica base Lun–Ven</button>
+              <button type="button" id="btn-reset-weekend" class="btn btn-warn btn-sm">Ripristina weekend</button>
+              <button type="button" id="btn-admin-pdf" class="btn btn-soft btn-sm">Scarica PDF</button>
+              <button type="button" id="btn-notify-all" class="btn btn-wa btn-sm">Invia notifica a tutti</button>
             </div>
           </div>
           <div class="muted" style="margin-top:8px;">
-            Modello settimanale (<code>weekBase</code>) + eccezioni su data (<code>overrides</code>). Le celle con bordo ambra restano protette salvo scelta esplicita.
+            Base settimanale Lun–Ven applicabile con un clic; Sab–Dom e singoli giorni modificabili manualmente tramite <strong>override</strong> protetto.
           </div>
         </div>
 
@@ -918,7 +628,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Database &amp; Cerca Turni</h2>
-            <span class="muted" id="admin-search-count">0 risultati</span>
+            <span class="muted" id="admin-search-count">Imposta un filtro per cercare</span>
           </div>
           <div class="grid-4">
             <div class="field"><label for="adm-s-exact">Data esatta</label><input id="adm-s-exact" class="input" type="date" /></div>
@@ -947,19 +657,53 @@
             <div class="field"><label for="fc-name">Nome e cognome</label><input id="fc-name" class="input" type="text" required placeholder="es. Luca Bianchi" /></div>
             <div class="field"><label for="fc-user">Nome utente</label><input id="fc-user" class="input" type="text" required placeholder="es. luca" /></div>
             <div class="field"><label for="fc-pin">PIN accesso</label><input id="fc-pin" class="input" type="text" required placeholder="es. 4321" /></div>
-            <div class="field"><label for="fc-phone">WhatsApp (con prefisso)</label><input id="fc-phone" class="input" type="tel" placeholder="es. +393331234567" /></div>
-            <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+            <div class="field"><label for="fc-phone">WhatsApp</label><input id="fc-phone" class="input" type="tel" placeholder="es. +393331234567" /></div>
+            <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
               <button type="submit" class="btn btn-primary" id="btn-save-colleague">+ Salva collega</button>
             </div>
           </form>
         </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Elenco colleghi</h2><span class="muted">Sola lettura per i colleghi</span></div>
+          <div id="colleagues-list"></div>
+        </div>
+      </div>
 
+      <!-- TAB: FESTIVITÀ -->
+      <div id="admin-tab-holidays" class="hidden">
         <div class="card">
           <div class="card-header">
-            <h2 class="card-title">Elenco colleghi</h2>
-            <span class="muted">I colleghi sono in sola lettura</span>
+            <div>
+              <h2 class="card-title">Festività del reparto</h2>
+              <div class="muted">Aggiungi, modifica, attiva/disattiva o assegna un override sul turno del giorno.</div>
+            </div>
+            <button type="button" id="btn-seed-holidays" class="btn btn-soft btn-sm">Carica festività IT</button>
           </div>
-          <div id="colleagues-list"></div>
+          <form id="form-holiday" class="grid-4">
+            <div class="field"><label for="fh-date">Data</label><input id="fh-date" class="input" type="date" required /></div>
+            <div class="field"><label for="fh-name">Nome festività</label><input id="fh-name" class="input" type="text" required placeholder="es. Natale" /></div>
+            <div class="field"><label for="fh-colleague">Override collega</label><select id="fh-colleague" class="select"></select></div>
+            <div class="field">
+              <label for="fh-shift">Turno giorno</label>
+              <select id="fh-shift" class="select">
+                <option value="Festivo">Festivo</option>
+                <option value="Mattina">Mattina</option>
+                <option value="Pomeriggio">Pomeriggio</option>
+                <option value="Sera">Sera</option>
+                <option value="Spezzato">Spezzato</option>
+                <option value="Riposo">Riposo</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1 / -2;"><label for="fh-notes">Note</label><input id="fh-notes" class="input" type="text" placeholder="es. Turnazione ridotta..." /></div>
+            <div style="display:flex; align-items:flex-end; gap:6px;">
+              <button type="submit" class="btn btn-primary btn-full" id="btn-save-holiday">+ Salva</button>
+              <button type="button" class="btn btn-soft hidden" id="btn-cancel-holiday">Annulla</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2 class="card-title">Elenco festività</h2><span class="muted" id="holidays-count">0 festività</span></div>
+          <div id="holidays-list"></div>
         </div>
       </div>
 
@@ -984,41 +728,28 @@
               <button type="submit" class="btn btn-dark">Aggiorna password</button>
             </form>
           </div>
-
           <div class="card">
             <h2 class="card-title" style="margin-bottom:10px;">Orari predefiniti (Preset)</h2>
             <form id="form-presets" class="form-stack">
-              <div class="grid-3">
+              <div class="grid-2">
                 <div class="field"><label for="pre-m-start">Mattina inizio</label><input id="pre-m-start" class="input" type="time" /></div>
                 <div class="field"><label for="pre-m-end">Mattina fine</label><input id="pre-m-end" class="input" type="time" /></div>
-                <div class="field"><label>Etichetta</label><input class="input" type="text" value="Mattina" disabled /></div>
-              </div>
-              <div class="grid-3">
                 <div class="field"><label for="pre-p-start">Pomeriggio inizio</label><input id="pre-p-start" class="input" type="time" /></div>
                 <div class="field"><label for="pre-p-end">Pomeriggio fine</label><input id="pre-p-end" class="input" type="time" /></div>
-                <div class="field"><label>Etichetta</label><input class="input" type="text" value="Pomeriggio" disabled /></div>
-              </div>
-              <div class="grid-3">
                 <div class="field"><label for="pre-s-start">Sera inizio</label><input id="pre-s-start" class="input" type="time" /></div>
                 <div class="field"><label for="pre-s-end">Sera fine</label><input id="pre-s-end" class="input" type="time" /></div>
-                <div class="field"><label>Etichetta</label><input class="input" type="text" value="Sera" disabled /></div>
               </div>
-              <button type="submit" class="btn btn-primary">Salva orari predefiniti</button>
+              <button type="submit" class="btn btn-primary">Salva orari</button>
             </form>
           </div>
         </div>
-
         <div class="card">
-          <h2 class="card-title" style="margin-bottom:6px;">Notifiche Push (OneSignal) &amp; Database Cloud (Firebase)</h2>
-          <p class="muted" style="margin-top:0; margin-bottom:14px;">
-            SDK OneSignal v16 attivo nell'intestazione con App ID <code>67057e31-9741-4d38-b7fb-fa6597e088ff</code>.
-          </p>
+          <h2 class="card-title" style="margin-bottom:10px;">OneSignal REST API (opzionale per invio automatico)</h2>
           <form id="form-integrations" class="form-stack">
             <div class="grid-2">
-              <div class="field"><label for="set-os-appid">OneSignal App ID</label><input id="set-os-appid" class="input" type="text" placeholder="67057e31-9741-4d38-b7fb-fa6597e088ff" /></div>
-              <div class="field"><label for="set-os-restkey">OneSignal REST API Key</label><input id="set-os-restkey" class="input" type="password" placeholder="Chiave REST (opzionale)" /></div>
+              <div class="field"><label for="set-os-appid">OneSignal App ID</label><input id="set-os-appid" class="input" type="text" /></div>
+              <div class="field"><label for="set-os-restkey">OneSignal REST API Key</label><input id="set-os-restkey" class="input" type="password" /></div>
             </div>
-            <div class="field"><label for="set-fb-config">Firebase Config JSON (opzionale)</label><textarea id="set-fb-config" class="textarea" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea></div>
             <div style="display:flex; justify-content:flex-end;"><button type="submit" class="btn btn-primary">Salva configurazioni</button></div>
           </form>
         </div>
@@ -1037,7 +768,7 @@
             <p class="brand-sub"><span>Modalità sola lettura</span><span id="col-sync-badge" class="sync-badge">&bull; Locale</span></p>
           </div>
         </div>
-        <div class="topbar-actions"><button type="button" id="btn-col-logout" class="btn btn-soft btn-sm">Esci</button></div>
+        <button type="button" id="btn-col-logout" class="btn btn-soft btn-sm">Esci</button>
       </div>
     </header>
 
@@ -1050,7 +781,8 @@
     </nav>
 
     <main class="container-narrow">
-      <!-- Banner Push OneSignal (si colora di verde quando attivo/iscritto) -->
+      <div id="col-print-header" class="print-header"></div>
+
       <div id="push-status-banner" class="card alert-info" style="margin-bottom:16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <div>
@@ -1071,7 +803,10 @@
               <div id="col-week-label" class="week-label">Settimana</div>
               <button type="button" id="btn-col-next-week" class="btn btn-soft btn-sm">&rarr;</button>
             </div>
-            <button type="button" id="btn-col-this-week" class="btn btn-primary btn-sm">Oggi</button>
+            <div class="week-actions">
+              <button type="button" id="btn-col-this-week" class="btn btn-primary btn-sm">Oggi</button>
+              <button type="button" id="btn-col-pdf" class="btn btn-soft btn-sm">Scarica PDF</button>
+            </div>
           </div>
         </div>
         <div id="col-shifts-list"></div>
@@ -1081,7 +816,7 @@
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Cerca i tuoi turni</h2>
-            <span class="muted" id="col-search-count">0 risultati</span>
+            <span class="muted" id="col-search-count">Imposta un filtro per cercare</span>
           </div>
           <div class="grid-3">
             <div class="field"><label for="col-s-exact">Data esatta</label><input id="col-s-exact" class="input" type="date" /></div>
@@ -1110,8 +845,8 @@
     </main>
   </section>
 
-  <!-- ==================== MODAL: MODIFICA / ECCEZIONE TURNO ==================== -->
-  <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+  <!-- ==================== MODAL: MODIFICA / INSERISCI OVERRIDE ==================== -->
+  <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
@@ -1120,153 +855,118 @@
         </div>
         <button type="button" id="sm-close" class="modal-close" aria-label="Chiudi">&times;</button>
       </div>
-
       <div class="preset-pills" id="sm-presets"></div>
-
       <form id="form-shift" class="form-stack">
-        <div class="field">
-          <label for="sm-label">Etichetta / Tipo turno</label>
-          <input id="sm-label" class="input" type="text" required placeholder="es. Mattina, Spezzato, Riposo" />
-        </div>
+        <div class="field"><label for="sm-label">Etichetta / Tipo turno</label><input id="sm-label" class="input" type="text" required /></div>
         <div class="grid-2">
           <div class="field"><label for="sm-start">Ora inizio</label><input id="sm-start" class="input" type="time" /></div>
           <div class="field"><label for="sm-end">Ora fine</label><input id="sm-end" class="input" type="time" /></div>
         </div>
-
-        <div id="sm-split-wrap" class="split-box hidden">
+        <div id="sm-split-wrap" class="hidden" style="border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 12px; background:var(--surface-alt);">
           <div class="muted" style="font-weight:700; margin-bottom:8px;">Seconda fascia (turno spezzato)</div>
           <div class="grid-2">
             <div class="field"><label for="sm-start2">Ora inizio 2</label><input id="sm-start2" class="input" type="time" /></div>
             <div class="field"><label for="sm-end2">Ora fine 2</label><input id="sm-end2" class="input" type="time" /></div>
           </div>
         </div>
-
-        <div class="field">
-          <label for="sm-notes">Note (opzionale)</label>
-          <textarea id="sm-notes" class="textarea" rows="2" placeholder="es. Cambio concordato, copertura weekend..."></textarea>
-        </div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="sm-manual-override" checked />
-          <span>Salva come eccezione manuale (<code>override</code> protetto da pianificazione base)</span>
-        </label>
+        <div class="field"><label for="sm-notes">Note (opzionale)</label><textarea id="sm-notes" class="textarea" rows="2"></textarea></div>
         <div class="modal-actions">
-          <button type="button" id="sm-reset-override" class="btn btn-warn btn-sm hidden" style="margin-right:auto;">Ripristina a base</button>
+          <button type="button" id="sm-delete" class="btn btn-danger hidden" style="margin-right:auto;">Elimina override</button>
           <button type="button" id="sm-cancel" class="btn btn-soft">Annulla</button>
-          <button type="submit" class="btn btn-primary">Salva e notifica</button>
+          <button type="submit" class="btn btn-primary">Salva override</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: PIANIFICA SETTIMANA ==================== -->
-  <div id="plan-week-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+  <!-- ==================== MODAL: BASE SETTIMANALE LUN-VEN ==================== -->
+  <div id="base-week-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
-          <h3 id="pw-title" class="modal-title">Pianifica settimana</h3>
-          <p id="pw-subtitle" class="muted" style="margin:2px 0 0;"></p>
+          <h3 class="modal-title">Applica base settimanale Lun–Ven</h3>
+          <p class="muted" style="margin:2px 0 0;">Gli override manuali (es. weekend o singoli giorni) restano protetti.</p>
         </div>
-        <button type="button" id="pw-close" class="modal-close" aria-label="Chiudi">&times;</button>
+        <button type="button" id="bw-close" class="modal-close" aria-label="Chiudi">&times;</button>
       </div>
-
-      <div class="preset-pills" id="pw-presets"></div>
-
-      <form id="form-plan-week" class="form-stack">
-        <div class="grid-2">
-          <div class="field">
-            <label for="pw-target">Destinatario</label>
-            <select id="pw-target" class="select"></select>
-          </div>
-          <div class="field">
-            <label for="pw-scope">Giorni da aggiornare</label>
-            <select id="pw-scope" class="select">
-              <option value="weekdays">Feriali (Lun–Ven) + Weekend Riposo</option>
-              <option value="all">Tutti i giorni (Lun–Dom)</option>
-              <option value="weekend">Solo Weekend (Sab–Dom)</option>
-            </select>
-          </div>
-        </div>
+      <form id="form-base-week" class="form-stack">
         <div class="field">
-          <label for="pw-label">Etichetta turno</label>
-          <input id="pw-label" class="input" type="text" required value="Mattina" />
+          <label for="bw-type">Turno base Lun–Ven</label>
+          <select id="bw-type" class="select">
+            <option value="Mattina">Mattina</option>
+            <option value="Pomeriggio">Pomeriggio</option>
+            <option value="Sera">Sera</option>
+            <option value="Spezzato">Spezzato</option>
+          </select>
         </div>
         <div class="grid-2">
-          <div class="field"><label for="pw-start">Ora inizio</label><input id="pw-start" class="input" type="time" /></div>
-          <div class="field"><label for="pw-end">Ora fine</label><input id="pw-end" class="input" type="time" /></div>
+          <div class="field"><label for="bw-start">Ora inizio</label><input id="bw-start" class="input" type="time" value="07:00" /></div>
+          <div class="field"><label for="bw-end">Ora fine</label><input id="bw-end" class="input" type="time" value="13:30" /></div>
         </div>
-        <div id="pw-split-wrap" class="split-box hidden">
-          <div class="muted" style="font-weight:700; margin-bottom:8px;">Seconda fascia (turno spezzato)</div>
+        <div id="bw-split-wrap" class="hidden" style="border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 12px; background:var(--surface-alt);">
           <div class="grid-2">
-            <div class="field"><label for="pw-start2">Ora inizio 2</label><input id="pw-start2" class="input" type="time" /></div>
-            <div class="field"><label for="pw-end2">Ora fine 2</label><input id="pw-end2" class="input" type="time" /></div>
+            <div class="field"><label for="bw-start2">Ora inizio 2</label><input id="bw-start2" class="input" type="time" value="16:00" /></div>
+            <div class="field"><label for="bw-end2">Ora fine 2</label><input id="bw-end2" class="input" type="time" value="20:00" /></div>
           </div>
         </div>
-        <label class="checkbox-row">
-          <input type="checkbox" id="pw-preserve-overrides" checked />
-          <span>Non sovrascrivere le eccezioni manuali (<code>override</code>) già presenti</span>
-        </label>
         <div class="modal-actions">
-          <button type="button" id="pw-cancel" class="btn btn-soft">Annulla</button>
-          <button type="submit" class="btn btn-primary">Applica alla settimana</button>
+          <button type="button" id="bw-cancel" class="btn btn-soft">Annulla</button>
+          <button type="submit" class="btn btn-primary">Applica a Lun–Ven</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL: AVVISO WHATSAPP DOPO SALVATAGGIO ==================== -->
-  <div id="wa-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+  <!-- ==================== MODAL: RIEPILOGO NOTIFICA A TUTTI ==================== -->
+  <div id="notify-all-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
         <div>
-          <h3 id="wa-title" class="modal-title">Riepilogo notifiche pronto</h3>
-          <p class="muted" style="margin:2px 0 0;">Notifiche interne registrate senza duplicati.</p>
+          <h3 class="modal-title">Riepilogo notifiche settimanali</h3>
+          <p class="muted" style="margin:2px 0 0;">Una notifica raggruppata per collega (anti-spam).</p>
         </div>
-        <button type="button" id="wa-close" class="modal-close" aria-label="Chiudi">&times;</button>
+        <button type="button" id="na-close" class="modal-close" aria-label="Chiudi">&times;</button>
       </div>
-      <div id="wa-preview" class="alert alert-wa" style="margin-bottom:14px; white-space:pre-line;"></div>
+      <div id="na-list" style="max-height:55vh; overflow-y:auto;"></div>
       <div class="modal-actions">
-        <button type="button" id="wa-skip" class="btn btn-soft">Chiudi</button>
-        <a id="wa-send-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Avvisa su WhatsApp</a>
+        <button type="button" id="na-cancel" class="btn btn-soft">Chiudi</button>
+        <button type="button" id="na-confirm" class="btn btn-wa">Registra e invia a tutti</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== VANILLA JS APP ==================== -->
   <script>
     (function () {
       'use strict';
 
-      const LS_STATE = 'turni_reparto_v5_state';
-      const LS_CONFIG = 'turni_reparto_v3_config';
-      const DEFAULT_ONESIGNAL_APP_ID = '67057e31-9741-4d38-b7fb-fa6597e088ff';
-
-      const PRESET_NAMES = [
-        'Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato',
-        'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'
-      ];
-      const NO_HOURS_PRESETS = ['Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
+      const LS_STATE = 'turni_reparto_v4_state';
+      const LS_CONFIG = 'turni_reparto_v4_config';
+      const PRESET_NAMES = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato', 'Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
+      const NO_HOURS_PRESETS = ['Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
       const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
       const DAYS_LONG = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
       const MONTHS_SHORT = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
 
+      let memoryState = null;
+      let memoryConfig = null;
+      let usingMemoryFallback = false;
+
       let state = {
         colleagues: [],
-        shifts: [],
         weekBase: {},
         overrides: {},
-        lastNotifiedSnapshot: { weekBase: {}, overrides: {} },
+        holidays: [],
         notifications: []
       };
 
       let config = {
         adminPassword: 'admin123',
-        oneSignalAppId: DEFAULT_ONESIGNAL_APP_ID,
+        oneSignalAppId: '67057e31-9741-4d38-b7fb-fa6597e088ff',
         oneSignalRestKey: '',
-        firebaseConfigJson: '',
         presetHours: {
-          Mattina:    { start: '07:00', end: '13:30' },
+          Mattina: { start: '07:00', end: '13:30' },
           Pomeriggio: { start: '13:30', end: '20:00' },
-          Sera:       { start: '20:00', end: '23:30' }
+          Sera: { start: '20:00', end: '23:30' }
         }
       };
 
@@ -1275,427 +975,204 @@
       let adminWeekStart = getMonday(new Date());
       let colWeekStart = getMonday(new Date());
       let editingColId = null;
+      let editingHolidayId = null;
       let editingShiftCtx = null;
       let selectedPresetType = 'Mattina';
-      let planPresetType = 'Mattina';
+      let pendingBatchNotifications = [];
 
       function safeGetLS(key) {
-        try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (_) {
+          usingMemoryFallback = true;
+        }
+        return null;
       }
+
       function safeSetLS(key, val) {
-        try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) { /* sandbox */ }
+        try {
+          if (window.localStorage) {
+            window.localStorage.setItem(key, val);
+            return true;
+          }
+        } catch (_) {
+          usingMemoryFallback = true;
+        }
+        return false;
       }
-      function cloneObj(o) { return JSON.parse(JSON.stringify(o)); }
-      function uid(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
+
+      function uid(prefix) { return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6); }
       function esc(str) {
         return String(str == null ? '' : str)
           .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       }
-
-      // -------------------- DATE & ISO WEEK --------------------
       function pad(n) { return String(n).padStart(2, '0'); }
-      function toISO(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
-      function parseISO(str) {
-        const p = String(str || '').split('-');
-        return p.length === 3 ? new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])) : new Date();
-      }
+      function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+      function parseISO(s) { const p = String(s || '').split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
       function getMonday(d) {
         const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        const day = dt.getDay();
-        dt.setDate(dt.getDate() + (day === 0 ? -6 : 1 - day));
+        const diff = dt.getDay() === 0 ? -6 : 1 - dt.getDay();
+        dt.setDate(dt.getDate() + diff);
         return dt;
       }
-      function addDays(d, days) {
-        const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        dt.setDate(dt.getDate() + days);
-        return dt;
-      }
-      function getWeekKey(mondayDate) {
-        const d = new Date(Date.UTC(mondayDate.getFullYear(), mondayDate.getMonth(), mondayDate.getDate()));
-        const dayNum = d.getUTCDay() || 7;
-        d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-        const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-        const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-        return d.getUTCFullYear() + '-W' + pad(weekNo);
-      }
+      function addDays(d, n) { const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate()); dt.setDate(dt.getDate() + n); return dt; }
+      function getWeekKey(mon) { return toISO(mon); }
       function formatWeekLabel(mon) {
         const sun = addDays(mon, 6);
         return mon.getDate() + ' ' + MONTHS_SHORT[mon.getMonth()] + ' - ' + sun.getDate() + ' ' + MONTHS_SHORT[sun.getMonth()] + ' ' + sun.getFullYear();
       }
       function formatDateIT(iso) {
         const dt = parseISO(iso);
-        const dayIdx = (dt.getDay() + 6) % 7;
-        return DAYS_LONG[dayIdx] + ' ' + dt.getDate() + ' ' + MONTHS_SHORT[dt.getMonth()] + ' ' + dt.getFullYear();
+        return DAYS_LONG[(dt.getDay() + 6) % 7] + ' ' + dt.getDate() + ' ' + MONTHS_SHORT[dt.getMonth()] + ' ' + dt.getFullYear();
       }
       function getDayStatus(iso) {
-        const todayIso = toISO(new Date());
-        if (iso < todayIso) return { text: 'Passato', cls: 'st-past' };
-        if (iso > todayIso) return { text: 'Futuro', cls: 'st-future' };
+        const today = toISO(new Date());
+        if (iso < today) return { text: 'Passato', cls: 'st-past' };
+        if (iso > today) return { text: 'Futuro', cls: 'st-future' };
         return { text: 'Oggi', cls: 'st-today' };
       }
-      function typeClass(type) {
-        const clean = String(type || 'Personalizzato').replace(/\s+/g, '');
-        const allowed = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato', 'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge104'];
-        return allowed.includes(clean) ? 't-' + clean : 't-Personalizzato';
+      function typeClass(t) {
+        const c = String(t || 'Personalizzato').replace(/\s+/g, '');
+        const ok = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato', 'Riposo', 'Festivo', 'Ferie', 'Malattia', 'Permesso', 'Legge104'];
+        return ok.includes(c) ? 't-' + c : 't-Personalizzato';
+      }
+      function formatHours(sh) {
+        if (!sh) return '';
+        const h1 = (sh.start || sh.end) ? ((sh.start || '--:--') + '–' + (sh.end || '--:--')) : '';
+        const h2 = (sh.start2 || sh.end2) ? ((sh.start2 || '--:--') + '–' + (sh.end2 || '--:--')) : '';
+        if (h1 && h2) return h1 + ' / ' + h2;
+        return h1 || h2 || '';
       }
 
-      // -------------------- SHIFT & OVERRIDE HELPERS --------------------
-      function makeShiftObj(type, label, start, end, notes, start2, end2) {
-        const isNoHours = NO_HOURS_PRESETS.includes(type);
-        const preset = config.presetHours[type] || { start: '', end: '' };
-        return {
-          type: type || 'Mattina',
-          label: label || type || 'Mattina',
-          start: start !== undefined ? start : (isNoHours ? '' : (preset.start || '')),
-          end: end !== undefined ? end : (isNoHours ? '' : (preset.end || '')),
-          start2: start2 || '',
-          end2: end2 || '',
-          notes: notes || ''
-        };
+      function defaultHolidays(year) {
+        return [
+          { id: 'h_' + year + '_0101', date: year + '-01-01', name: 'Capodanno', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_0106', date: year + '-01-06', name: 'Epifania', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_0425', date: year + '-04-25', name: 'Liberazione', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_0501', date: year + '-05-01', name: 'Festa Lavoratori', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_0602', date: year + '-06-02', name: 'Repubblica', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_0815', date: year + '-08-15', name: 'Ferragosto', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_1101', date: year + '-11-01', name: 'Ognissanti', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_1208', date: year + '-12-08', name: 'Immacolata', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_1225', date: year + '-12-25', name: 'Natale', colleagueId: '', shiftType: 'Festivo', notes: '', active: true },
+          { id: 'h_' + year + '_1226', date: year + '-12-26', name: 'Santo Stefano', colleagueId: '', shiftType: 'Festivo', notes: '', active: true }
+        ];
       }
 
-      function formatShiftHours(sh) {
-        const first = (sh.start || sh.end) ? ((sh.start || '--:--') + '–' + (sh.end || '--:--')) : '';
-        const second = (sh.start2 || sh.end2) ? ((sh.start2 || '--:--') + '–' + (sh.end2 || '--:--')) : '';
-        if (first && second) return first + ' / ' + second;
-        return first || second || '';
-      }
-
-      function ensureWeekBase(weekKey, source = state) {
-        if (!source.weekBase[weekKey]) source.weekBase[weekKey] = {};
-        source.colleagues.forEach((c) => {
-          if (!Array.isArray(source.weekBase[weekKey][c.id]) || source.weekBase[weekKey][c.id].length !== 7) {
-            source.weekBase[weekKey][c.id] = [
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
-            ];
-          }
-        });
-      }
-
-      function getEffectiveShift(weekKey, dayIndex, isoDate, colleagueId, source = state) {
-        const dayOv = source.overrides && source.overrides[isoDate];
-        const ov = dayOv && dayOv[colleagueId];
-        if (ov && ov.manual) {
-          return {
-            shift: makeShiftObj(ov.type, ov.label, ov.start, ov.end, ov.notes, ov.start2, ov.end2),
-            isOverride: true,
-            isWeekend: dayIndex >= 5
-          };
-        }
-        const baseArr = (source.weekBase && source.weekBase[weekKey] && source.weekBase[weekKey][colleagueId]) || [];
-        const base = baseArr[dayIndex] || makeShiftObj('Riposo', 'Riposo', '', '', '', '', '');
-        return {
-          shift: makeShiftObj(base.type, base.label, base.start, base.end, base.notes, base.start2, base.end2),
-          isOverride: false,
-          isWeekend: dayIndex >= 5
-        };
-      }
-
-      function syncMaterializedShifts() {
-        const list = [];
-        const weekKeys = new Set(Object.keys(state.weekBase));
-        weekKeys.add(getWeekKey(adminWeekStart));
-        weekKeys.forEach((wk) => {
-          const match = /^(\d{4})-W(\d{2})$/.exec(wk);
-          if (!match) return;
-          const jan4 = new Date(Date.UTC(Number(match[1]), 0, 4));
-          const jan4Day = jan4.getUTCDay() || 7;
-          const monUtc = new Date(jan4);
-          monUtc.setUTCDate(jan4.getUTCDate() - (jan4Day - 1) + (Number(match[2]) - 1) * 7);
-          const mon = new Date(monUtc.getUTCFullYear(), monUtc.getUTCMonth(), monUtc.getUTCDate());
-          for (let i = 0; i < 7; i++) {
-            const iso = toISO(addDays(mon, i));
-            state.colleagues.forEach((col) => {
-              const eff = getEffectiveShift(wk, i, iso, col.id, state);
-              list.push({
-                id: wk + '_' + iso + '_' + col.id,
-                colleagueId: col.id,
-                date: iso,
-                dayIndex: i,
-                isOverride: eff.isOverride,
-                type: eff.shift.type,
-                label: eff.shift.label,
-                start: eff.shift.start,
-                end: eff.shift.end,
-                start2: eff.shift.start2,
-                end2: eff.shift.end2,
-                notes: eff.shift.notes
-              });
-            });
-          }
-        });
-        state.shifts = list;
-      }
-
-      function seedDemoData() {
+      function seedDemo() {
         const mon = getMonday(new Date());
         const wk = getWeekKey(mon);
         const c1 = { id: 'col_mario', name: 'Mario Rossi', username: 'mario', pin: '1234', phone: '+393331112233' };
         const c2 = { id: 'col_giulia', name: 'Giulia Verdi', username: 'giulia', pin: '5678', phone: '+393334445566' };
         const weekBase = {
           [wk]: {
-            [c1.id]: [
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Apertura reparto', '', ''),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
-              makeShiftObj('Spezzato', 'Spezzato', '07:30', '12:00', 'Rientro cassa', '16:00', '20:00'),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
-            ],
-            [c2.id]: [
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Cassa 1', '', ''),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
-              makeShiftObj('Sera', 'Sera', '20:00', '23:30', '', '', ''),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
-            ]
+            [c1.id]: {
+              0: { type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', start2: '', end2: '', notes: '' },
+              1: { type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', start2: '', end2: '', notes: '' },
+              2: { type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', start2: '', end2: '', notes: '' },
+              3: { type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', start2: '', end2: '', notes: '' },
+              4: { type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', start2: '', end2: '', notes: '' }
+            },
+            [c2.id]: {
+              0: { type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', start2: '', end2: '', notes: '' },
+              1: { type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', start2: '', end2: '', notes: '' },
+              2: { type: 'Spezzato', label: 'Spezzato', start: '07:00', end: '12:00', start2: '16:00', end2: '20:00', notes: 'Rientro inventario' },
+              3: { type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', start2: '', end2: '', notes: '' },
+              4: { type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', start2: '', end2: '', notes: '' }
+            }
           }
         };
-        const sunIso = toISO(addDays(mon, 6));
-        const overrides = {
-          [sunIso]: {
-            [c1.id]: Object.assign(makeShiftObj('Personalizzato', 'Inventario', '08:00', '13:00', 'Weekend congelato', '', ''), { manual: true, weekend: true })
-          }
-        };
-        const notifications = [
-          {
-            id: uid('nf'),
-            colleagueId: c1.id,
-            colleagueName: c1.name,
-            message: 'Pianificazione ' + wk + ': turni settimanali aggiornati.',
-            createdAt: Date.now() - 3600000,
-            read: false
-          }
-        ];
         return {
           colleagues: [c1, c2],
-          shifts: [],
           weekBase,
-          overrides,
-          lastNotifiedSnapshot: { weekBase: cloneObj(weekBase), overrides: cloneObj(overrides) },
-          notifications
+          overrides: {},
+          holidays: defaultHolidays(mon.getFullYear()),
+          notifications: []
         };
+      }
+
+      function updateSyncBadges() {
+        const label = usingMemoryFallback ? '• Memoria' : '• Locale';
+        ['login-sync-badge', 'admin-sync-badge', 'col-sync-badge'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = label;
+          el.className = usingMemoryFallback ? 'sync-badge' : 'sync-badge cloud';
+        });
       }
 
       function loadAll() {
         const rawCfg = safeGetLS(LS_CONFIG);
         if (rawCfg) {
-          try {
-            const p = JSON.parse(rawCfg);
-            if (p && typeof p === 'object') {
-              config = Object.assign({}, config, p);
-              if (p.presetHours) config.presetHours = Object.assign({}, config.presetHours, p.presetHours);
-            }
-          } catch (e) { /* default */ }
+          try { config = Object.assign({}, config, JSON.parse(rawCfg)); } catch (_) { config = memoryConfig || config; }
+        } else if (memoryConfig) {
+          config = memoryConfig;
         }
-        if (!config.oneSignalAppId) config.oneSignalAppId = DEFAULT_ONESIGNAL_APP_ID;
 
         const rawState = safeGetLS(LS_STATE);
         if (rawState) {
           try {
             const p = JSON.parse(rawState);
-            if (p && Array.isArray(p.colleagues) && p.colleagues.length > 0) {
-              state.colleagues = p.colleagues;
-              state.shifts = Array.isArray(p.shifts) ? p.shifts : [];
-              state.weekBase = p.weekBase && typeof p.weekBase === 'object' ? p.weekBase : {};
-              state.overrides = p.overrides && typeof p.overrides === 'object' ? p.overrides : {};
-              state.lastNotifiedSnapshot = p.lastNotifiedSnapshot && typeof p.lastNotifiedSnapshot === 'object'
-                ? p.lastNotifiedSnapshot
-                : { weekBase: cloneObj(state.weekBase), overrides: cloneObj(state.overrides) };
-              state.notifications = Array.isArray(p.notifications) ? p.notifications : [];
-              syncMaterializedShifts();
+            if (p && Array.isArray(p.colleagues) && p.colleagues.length) {
+              state = Object.assign({}, state, p);
+              memoryState = JSON.parse(JSON.stringify(state));
+              updateSyncBadges();
               return;
             }
-          } catch (e) { /* seed */ }
+          } catch (_) {}
         }
-        state = seedDemoData();
-        syncMaterializedShifts();
+        if (memoryState) {
+          state = memoryState;
+          updateSyncBadges();
+          return;
+        }
+        state = seedDemo();
         saveState();
       }
 
       function saveState() {
-        syncMaterializedShifts();
+        memoryState = JSON.parse(JSON.stringify(state));
         safeSetLS(LS_STATE, JSON.stringify(state));
+        updateSyncBadges();
       }
-      function saveConfig() { safeSetLS(LS_CONFIG, JSON.stringify(config)); }
 
-      // -------------------- TOAST & SYNC --------------------
+      function saveConfig() {
+        memoryConfig = JSON.parse(JSON.stringify(config));
+        safeSetLS(LS_CONFIG, JSON.stringify(config));
+        updateSyncBadges();
+      }
+
       function toast(msg, kind) {
         const wrap = document.getElementById('toast-container');
-        if (!wrap) return;
         const el = document.createElement('div');
         el.className = 'toast ' + (kind || '');
         el.textContent = msg;
         wrap.appendChild(el);
-        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3200);
+        setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3000);
       }
 
-      function updateSyncBadges(text, isCloud) {
-        ['login-sync-badge', 'admin-sync-badge', 'col-sync-badge'].forEach((id) => {
-          const el = document.getElementById(id);
-          if (!el) return;
-          el.textContent = '• ' + text;
-          el.className = isCloud ? 'sync-badge cloud' : 'sync-badge';
-        });
+      function getActiveHoliday(iso) {
+        return (state.holidays || []).find((h) => h.date === iso && h.active !== false) || null;
       }
 
-      // -------------------- PUSH STATUS BANNER (VERDE QUANDO ATTIVO) --------------------
-      async function refreshPushBanner() {
-        const banner = document.getElementById('push-status-banner');
-        const title = document.getElementById('push-status-title');
-        const desc = document.getElementById('push-status-desc');
-        const btn = document.getElementById('btn-enable-push');
-        if (!banner || !title || !desc || !btn) return;
-
-        let isGranted = ('Notification' in window && Notification.permission === 'granted');
-        let isSubscribed = false;
-
-        try {
-          if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription) {
-            isSubscribed = Boolean(window.OneSignal.User.PushSubscription.optedIn);
-          }
-        } catch (e) { /* ignore */ }
-
-        if (isGranted || isSubscribed) {
-          banner.className = 'card alert-wa';
-          title.textContent = 'Notifiche attive sul telefono';
-          desc.textContent = 'Dispositivo collegato per ricevere gli avvisi dei turni.';
-          btn.className = 'btn btn-wa btn-sm';
-          btn.textContent = 'Notifiche attive';
-        } else {
-          banner.className = 'card alert-info';
-          title.textContent = 'Notifiche sul telefono';
-          desc.innerHTML = 'Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi alla schermata Home</em>, poi apri l\'icona e attiva le notifiche.';
-          btn.className = 'btn btn-primary btn-sm';
-          btn.textContent = 'Attiva notifiche sul telefono';
-        }
-      }
-
-      function loginOneSignalUser(username) {
-        try {
-          window.OneSignalDeferred = window.OneSignalDeferred || [];
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            if (OneSignal && typeof OneSignal.login === 'function') {
-              await OneSignal.login(username);
-            }
-            refreshPushBanner();
-          });
-        } catch (e) { /* silenzioso */ }
-      }
-
-      // -------------------- DELTA & NOTIFICHE ANTI-SPAM --------------------
-      function computeWeekDeltaByColleague(weekMonday) {
-        const wk = getWeekKey(weekMonday);
-        ensureWeekBase(wk, state);
-        ensureWeekBase(wk, state.lastNotifiedSnapshot);
-
-        const result = {};
-        state.colleagues.forEach((col) => {
-          const changes = [];
-          for (let i = 0; i < 7; i++) {
-            const iso = toISO(addDays(weekMonday, i));
-            const before = getEffectiveShift(wk, i, iso, col.id, state.lastNotifiedSnapshot);
-            const after = getEffectiveShift(wk, i, iso, col.id, state);
-            const same =
-              before.shift.type === after.shift.type &&
-              before.shift.label === after.shift.label &&
-              before.shift.start === after.shift.start &&
-              before.shift.end === after.shift.end &&
-              before.shift.start2 === after.shift.start2 &&
-              before.shift.end2 === after.shift.end2 &&
-              before.shift.notes === after.shift.notes &&
-              before.isOverride === after.isOverride;
-            if (!same) {
-              changes.push({
-                dayIndex: i,
-                iso,
-                isWeekend: i >= 5,
-                isOverride: after.isOverride,
-                before: before.shift,
-                after: after.shift
-              });
-            }
-          }
-          if (changes.length > 0) result[col.id] = { colleague: col, changes };
-        });
-        return result;
-      }
-
-      function formatShiftMessage(colName, shift, actionLabel) {
-        const hours = formatShiftHours(shift);
-        const hText = hours ? ' (' + hours + ')' : '';
-        const note = shift.notes ? '\nNote: ' + shift.notes : '';
-        return 'Ciao ' + colName + ', ' + actionLabel + ':\n' +
-          formatDateIT(shift.date || shift.iso) + '\n' +
-          (shift.label || shift.type) + hText + note;
-      }
-
-      function buildWeeklySummaryMessage(col, weekMonday, changes) {
-        const wk = getWeekKey(weekMonday);
-        const lines = changes.map((ch) => {
-          const tag = ch.isOverride ? ' [Override]' : (ch.isWeekend ? ' [Weekend]' : '');
-          const h = formatShiftHours(ch.after);
-          return '• ' + DAYS_SHORT[ch.dayIndex] + ' ' + ch.iso.slice(5) + tag + ': ' + (ch.after.label || ch.after.type) + (h ? ' (' + h + ')' : '');
-        });
-        return 'Ciao ' + col.name + ', riepilogo turni ' + wk + ' (' + formatWeekLabel(weekMonday) + '):\n' + lines.join('\n');
-      }
-
-      function sendOneSignalPush(username, message) {
-        const appId = config.oneSignalAppId || DEFAULT_ONESIGNAL_APP_ID;
-        if (!appId || !config.oneSignalRestKey) return;
-        try {
-          fetch('https://api.onesignal.com/notifications', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': 'Key ' + config.oneSignalRestKey
-            },
-            body: JSON.stringify({
-              app_id: appId,
-              include_aliases: { external_id: [username] },
-              target_channel: 'push',
-              headings: { it: 'Turni Reparto', en: 'Turni Reparto' },
-              contents: { it: message, en: message }
-            })
-          }).catch(() => {});
-        } catch (e) { /* silenzioso */ }
-      }
-
-      function createNotification(col, message) {
-        state.notifications.unshift({
-          id: uid('nf'),
-          colleagueId: col.id,
-          colleagueName: col.name,
-          message,
-          createdAt: Date.now(),
-          read: false
-        });
-        if (state.notifications.length > 200) state.notifications = state.notifications.slice(0, 200);
-        sendOneSignalPush(col.username, message);
+      function getEffectiveShift(colleagueId, dateStr) {
+        const ov = state.overrides[dateStr] && state.overrides[dateStr][colleagueId];
+        if (ov) return { shift: ov, isOverride: true };
+        const dt = parseISO(dateStr);
+        const dayIdx = (dt.getDay() + 6) % 7;
+        const mon = getMonday(dt);
+        const wk = getWeekKey(mon);
+        const base = state.weekBase[wk] && state.weekBase[wk][colleagueId] && state.weekBase[wk][colleagueId][dayIdx];
+        if (base) return { shift: base, isOverride: false };
+        return { shift: null, isOverride: false };
       }
 
       function buildWhatsAppUrl(phone, text) {
         const digits = String(phone || '').replace(/[^\d]/g, '');
-        return 'https://wa.me/' + (digits ? digits + '/' : '') + '?text=' + encodeURIComponent(text);
+        return (digits ? 'https://wa.me/' + digits : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
       }
 
-      function openWhatsAppModal(phone, previewText) {
-        document.getElementById('wa-preview').textContent = previewText;
-        document.getElementById('wa-send-link').href = buildWhatsAppUrl(phone, previewText);
-        document.getElementById('wa-modal').classList.remove('hidden');
-      }
-
-      // -------------------- NAVIGAZIONE --------------------
       function showView(name) {
         document.getElementById('login-view').classList.toggle('hidden', name !== 'login');
         document.getElementById('admin-view').classList.toggle('hidden', name !== 'admin');
@@ -1703,156 +1180,156 @@
       }
 
       function switchAdminTab(tab) {
-        document.querySelectorAll('[data-admin-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.adminTab === tab));
-        ['grid', 'search', 'colleagues', 'notifs', 'settings'].forEach((t) => {
+        document.querySelectorAll('[data-admin-tab]').forEach((b) => b.classList.toggle('active', b.dataset.adminTab === tab));
+        ['grid', 'search', 'colleagues', 'holidays', 'notifs', 'settings'].forEach((t) => {
           document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
         });
         if (tab === 'grid') renderAdminGrid();
-        if (tab === 'search') { populateAdminSearchSelect(); renderAdminSearch(); }
+        if (tab === 'search') { populateAdminSearchSelect(); renderAdminSearch(false); }
         if (tab === 'colleagues') renderColleaguesList();
+        if (tab === 'holidays') { populateHolidaySelect(); renderHolidaysList(); }
         if (tab === 'notifs') renderAdminNotifs();
         if (tab === 'settings') fillSettingsForm();
       }
 
       function switchColTab(tab) {
-        document.querySelectorAll('[data-col-tab]').forEach((btn) => btn.classList.toggle('active', btn.dataset.colTab === tab));
+        document.querySelectorAll('[data-col-tab]').forEach((b) => b.classList.toggle('active', b.dataset.colTab === tab));
         ['shifts', 'search', 'notifs'].forEach((t) => {
           document.getElementById('col-tab-' + t).classList.toggle('hidden', t !== tab);
         });
         if (tab === 'shifts') renderColShifts();
-        if (tab === 'search') renderColSearch();
+        if (tab === 'search') renderColSearch(false);
         if (tab === 'notifs') renderColNotifs();
       }
 
-      // -------------------- RENDER ADMIN: GRIGLIA --------------------
+      // -------------------- RENDER ADMIN GRID --------------------
       function renderAdminGrid() {
-        const wk = getWeekKey(adminWeekStart);
-        ensureWeekBase(wk, state);
         document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
-        document.getElementById('week-label').textContent = wk + ' • ' + formatWeekLabel(adminWeekStart);
+        document.getElementById('count-holidays').textContent = String((state.holidays || []).filter((h) => h.active !== false).length);
+        document.getElementById('week-label').textContent = formatWeekLabel(adminWeekStart);
 
         const todayIso = toISO(new Date());
         const head = document.getElementById('admin-grid-head');
         const body = document.getElementById('admin-grid-body');
 
-        let headHtml = '<tr><th style="text-align:left; min-width:140px;">Collega</th>';
+        let hHtml = '<tr><th style="text-align:left; min-width:140px;">Collega</th>';
         for (let i = 0; i < 7; i++) {
           const d = addDays(adminWeekStart, i);
           const iso = toISO(d);
-          const cls = iso === todayIso ? 'today-col' : (i >= 5 ? 'weekend-col' : '');
-          headHtml += '<th class="' + cls + '">' + DAYS_SHORT[i] + '<br><span style="font-size:13px;">' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</span></th>';
+          const hol = getActiveHoliday(iso);
+          let cls = '';
+          if (hol) cls = 'holiday-col';
+          else if (iso === todayIso) cls = 'today-col';
+          else if (i >= 5) cls = 'weekend-col';
+          hHtml += '<th class="' + cls + '">' + DAYS_SHORT[i] + '<br><span style="font-size:13px;">' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</span>' +
+            (hol ? '<div><span class="holiday-pill">' + esc(hol.name) + '</span></div>' : '') + '</th>';
         }
-        headHtml += '</tr>';
-        head.innerHTML = headHtml;
+        hHtml += '</tr>';
+        head.innerHTML = hHtml;
 
         if (!state.colleagues.length) {
-          body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px; color:#64748b;">Nessun collega presente.</td></tr>';
+          body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:24px; color:#64748b;">Nessun collega.</td></tr>';
           return;
         }
 
-        let bodyHtml = '';
+        let bHtml = '';
         state.colleagues.forEach((col) => {
-          bodyHtml += '<tr><td class="col-name-cell">' + esc(col.name) + '<div class="muted" style="font-weight:500;">@' + esc(col.username) + '</div></td>';
+          bHtml += '<tr><td class="col-name-cell">' + esc(col.name) + '<div class="muted" style="font-weight:500;">@' + esc(col.username) + '</div></td>';
           for (let i = 0; i < 7; i++) {
             const iso = toISO(addDays(adminWeekStart, i));
-            const eff = getEffectiveShift(wk, i, iso, col.id, state);
-            const sh = eff.shift;
-            const hours = formatShiftHours(sh);
-            const waUrl = buildWhatsAppUrl(col.phone, formatShiftMessage(col.name, Object.assign({}, sh, { date: iso }), eff.isOverride ? 'eccezione turno' : 'promemoria turno'));
-            const tdCls = i >= 5 ? 'weekend-col' : '';
-            bodyHtml += '<td class="' + tdCls + '">' +
-              '<div class="grid-cell ' + (eff.isOverride ? 'is-override' : '') + '" data-col="' + esc(col.id) + '" data-date="' + iso + '" data-idx="' + i + '">' +
-                '<div class="cell-top">' +
-                  '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span>' +
-                  (eff.isOverride ? '<span class="override-badge">Modificato</span>' : '') +
-                '</div>' +
-                (hours ? '<span class="shift-hours">' + esc(hours) + '</span>' : '') +
-                (sh.notes ? '<span class="shift-note" title="' + esc(sh.notes) + '">' + esc(sh.notes) + '</span>' : '') +
-                '<a class="cell-wa-link" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>' +
-              '</div></td>';
+            const { shift, isOverride } = getEffectiveShift(col.id, iso);
+            if (!shift) {
+              bHtml += '<td><div class="grid-cell empty" data-col="' + esc(col.id) + '" data-date="' + iso + '">+</div></td>';
+            } else {
+              const hrs = formatHours(shift);
+              bHtml += '<td><div class="grid-cell ' + (isOverride ? 'override-cell' : '') + '" data-col="' + esc(col.id) + '" data-date="' + iso + '">' +
+                '<span class="shift-chip ' + typeClass(shift.type) + '">' + esc(shift.label || shift.type) + '</span>' +
+                (hrs ? '<span class="shift-hours">' + esc(hrs) + '</span>' : '') +
+                (shift.notes ? '<span class="shift-note" title="' + esc(shift.notes) + '">' + esc(shift.notes) + '</span>' : '') +
+                (isOverride ? '<span class="override-tag">Override</span>' : '') +
+                '</div></td>';
+            }
           }
-          bodyHtml += '</tr>';
+          bHtml += '</tr>';
         });
-        body.innerHTML = bodyHtml;
+        body.innerHTML = bHtml;
 
         body.querySelectorAll('.grid-cell').forEach((cell) => {
-          cell.addEventListener('click', (e) => {
-            if (e.target && e.target.dataset && e.target.dataset.stop) return;
-            openShiftModal(cell.dataset.col, cell.dataset.date, Number(cell.dataset.idx));
+          cell.addEventListener('click', () => openShiftModal(cell.dataset.col, cell.dataset.date));
+        });
+      }
+
+      // -------------------- SHIFT MODAL --------------------
+      function toggleSplitFields(show) {
+        const wrap = document.getElementById('sm-split-wrap');
+        wrap.classList.toggle('hidden', !show);
+        if (!show) {
+          document.getElementById('sm-start2').value = '';
+          document.getElementById('sm-end2').value = '';
+        }
+      }
+
+      function renderPresetPills() {
+        const wrap = document.getElementById('sm-presets');
+        wrap.innerHTML = PRESET_NAMES.map((p) => '<button type="button" class="preset-pill ' + (selectedPresetType === p ? 'active' : '') + '" data-preset="' + esc(p) + '">' + esc(p) + '</button>').join('');
+        wrap.querySelectorAll('.preset-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.preset;
+            selectedPresetType = p;
+            document.getElementById('sm-label').value = p;
+            if (p === 'Spezzato') {
+              document.getElementById('sm-start').value = '07:00';
+              document.getElementById('sm-end').value = '12:00';
+              toggleSplitFields(true);
+              document.getElementById('sm-start2').value = '16:00';
+              document.getElementById('sm-end2').value = '20:00';
+            } else {
+              toggleSplitFields(false);
+              if (config.presetHours[p]) {
+                document.getElementById('sm-start').value = config.presetHours[p].start || '';
+                document.getElementById('sm-end').value = config.presetHours[p].end || '';
+              } else if (NO_HOURS_PRESETS.includes(p)) {
+                document.getElementById('sm-start').value = '';
+                document.getElementById('sm-end').value = '';
+              }
+            }
+            renderPresetPills();
           });
         });
       }
 
-      // -------------------- MODAL TURNO & SPEZZATO --------------------
-      function toggleSplitFields(wrapId, start2Id, end2Id, show, presetDefault) {
-        const wrap = document.getElementById(wrapId);
-        if (!wrap) return;
-        wrap.classList.toggle('hidden', !show);
-        if (show) {
-          const s2 = document.getElementById(start2Id);
-          const e2 = document.getElementById(end2Id);
-          if (presetDefault) {
-            if (!s2.value) s2.value = '16:00';
-            if (!e2.value) e2.value = '20:00';
-          }
-        } else {
-          document.getElementById(start2Id).value = '';
-          document.getElementById(end2Id).value = '';
-        }
-      }
-
-      function renderPresetPills(containerId, activeType, onPick) {
-        const wrap = document.getElementById(containerId);
-        wrap.innerHTML = PRESET_NAMES.map((name) =>
-          '<button type="button" class="preset-pill ' + (activeType === name ? 'active' : '') + '" data-preset="' + esc(name) + '">' + esc(name) + '</button>'
-        ).join('');
-        wrap.querySelectorAll('.preset-pill').forEach((btn) => btn.addEventListener('click', () => onPick(btn.dataset.preset)));
-      }
-
-      function openShiftModal(colleagueId, dateStr, dayIndex) {
+      function openShiftModal(colleagueId, dateStr) {
         const col = state.colleagues.find((c) => c.id === colleagueId);
         if (!col) return;
-        const wk = getWeekKey(adminWeekStart);
-        ensureWeekBase(wk, state);
-        const eff = getEffectiveShift(wk, dayIndex, dateStr, colleagueId, state);
-        editingShiftCtx = { colleagueId, dateStr, dayIndex, weekKey: wk, existingOverride: eff.isOverride };
+        const { shift, isOverride } = getEffectiveShift(colleagueId, dateStr);
+        editingShiftCtx = { colleagueId, dateStr, hasOverride: isOverride };
 
-        document.getElementById('sm-title').textContent = eff.isOverride ? 'Modifica eccezione giorno' : 'Modifica / Eccezione giorno';
-        document.getElementById('sm-subtitle').textContent = col.name + ' • ' + formatDateIT(dateStr) + (dayIndex >= 5 ? ' (Weekend)' : '');
+        document.getElementById('sm-title').textContent = isOverride ? 'Modifica override' : 'Assegna override';
+        document.getElementById('sm-subtitle').textContent = col.name + ' • ' + formatDateIT(dateStr);
 
-        selectedPresetType = eff.shift.type || 'Mattina';
-        document.getElementById('sm-label').value = eff.shift.label || eff.shift.type || '';
-        document.getElementById('sm-start').value = eff.shift.start || '';
-        document.getElementById('sm-end').value = eff.shift.end || '';
-        document.getElementById('sm-start2').value = eff.shift.start2 || '';
-        document.getElementById('sm-end2').value = eff.shift.end2 || '';
-        document.getElementById('sm-notes').value = eff.shift.notes || '';
-        document.getElementById('sm-manual-override').checked = eff.isOverride || dayIndex >= 5;
-        document.getElementById('sm-reset-override').classList.toggle('hidden', !eff.isOverride);
-
-        const isSplit = selectedPresetType === 'Spezzato' || Boolean(eff.shift.start2 || eff.shift.end2);
-        toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', isSplit, false);
-
-        const onPick = (p) => {
-          selectedPresetType = p;
-          document.getElementById('sm-label').value = p;
-          if (p === 'Spezzato') {
-            if (!document.getElementById('sm-start').value) document.getElementById('sm-start').value = '07:30';
-            if (!document.getElementById('sm-end').value) document.getElementById('sm-end').value = '12:00';
-            toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', true, true);
-          } else {
-            toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', false, false);
-            if (config.presetHours[p]) {
-              document.getElementById('sm-start').value = config.presetHours[p].start || '';
-              document.getElementById('sm-end').value = config.presetHours[p].end || '';
-            } else if (NO_HOURS_PRESETS.includes(p)) {
-              document.getElementById('sm-start').value = '';
-              document.getElementById('sm-end').value = '';
-            }
+        if (shift) {
+          selectedPresetType = shift.type || 'Personalizzato';
+          document.getElementById('sm-label').value = shift.label || shift.type || '';
+          document.getElementById('sm-start').value = shift.start || '';
+          document.getElementById('sm-end').value = shift.end || '';
+          const isSplit = shift.type === 'Spezzato' || Boolean(shift.start2 || shift.end2);
+          toggleSplitFields(isSplit);
+          if (isSplit) {
+            document.getElementById('sm-start2').value = shift.start2 || '';
+            document.getElementById('sm-end2').value = shift.end2 || '';
           }
-          renderPresetPills('sm-presets', selectedPresetType, onPick);
-        };
-        renderPresetPills('sm-presets', selectedPresetType, onPick);
+          document.getElementById('sm-notes').value = shift.notes || '';
+          document.getElementById('sm-delete').classList.toggle('hidden', !isOverride);
+        } else {
+          selectedPresetType = 'Mattina';
+          document.getElementById('sm-label').value = 'Mattina';
+          document.getElementById('sm-start').value = config.presetHours.Mattina.start || '07:00';
+          document.getElementById('sm-end').value = config.presetHours.Mattina.end || '13:30';
+          toggleSplitFields(false);
+          document.getElementById('sm-notes').value = '';
+          document.getElementById('sm-delete').classList.add('hidden');
+        }
+        renderPresetPills();
         document.getElementById('shift-modal').classList.remove('hidden');
       }
 
@@ -1861,125 +1338,250 @@
         editingShiftCtx = null;
       }
 
-      function openPlanWeekModal() {
+      // -------------------- BASE LUN-VEN & NOTIFICA A TUTTI --------------------
+      function applyBaseWeek(type, start, end, start2, end2) {
         const wk = getWeekKey(adminWeekStart);
-        document.getElementById('pw-subtitle').textContent = 'Settimana ' + wk + ' (' + formatWeekLabel(adminWeekStart) + ')';
-        const sel = document.getElementById('pw-target');
-        sel.innerHTML = '<option value="__ALL__">Tutti i colleghi</option>' +
-          state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
-        planPresetType = 'Mattina';
-        document.getElementById('pw-label').value = 'Mattina';
-        document.getElementById('pw-start').value = config.presetHours.Mattina.start || '07:00';
-        document.getElementById('pw-end').value = config.presetHours.Mattina.end || '13:30';
-        document.getElementById('pw-start2').value = '';
-        document.getElementById('pw-end2').value = '';
-        document.getElementById('pw-preserve-overrides').checked = true;
-        toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', false, false);
-
-        const onPick = (p) => {
-          planPresetType = p;
-          document.getElementById('pw-label').value = p;
-          if (p === 'Spezzato') {
-            if (!document.getElementById('pw-start').value) document.getElementById('pw-start').value = '07:30';
-            if (!document.getElementById('pw-end').value) document.getElementById('pw-end').value = '12:00';
-            toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', true, true);
-          } else {
-            toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', false, false);
-            if (config.presetHours[p]) {
-              document.getElementById('pw-start').value = config.presetHours[p].start || '';
-              document.getElementById('pw-end').value = config.presetHours[p].end || '';
-            } else if (NO_HOURS_PRESETS.includes(p)) {
-              document.getElementById('pw-start').value = '';
-              document.getElementById('pw-end').value = '';
-            }
+        if (!state.weekBase[wk]) state.weekBase[wk] = {};
+        state.colleagues.forEach((col) => {
+          if (!state.weekBase[wk][col.id]) state.weekBase[wk][col.id] = {};
+          for (let d = 0; d < 5; d++) {
+            state.weekBase[wk][col.id][d] = {
+              type,
+              label: type,
+              start,
+              end,
+              start2: type === 'Spezzato' ? start2 : '',
+              end2: type === 'Spezzato' ? end2 : '',
+              notes: ''
+            };
           }
-          renderPresetPills('pw-presets', planPresetType, onPick);
-        };
-        renderPresetPills('pw-presets', planPresetType, onPick);
-        document.getElementById('plan-week-modal').classList.remove('hidden');
+        });
+        saveState();
+        renderAdminGrid();
+        toast('Base Lun–Ven applicata (override protetti)', 'success');
       }
 
-      // -------------------- RENDER RICERCA, COLLEGHI, NOTIFICHE --------------------
+      function resetWeekendOverrides() {
+        for (let i = 5; i < 7; i++) {
+          const iso = toISO(addDays(adminWeekStart, i));
+          if (state.overrides[iso]) delete state.overrides[iso];
+        }
+        saveState();
+        renderAdminGrid();
+        toast('Override del weekend rimossi', 'info');
+      }
+
+      function openNotifyAllModal() {
+        const wkLabel = formatWeekLabel(adminWeekStart);
+        pendingBatchNotifications = [];
+        const wrap = document.getElementById('na-list');
+        let html = '';
+
+        state.colleagues.forEach((col) => {
+          const lines = [];
+          for (let i = 0; i < 7; i++) {
+            const iso = toISO(addDays(adminWeekStart, i));
+            const { shift } = getEffectiveShift(col.id, iso);
+            if (shift) {
+              const hrs = formatHours(shift);
+              lines.push(DAYS_SHORT[i] + ' ' + parseISO(iso).getDate() + ': ' + (shift.label || shift.type) + (hrs ? ' (' + hrs + ')' : ''));
+            }
+          }
+          const msg = 'Turni ' + wkLabel + ' per ' + col.name + ':\n' + (lines.length ? lines.join('\n') : 'Nessun turno assegnato');
+          pendingBatchNotifications.push({ colleague: col, message: msg });
+          const waUrl = buildWhatsAppUrl(col.phone, msg);
+          html += '<div class="list-item">' +
+            '<div style="white-space:pre-line; font-size:12.5px;"><strong>' + esc(col.name) + '</strong>\n' + esc(msg) + '</div>' +
+            '<a class="btn btn-wa btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+          '</div>';
+        });
+
+        wrap.innerHTML = html || '<p class="muted">Nessun collega da notificare.</p>';
+        document.getElementById('notify-all-modal').classList.remove('hidden');
+      }
+
+      function confirmNotifyAll() {
+        pendingBatchNotifications.forEach((item) => {
+          state.notifications.unshift({
+            id: uid('nf'),
+            colleagueId: item.colleague.id,
+            colleagueName: item.colleague.name,
+            message: item.message,
+            createdAt: Date.now(),
+            read: false
+          });
+          if (config.oneSignalAppId && config.oneSignalRestKey) {
+            try {
+              fetch('https://api.onesignal.com/notifications', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': 'Key ' + config.oneSignalRestKey },
+                body: JSON.stringify({
+                  app_id: config.oneSignalAppId,
+                  include_aliases: { external_id: [item.colleague.username] },
+                  target_channel: 'push',
+                  headings: { it: 'Turni Reparto' },
+                  contents: { it: item.message }
+                })
+              }).catch(() => {});
+            } catch (_) {}
+          }
+        });
+        if (state.notifications.length > 300) state.notifications = state.notifications.slice(0, 300);
+        saveState();
+        document.getElementById('notify-all-modal').classList.add('hidden');
+        renderAdminNotifs();
+        toast('Notifiche raggruppate inviate a ' + pendingBatchNotifications.length + ' colleghi', 'success');
+      }
+
+      // -------------------- RICERCA (VUOTA FINCHÉ NON FILTRATA) --------------------
       function populateAdminSearchSelect() {
         const sel = document.getElementById('adm-s-colleague');
         const cur = sel.value;
-        sel.innerHTML = '<option value="">Tutti i colleghi</option>' +
-          state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
+        sel.innerHTML = '<option value="">Tutti i colleghi</option>' + state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
         sel.value = cur;
       }
 
       function setMonthRange(offset, prefix) {
         const now = new Date();
-        const first = new Date(now.getFullYear(), now.getMonth() + offset, 1);
-        const last = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0);
         document.getElementById(prefix + '-s-exact').value = '';
-        document.getElementById(prefix + '-s-from').value = toISO(first);
-        document.getElementById(prefix + '-s-to').value = toISO(last);
+        document.getElementById(prefix + '-s-from').value = toISO(new Date(now.getFullYear(), now.getMonth() + offset, 1));
+        document.getElementById(prefix + '-s-to').value = toISO(new Date(now.getFullYear(), now.getMonth() + offset + 1, 0));
       }
 
-      function renderAdminSearch() {
-        syncMaterializedShifts();
+      function collectShiftsInRange(fromIso, toIso, colIdFilter) {
+        const start = parseISO(fromIso);
+        const end = parseISO(toIso);
+        const out = [];
+        for (let dt = new Date(start.getFullYear(), start.getMonth(), start.getDate()); dt <= end; dt = addDays(dt, 1)) {
+          const iso = toISO(dt);
+          state.colleagues.forEach((col) => {
+            if (colIdFilter && col.id !== colIdFilter) return;
+            const { shift, isOverride } = getEffectiveShift(col.id, iso);
+            if (shift) out.push({ date: iso, colleague: col, shift, isOverride });
+          });
+        }
+        return out;
+      }
+
+      function renderAdminSearch(forceShow) {
         const exact = document.getElementById('adm-s-exact').value;
         const from = document.getElementById('adm-s-from').value;
         const to = document.getElementById('adm-s-to').value;
         const colFilter = document.getElementById('adm-s-colleague').value;
-
-        let list = state.shifts.slice();
-        if (colFilter) list = list.filter((s) => s.colleagueId === colFilter);
-        if (exact) list = list.filter((s) => s.date === exact);
-        else {
-          if (from) list = list.filter((s) => s.date >= from);
-          if (to) list = list.filter((s) => s.date <= to);
-        }
-        list.sort((a, b) => a.date.localeCompare(b.date));
-
-        document.getElementById('admin-search-count').textContent = list.length + (list.length === 1 ? ' risultato' : ' risultati');
         const wrap = document.getElementById('admin-search-results');
-        if (!list.length) {
+
+        if (!exact && !from && !to && !colFilter && !forceShow) {
+          document.getElementById('admin-search-count').textContent = 'Imposta un filtro per cercare';
+          wrap.innerHTML = '';
+          return;
+        }
+
+        const startIso = exact || from || toISO(addDays(new Date(), -30));
+        const endIso = exact || to || toISO(addDays(new Date(), 30));
+        const rows = collectShiftsInRange(startIso, endIso, colFilter);
+        document.getElementById('admin-search-count').textContent = rows.length + (rows.length === 1 ? ' risultato' : ' risultati');
+
+        if (!rows.length) {
           wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>';
           return;
         }
-        wrap.innerHTML = list.map((s) => {
-          const col = state.colleagues.find((c) => c.id === s.colleagueId) || { name: 'Collega', phone: '' };
-          const st = getDayStatus(s.date);
-          const hours = formatShiftHours(s) || 'Nessun orario';
-          const waUrl = buildWhatsAppUrl(col.phone, formatShiftMessage(col.name, s, 'promemoria turno'));
+
+        wrap.innerHTML = rows.map((r) => {
+          const st = getDayStatus(r.date);
+          const hrs = formatHours(r.shift) || 'Senza orario';
           return '<div class="list-item">' +
-            '<div>' +
-              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
-                '<strong>' + esc(formatDateIT(s.date)) + '</strong>' +
-                '<span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
-                '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span>' +
-                (s.isOverride ? '<span class="override-badge">Modificato</span>' : '') +
-              '</div>' +
-              '<div class="muted"><strong>' + esc(col.name) + '</strong> &bull; ' + esc(hours) + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div>' +
-            '</div>' +
-            '<div style="display:flex; gap:6px;">' +
-              '<button type="button" class="btn btn-soft btn-sm btn-edit-res" data-col="' + esc(s.colleagueId) + '" data-date="' + esc(s.date) + '" data-idx="' + s.dayIndex + '">Modifica</button>' +
-              '<a class="btn btn-wa btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+            '<div><div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;"><strong>' + esc(formatDateIT(r.date)) + '</strong>' +
+            '<span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
+            '<span class="shift-chip ' + typeClass(r.shift.type) + '">' + esc(r.shift.label || r.shift.type) + '</span>' +
+            (r.isOverride ? '<span class="override-tag">Override</span>' : '') + '</div>' +
+            '<div class="muted"><strong>' + esc(r.colleague.name) + '</strong> &bull; ' + esc(hrs) + '</div></div>' +
+            '<button type="button" class="btn btn-soft btn-sm btn-srch-edit" data-col="' + esc(r.colleague.id) + '" data-date="' + r.date + '">Modifica</button>' +
+          '</div>';
+        }).join('');
+        wrap.querySelectorAll('.btn-srch-edit').forEach((b) => b.addEventListener('click', () => openShiftModal(b.dataset.col, b.dataset.date)));
+      }
+
+      // -------------------- FESTIVITÀ --------------------
+      function populateHolidaySelect() {
+        const sel = document.getElementById('fh-colleague');
+        const cur = sel.value;
+        sel.innerHTML = '<option value="">Nessun override collega</option>' + state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
+        sel.value = cur;
+      }
+
+      function resetHolidayForm() {
+        editingHolidayId = null;
+        document.getElementById('form-holiday').reset();
+        document.getElementById('fh-shift').value = 'Festivo';
+        document.getElementById('btn-save-holiday').textContent = '+ Salva';
+        document.getElementById('btn-cancel-holiday').classList.add('hidden');
+      }
+
+      function renderHolidaysList() {
+        const list = (state.holidays || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+        document.getElementById('count-holidays').textContent = String(list.filter((h) => h.active !== false).length);
+        document.getElementById('holidays-count').textContent = list.length + ' festività';
+        const wrap = document.getElementById('holidays-list');
+        if (!list.length) { wrap.innerHTML = '<p class="muted">Nessuna festività inserita.</p>'; return; }
+
+        wrap.innerHTML = list.map((h) => {
+          const col = state.colleagues.find((c) => c.id === h.colleagueId);
+          const isActive = h.active !== false;
+          return '<div class="list-item">' +
+            '<div><strong>' + esc(h.name) + '</strong> <span class="holiday-pill">' + esc(formatDateIT(h.date)) + '</span>' +
+            '<div class="muted">Stato: <strong>' + (isActive ? 'Attiva' : 'Disattivata') + '</strong> &bull; Turno: ' + esc(h.shiftType || 'Festivo') +
+            (col ? ' &bull; Override: <strong>' + esc(col.name) + '</strong>' : '') +
+            (h.notes ? ' &bull; ' + esc(h.notes) : '') + '</div></div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-soft btn-sm btn-hol-toggle" data-id="' + esc(h.id) + '">' + (isActive ? 'Disattiva' : 'Attiva') + '</button>' +
+              '<button type="button" class="btn btn-soft btn-sm btn-hol-edit" data-id="' + esc(h.id) + '">Modifica</button>' +
+              '<button type="button" class="btn btn-danger btn-sm btn-hol-del" data-id="' + esc(h.id) + '">Elimina</button>' +
             '</div>' +
           '</div>';
         }).join('');
-        wrap.querySelectorAll('.btn-edit-res').forEach((btn) =>
-          btn.addEventListener('click', () => openShiftModal(btn.dataset.col, btn.dataset.date, Number(btn.dataset.idx)))
-        );
+
+        wrap.querySelectorAll('.btn-hol-toggle').forEach((b) => b.addEventListener('click', () => {
+          const h = state.holidays.find((x) => x.id === b.dataset.id);
+          if (!h) return;
+          h.active = h.active === false;
+          saveState();
+          renderHolidaysList();
+          renderAdminGrid();
+        }));
+        wrap.querySelectorAll('.btn-hol-edit').forEach((b) => b.addEventListener('click', () => {
+          const h = state.holidays.find((x) => x.id === b.dataset.id);
+          if (!h) return;
+          editingHolidayId = h.id;
+          populateHolidaySelect();
+          document.getElementById('fh-date').value = h.date;
+          document.getElementById('fh-name').value = h.name;
+          document.getElementById('fh-colleague').value = h.colleagueId || '';
+          document.getElementById('fh-shift').value = h.shiftType || 'Festivo';
+          document.getElementById('fh-notes').value = h.notes || '';
+          document.getElementById('btn-save-holiday').textContent = 'Aggiorna';
+          document.getElementById('btn-cancel-holiday').classList.remove('hidden');
+        }));
+        wrap.querySelectorAll('.btn-hol-del').forEach((b) => b.addEventListener('click', () => {
+          state.holidays = state.holidays.filter((x) => x.id !== b.dataset.id);
+          saveState();
+          renderHolidaysList();
+          renderAdminGrid();
+          toast('Festività eliminata', 'info');
+        }));
       }
 
+      // -------------------- COLLEGHI & NOTIFICHE & IMPOSTAZIONI --------------------
       function renderColleaguesList() {
         document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
         const wrap = document.getElementById('colleagues-list');
-        if (!state.colleagues.length) { wrap.innerHTML = '<p class="muted">Nessun collega registrato.</p>'; return; }
-        wrap.innerHTML = state.colleagues.map((c) =>
-          '<div class="list-item">' +
-            '<div><strong>' + esc(c.name) + '</strong><div class="muted">Utente: <code>' + esc(c.username) + '</code> &bull; PIN: <code>' + esc(c.pin) + '</code>' + (c.phone ? ' &bull; WA: ' + esc(c.phone) : '') + '</div></div>' +
-            '<div style="display:flex; gap:6px;">' +
-              '<button type="button" class="btn btn-soft btn-sm btn-col-edit" data-id="' + esc(c.id) + '">Modifica</button>' +
-              '<button type="button" class="btn btn-danger btn-sm btn-col-del" data-id="' + esc(c.id) + '">Elimina</button>' +
-            '</div>' +
-          '</div>'
-        ).join('');
-        wrap.querySelectorAll('.btn-col-edit').forEach((btn) => btn.addEventListener('click', () => {
-          const c = state.colleagues.find((x) => x.id === btn.dataset.id);
+        if (!state.colleagues.length) { wrap.innerHTML = '<p class="muted">Nessun collega.</p>'; return; }
+        wrap.innerHTML = state.colleagues.map((c) => '<div class="list-item">' +
+          '<div><strong>' + esc(c.name) + '</strong><div class="muted">Utente: <code>' + esc(c.username) + '</code> &bull; PIN: <code>' + esc(c.pin) + '</code>' + (c.phone ? ' &bull; WA: ' + esc(c.phone) : '') + '</div></div>' +
+          '<div style="display:flex; gap:6px;"><button type="button" class="btn btn-soft btn-sm btn-col-edit" data-id="' + esc(c.id) + '">Modifica</button><button type="button" class="btn btn-danger btn-sm btn-col-del" data-id="' + esc(c.id) + '">Elimina</button></div>' +
+        '</div>').join('');
+
+        wrap.querySelectorAll('.btn-col-edit').forEach((b) => b.addEventListener('click', () => {
+          const c = state.colleagues.find((x) => x.id === b.dataset.id);
           if (!c) return;
           editingColId = c.id;
           document.getElementById('col-form-title').textContent = 'Modifica collega';
@@ -1988,25 +1590,18 @@
           document.getElementById('fc-pin').value = c.pin;
           document.getElementById('fc-phone').value = c.phone || '';
           document.getElementById('btn-cancel-col-edit').classList.remove('hidden');
-          document.getElementById('btn-save-colleague').textContent = 'Salva modifiche';
         }));
-        wrap.querySelectorAll('.btn-col-del').forEach((btn) => btn.addEventListener('click', () => {
-          const id = btn.dataset.id;
-          state.colleagues = state.colleagues.filter((x) => x.id !== id);
+        wrap.querySelectorAll('.btn-col-del').forEach((b) => b.addEventListener('click', () => {
+          state.colleagues = state.colleagues.filter((x) => x.id !== b.dataset.id);
           saveState();
           renderColleaguesList();
-          toast('Collega rimosso', 'info');
         }));
       }
 
       function renderAdminNotifs() {
         const wrap = document.getElementById('admin-notifs-list');
         if (!state.notifications.length) { wrap.innerHTML = '<p class="muted">Nessun avviso registrato.</p>'; return; }
-        wrap.innerHTML = state.notifications.map((n) => {
-          const dt = new Date(n.createdAt || Date.now());
-          const stamp = dt.toLocaleDateString('it-IT') + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-          return '<div class="list-item"><div><strong>' + esc(n.colleagueName) + '</strong><div style="font-size:13px; white-space:pre-line; margin-top:2px;">' + esc(n.message) + '</div></div><span class="muted">' + stamp + '</span></div>';
-        }).join('');
+        wrap.innerHTML = state.notifications.map((n) => '<div class="list-item"><div style="white-space:pre-line;"><strong>' + esc(n.colleagueName) + '</strong>\n' + esc(n.message) + '</div><span class="muted">' + new Date(n.createdAt).toLocaleString('it-IT') + '</span></div>').join('');
       }
 
       function fillSettingsForm() {
@@ -2017,111 +1612,133 @@
         document.getElementById('pre-p-end').value = config.presetHours.Pomeriggio.end;
         document.getElementById('pre-s-start').value = config.presetHours.Sera.start;
         document.getElementById('pre-s-end').value = config.presetHours.Sera.end;
-        document.getElementById('set-os-appid').value = config.oneSignalAppId || DEFAULT_ONESIGNAL_APP_ID;
+        document.getElementById('set-os-appid').value = config.oneSignalAppId || '';
         document.getElementById('set-os-restkey').value = config.oneSignalRestKey || '';
-        document.getElementById('set-fb-config').value = config.firebaseConfigJson || '';
+      }
+
+      // -------------------- RENDER COLLEGA & PUSH BANNER --------------------
+      function refreshPushBanner() {
+        const banner = document.getElementById('push-status-banner');
+        const title = document.getElementById('push-status-title');
+        const desc = document.getElementById('push-status-desc');
+        const perm = ('Notification' in window) ? Notification.permission : 'default';
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+
+        if (perm === 'granted') {
+          banner.className = 'card alert-wa';
+          title.textContent = 'Notifiche attive';
+          desc.textContent = 'Il dispositivo è abilitato a ricevere gli avvisi push dei turni.';
+        } else if (isIos && !isStandalone) {
+          banner.className = 'card alert-info';
+          title.textContent = 'iPhone: aggiungi alla schermata Home';
+          desc.innerHTML = 'In Safari tocca <strong>Condividi &rarr; Aggiungi a Home</strong>, poi apri l\'icona e tocca <strong>Attiva notifiche sul telefono</strong>.';
+        } else {
+          banner.className = 'card alert-info';
+          title.textContent = 'Notifiche sul telefono';
+          desc.innerHTML = 'Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi a Home</em>, poi apri l\'icona e attiva le notifiche.';
+        }
+      }
+
+      function loginOneSignalExternalId(username) {
+        if (!username) return;
+        const clean = String(username).trim().toLowerCase();
+        if (window.__osInstance && typeof window.__osInstance.login === 'function') {
+          window.__osInstance.login(clean).catch(() => {});
+        } else {
+          window.__osPendingExternalId = clean;
+        }
       }
 
       function updateColUnreadBadge() {
         if (!sessionColleague) return;
-        const count = state.notifications.filter((n) => n.colleagueId === sessionColleague.id && !n.read).length;
-        const badge = document.getElementById('col-unread-badge');
-        badge.textContent = String(count);
-        badge.classList.toggle('hidden', count === 0);
+        const n = state.notifications.filter((x) => x.colleagueId === sessionColleague.id && !x.read).length;
+        const b = document.getElementById('col-unread-badge');
+        b.textContent = String(n);
+        b.classList.toggle('hidden', n === 0);
       }
 
       function renderColShifts() {
         if (!sessionColleague) return;
-        const wk = getWeekKey(colWeekStart);
-        ensureWeekBase(wk, state);
-        document.getElementById('col-week-label').textContent = wk + ' • ' + formatWeekLabel(colWeekStart);
+        document.getElementById('col-week-label').textContent = formatWeekLabel(colWeekStart);
         const todayIso = toISO(new Date());
         const wrap = document.getElementById('col-shifts-list');
         let html = '';
         for (let i = 0; i < 7; i++) {
           const d = addDays(colWeekStart, i);
           const iso = toISO(d);
-          const eff = getEffectiveShift(wk, i, iso, sessionColleague.id, state);
-          const sh = eff.shift;
+          const hol = getActiveHoliday(iso);
+          const { shift } = getEffectiveShift(sessionColleague.id, iso);
           const isToday = iso === todayIso;
-          const hours = formatShiftHours(sh) || 'Intera giornata';
-          html += '<div class="my-shift-card ' + (isToday ? 'is-today ' : '') + (eff.isOverride ? 'is-override' : '') + '">' +
+          html += '<div class="my-shift-card ' + (isToday ? 'is-today' : '') + '">' +
             '<div><strong>' + DAYS_LONG[i] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</strong>' +
             (isToday ? ' <span class="status-tag st-today">Oggi</span>' : '') +
-            (eff.isOverride ? ' <span class="override-badge">Modificato</span>' : '') +
-            '<div class="muted">' + esc(hours) + (sh.notes ? ' &bull; ' + esc(sh.notes) : '') + '</div></div>' +
-            '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span></div>';
+            (hol ? ' <span class="holiday-pill">' + esc(hol.name) + '</span>' : '') +
+            '<div class="muted">' + (shift ? (esc(formatHours(shift) || 'Intera giornata') + (shift.notes ? ' &bull; ' + esc(shift.notes) : '')) : 'Nessun turno assegnato') + '</div></div>' +
+            '<span class="shift-chip ' + typeClass(shift ? shift.type : 'Riposo') + '">' + esc(shift ? (shift.label || shift.type) : '—') + '</span>' +
+          '</div>';
         }
         wrap.innerHTML = html;
         updateColUnreadBadge();
+        refreshPushBanner();
       }
 
-      function renderColSearch() {
+      function renderColSearch(forceShow) {
         if (!sessionColleague) return;
-        syncMaterializedShifts();
         const exact = document.getElementById('col-s-exact').value;
         const from = document.getElementById('col-s-from').value;
         const to = document.getElementById('col-s-to').value;
-        let list = state.shifts.filter((s) => s.colleagueId === sessionColleague.id);
-        if (exact) list = list.filter((s) => s.date === exact);
-        else {
-          if (from) list = list.filter((s) => s.date >= from);
-          if (to) list = list.filter((s) => s.date <= to);
-        }
-        list.sort((a, b) => a.date.localeCompare(b.date));
-        document.getElementById('col-search-count').textContent = list.length + (list.length === 1 ? ' risultato' : ' risultati');
         const wrap = document.getElementById('col-search-results');
-        if (!list.length) { wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>'; return; }
-        wrap.innerHTML = list.map((s) => {
-          const st = getDayStatus(s.date);
-          const hours = formatShiftHours(s) || 'Intera giornata';
-          return '<div class="list-item"><div><strong>' + esc(formatDateIT(s.date)) + '</strong> <span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
-            (s.isOverride ? ' <span class="override-badge">Modificato</span>' : '') +
-            '<div class="muted">' + esc(hours) + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div></div>' +
-            '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span></div>';
-        }).join('');
+        if (!exact && !from && !to && !forceShow) {
+          document.getElementById('col-search-count').textContent = 'Imposta un filtro per cercare';
+          wrap.innerHTML = '';
+          return;
+        }
+        const rows = collectShiftsInRange(exact || from || toISO(addDays(new Date(), -30)), exact || to || toISO(addDays(new Date(), 30)), sessionColleague.id);
+        document.getElementById('col-search-count').textContent = rows.length + (rows.length === 1 ? ' risultato' : ' risultati');
+        if (!rows.length) { wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>'; return; }
+        wrap.innerHTML = rows.map((r) => '<div class="list-item"><div><strong>' + esc(formatDateIT(r.date)) + '</strong><div class="muted">' + esc(formatHours(r.shift) || 'Intera giornata') + '</div></div><span class="shift-chip ' + typeClass(r.shift.type) + '">' + esc(r.shift.label || r.shift.type) + '</span></div>').join('');
       }
 
       function renderColNotifs() {
         if (!sessionColleague) return;
         const list = state.notifications.filter((n) => n.colleagueId === sessionColleague.id);
         const wrap = document.getElementById('col-notifs-list');
-        if (!list.length) { wrap.innerHTML = '<p class="muted">Non hai ancora ricevuto notifiche.</p>'; }
-        else {
-          wrap.innerHTML = list.map((n) => {
-            const dt = new Date(n.createdAt || Date.now());
-            const stamp = dt.toLocaleDateString('it-IT') + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-            return '<div class="list-item ' + (!n.read ? 'unread' : '') + '"><div style="font-size:13.5px; white-space:pre-line;">' + esc(n.message) + '</div><span class="muted">' + stamp + '</span></div>';
-          }).join('');
-        }
+        wrap.innerHTML = list.length ? list.map((n) => '<div class="list-item ' + (!n.read ? 'unread' : '') + '"><div style="white-space:pre-line;">' + esc(n.message) + '</div><span class="muted">' + new Date(n.createdAt).toLocaleString('it-IT') + '</span></div>').join('') : '<p class="muted">Nessuna notifica.</p>';
         updateColUnreadBadge();
       }
 
-      // -------------------- EVENTI --------------------
+      function exportPdf(mode) {
+        const hdr = document.getElementById(mode === 'collega' ? 'col-print-header' : 'admin-print-header');
+        const label = formatWeekLabel(mode === 'collega' ? colWeekStart : adminWeekStart);
+        hdr.innerHTML = '<h2 style="margin:0;">Turni Reparto — ' + esc(label) + '</h2><div>' + (mode === 'collega' && sessionColleague ? 'Collega: ' + esc(sessionColleague.name) : 'Pannello Admin') + '</div>';
+        window.print();
+      }
+
       function bindEvents() {
         const tabCol = document.getElementById('login-tab-collega');
         const tabAdm = document.getElementById('login-tab-admin');
         const formCol = document.getElementById('form-collega-login');
         const formAdm = document.getElementById('form-admin-login');
+
         tabCol.addEventListener('click', () => { tabCol.classList.add('active'); tabAdm.classList.remove('active'); formCol.classList.remove('hidden'); formAdm.classList.add('hidden'); });
         tabAdm.addEventListener('click', () => { tabAdm.classList.add('active'); tabCol.classList.remove('active'); formAdm.classList.remove('hidden'); formCol.classList.add('hidden'); });
 
         formCol.addEventListener('submit', (e) => {
           e.preventDefault();
-          const user = document.getElementById('col-username').value.trim().toLowerCase();
-          const pin = document.getElementById('col-pin').value.trim();
+          const u = document.getElementById('col-username').value.trim().toLowerCase();
+          const p = document.getElementById('col-pin').value.trim();
           const err = document.getElementById('col-login-err');
-          const found = state.colleagues.find((c) => c.username.toLowerCase() === user && String(c.pin) === pin);
+          const found = state.colleagues.find((c) => c.username.toLowerCase() === u && String(c.pin) === p);
           if (!found) { err.textContent = 'Nome utente o PIN non validi.'; err.classList.remove('hidden'); return; }
           err.classList.add('hidden');
           sessionRole = 'collega';
           sessionColleague = found;
-          loginOneSignalUser(found.username);
           document.getElementById('col-avatar').textContent = (found.name || 'C').charAt(0).toUpperCase();
           document.getElementById('col-greeting').textContent = 'Ciao, ' + found.name;
           showView('collega');
           switchColTab('shifts');
-          refreshPushBanner();
+          loginOneSignalExternalId(found.username);
         });
 
         formAdm.addEventListener('submit', (e) => {
@@ -2131,16 +1748,15 @@
           if (pass !== config.adminPassword) { err.textContent = 'Password admin errata.'; err.classList.remove('hidden'); return; }
           err.classList.add('hidden');
           sessionRole = 'admin';
-          sessionColleague = null;
           showView('admin');
           switchAdminTab('grid');
         });
 
-        document.getElementById('btn-admin-logout').addEventListener('click', () => { sessionRole = null; document.getElementById('adm-password').value = ''; showView('login'); });
-        document.getElementById('btn-col-logout').addEventListener('click', () => { sessionRole = null; sessionColleague = null; document.getElementById('col-pin').value = ''; showView('login'); });
+        document.getElementById('btn-admin-logout').addEventListener('click', () => { sessionRole = null; showView('login'); });
+        document.getElementById('btn-col-logout').addEventListener('click', () => { sessionRole = null; sessionColleague = null; showView('login'); });
 
-        document.querySelectorAll('[data-admin-tab]').forEach((btn) => btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab)));
-        document.querySelectorAll('[data-col-tab]').forEach((btn) => btn.addEventListener('click', () => switchColTab(btn.dataset.colTab)));
+        document.querySelectorAll('[data-admin-tab]').forEach((b) => b.addEventListener('click', () => switchAdminTab(b.dataset.adminTab)));
+        document.querySelectorAll('[data-col-tab]').forEach((b) => b.addEventListener('click', () => switchColTab(b.dataset.colTab)));
 
         document.getElementById('btn-prev-week').addEventListener('click', () => { adminWeekStart = addDays(adminWeekStart, -7); renderAdminGrid(); });
         document.getElementById('btn-next-week').addEventListener('click', () => { adminWeekStart = addDays(adminWeekStart, 7); renderAdminGrid(); });
@@ -2150,270 +1766,216 @@
         document.getElementById('btn-col-next-week').addEventListener('click', () => { colWeekStart = addDays(colWeekStart, 7); renderColShifts(); });
         document.getElementById('btn-col-this-week').addEventListener('click', () => { colWeekStart = getMonday(new Date()); renderColShifts(); });
 
-        // Pianifica settimana
-        document.getElementById('btn-open-plan-week').addEventListener('click', openPlanWeekModal);
-        document.getElementById('pw-close').addEventListener('click', () => document.getElementById('plan-week-modal').classList.add('hidden'));
-        document.getElementById('pw-cancel').addEventListener('click', () => document.getElementById('plan-week-modal').classList.add('hidden'));
+        document.getElementById('btn-admin-pdf').addEventListener('click', () => exportPdf('admin'));
+        document.getElementById('btn-col-pdf').addEventListener('click', () => exportPdf('collega'));
 
-        document.getElementById('form-plan-week').addEventListener('submit', (e) => {
+        // Base Lun-Ven modal
+        document.getElementById('btn-apply-lun-ven').addEventListener('click', () => document.getElementById('base-week-modal').classList.remove('hidden'));
+        document.getElementById('bw-close').addEventListener('click', () => document.getElementById('base-week-modal').classList.add('hidden'));
+        document.getElementById('bw-cancel').addEventListener('click', () => document.getElementById('base-week-modal').classList.add('hidden'));
+        document.getElementById('bw-type').addEventListener('change', (e) => {
+          document.getElementById('bw-split-wrap').classList.toggle('hidden', e.target.value !== 'Spezzato');
+        });
+        document.getElementById('form-base-week').addEventListener('submit', (e) => {
           e.preventDefault();
-          const wk = getWeekKey(adminWeekStart);
-          ensureWeekBase(wk, state);
-          const target = document.getElementById('pw-target').value;
-          const scope = document.getElementById('pw-scope').value;
-          const preserveOverrides = document.getElementById('pw-preserve-overrides').checked;
-          const shiftObj = makeShiftObj(
-            planPresetType,
-            document.getElementById('pw-label').value.trim() || planPresetType,
-            document.getElementById('pw-start').value,
-            document.getElementById('pw-end').value,
-            '',
-            document.getElementById('pw-start2').value,
-            document.getElementById('pw-end2').value
+          applyBaseWeek(
+            document.getElementById('bw-type').value,
+            document.getElementById('bw-start').value,
+            document.getElementById('bw-end').value,
+            document.getElementById('bw-start2').value,
+            document.getElementById('bw-end2').value
           );
-          const riposoObj = makeShiftObj('Riposo', 'Riposo', '', '', '', '', '');
-
-          const targets = target === '__ALL__' ? state.colleagues : state.colleagues.filter((c) => c.id === target);
-          targets.forEach((col) => {
-            const baseArr = state.weekBase[wk][col.id];
-            for (let i = 0; i < 7; i++) {
-              const iso = toISO(addDays(adminWeekStart, i));
-              const isWeekend = i >= 5;
-              const hasManual = Boolean(state.overrides[iso] && state.overrides[iso][col.id] && state.overrides[iso][col.id].manual);
-
-              if (scope === 'weekend') {
-                if (isWeekend && (!preserveOverrides || !hasManual)) {
-                  if (!state.overrides[iso]) state.overrides[iso] = {};
-                  state.overrides[iso][col.id] = Object.assign(cloneObj(shiftObj), { manual: true, weekend: true });
-                }
-              } else if (scope === 'weekdays') {
-                if (!isWeekend) baseArr[i] = cloneObj(shiftObj);
-                else if (!preserveOverrides || !hasManual) baseArr[i] = cloneObj(riposoObj);
-              } else {
-                baseArr[i] = cloneObj(shiftObj);
-                if (!preserveOverrides && state.overrides[iso]) delete state.overrides[iso][col.id];
-              }
-            }
-          });
-
-          saveState();
-          document.getElementById('plan-week-modal').classList.add('hidden');
-          renderAdminGrid();
-          toast('Pianificazione settimanale applicata', 'success');
+          document.getElementById('base-week-modal').classList.add('hidden');
         });
+        document.getElementById('btn-reset-weekend').addEventListener('click', resetWeekendOverrides);
 
-        // Ripristina weekend a base
-        document.getElementById('btn-reset-weekend').addEventListener('click', () => {
-          let cleared = 0;
-          for (let i = 5; i < 7; i++) {
-            const iso = toISO(addDays(adminWeekStart, i));
-            if (state.overrides[iso]) {
-              state.colleagues.forEach((col) => {
-                if (state.overrides[iso][col.id]) {
-                  delete state.overrides[iso][col.id];
-                  cleared++;
-                }
-              });
-              if (!Object.keys(state.overrides[iso]).length) delete state.overrides[iso];
-            }
-          }
-          if (!cleared) { toast('Nessuna eccezione sul weekend da ripristinare', 'info'); return; }
-          saveState();
-          renderAdminGrid();
-          toast('Weekend ripristinato alla base settimanale', 'success');
-        });
+        // Notifica a tutti
+        document.getElementById('btn-notify-all').addEventListener('click', openNotifyAllModal);
+        document.getElementById('na-close').addEventListener('click', () => document.getElementById('notify-all-modal').classList.add('hidden'));
+        document.getElementById('na-cancel').addEventListener('click', () => document.getElementById('notify-all-modal').classList.add('hidden'));
+        document.getElementById('na-confirm').addEventListener('click', confirmNotifyAll);
 
-        // Salva settimana e invia UNA notifica riepilogativa per collega
-        document.getElementById('btn-save-week-notify').addEventListener('click', () => {
-          const deltaMap = computeWeekDeltaByColleague(adminWeekStart);
-          const entries = Object.values(deltaMap);
-          if (!entries.length) {
-            toast('Nessuna modifica rispetto all\'ultimo invio', 'info');
-            return;
-          }
-          const summaryParts = [];
-          entries.forEach(({ colleague, changes }) => {
-            const msg = buildWeeklySummaryMessage(colleague, adminWeekStart, changes);
-            createNotification(colleague, msg);
-            summaryParts.push(msg);
-          });
-          state.lastNotifiedSnapshot = {
-            weekBase: cloneObj(state.weekBase),
-            overrides: cloneObj(state.overrides)
-          };
-          saveState();
-          renderAdminGrid();
-          toast('Notifiche riepilogative inviate (' + entries.length + ' colleghi)', 'success');
-          openWhatsAppModal(entries.length === 1 ? entries[0].colleague.phone : '', summaryParts.join('\n\n'));
-        });
-
-        // Modal singolo giorno / override
+        // Shift modal
         document.getElementById('sm-close').addEventListener('click', closeShiftModal);
         document.getElementById('sm-cancel').addEventListener('click', closeShiftModal);
-
-        document.getElementById('sm-reset-override').addEventListener('click', () => {
-          if (!editingShiftCtx) return;
-          const { colleagueId, dateStr, dayIndex, weekKey } = editingShiftCtx;
-          const col = state.colleagues.find((c) => c.id === colleagueId);
-          if (state.overrides[dateStr] && state.overrides[dateStr][colleagueId]) {
-            delete state.overrides[dateStr][colleagueId];
-            if (!Object.keys(state.overrides[dateStr]).length) delete state.overrides[dateStr];
-          }
-          const effAfter = getEffectiveShift(weekKey, dayIndex, dateStr, colleagueId, state);
-          if (col) createNotification(col, formatShiftMessage(col.name, Object.assign({}, effAfter.shift, { date: dateStr }), 'turno ripristinato a base'));
-          saveState();
-          closeShiftModal();
-          renderAdminGrid();
-          toast('Giorno ripristinato alla base', 'info');
-        });
-
         document.getElementById('form-shift').addEventListener('submit', (e) => {
           e.preventDefault();
           if (!editingShiftCtx) return;
-          const { colleagueId, dateStr, dayIndex, weekKey } = editingShiftCtx;
-          const col = state.colleagues.find((c) => c.id === colleagueId);
-          if (!col) return;
-
-          const sh = makeShiftObj(
-            selectedPresetType || 'Personalizzato',
-            document.getElementById('sm-label').value.trim() || selectedPresetType,
-            document.getElementById('sm-start').value,
-            document.getElementById('sm-end').value,
-            document.getElementById('sm-notes').value.trim(),
-            document.getElementById('sm-start2').value,
-            document.getElementById('sm-end2').value
-          );
-          const asManual = document.getElementById('sm-manual-override').checked;
-
-          if (asManual) {
-            if (!state.overrides[dateStr]) state.overrides[dateStr] = {};
-            state.overrides[dateStr][colleagueId] = Object.assign(cloneObj(sh), { manual: true, weekend: dayIndex >= 5 });
-          } else {
-            ensureWeekBase(weekKey, state);
-            state.weekBase[weekKey][colleagueId][dayIndex] = cloneObj(sh);
-            if (state.overrides[dateStr]) {
-              delete state.overrides[dateStr][colleagueId];
-              if (!Object.keys(state.overrides[dateStr]).length) delete state.overrides[dateStr];
-            }
-          }
-
-          const msg = formatShiftMessage(col.name, Object.assign({}, sh, { date: dateStr }), asManual ? 'eccezione turno salvata' : 'turno aggiornato');
-          createNotification(col, msg);
+          const { colleagueId, dateStr } = editingShiftCtx;
+          if (!state.overrides[dateStr]) state.overrides[dateStr] = {};
+          state.overrides[dateStr][colleagueId] = {
+            type: selectedPresetType || 'Personalizzato',
+            label: document.getElementById('sm-label').value.trim() || selectedPresetType,
+            start: document.getElementById('sm-start').value,
+            end: document.getElementById('sm-end').value,
+            start2: document.getElementById('sm-start2').value,
+            end2: document.getElementById('sm-end2').value,
+            notes: document.getElementById('sm-notes').value.trim()
+          };
           saveState();
           closeShiftModal();
           renderAdminGrid();
-          renderAdminSearch();
-          toast('Turno salvato e notifica mirata inviata', 'success');
-          openWhatsAppModal(col.phone, msg);
+          toast('Override salvato', 'success');
+        });
+        document.getElementById('sm-delete').addEventListener('click', () => {
+          if (!editingShiftCtx) return;
+          const { colleagueId, dateStr } = editingShiftCtx;
+          if (state.overrides[dateStr]) delete state.overrides[dateStr][colleagueId];
+          saveState();
+          closeShiftModal();
+          renderAdminGrid();
+          toast('Override rimosso', 'info');
         });
 
-        // Modal WhatsApp
-        document.getElementById('wa-close').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
-        document.getElementById('wa-skip').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
-
-        // Ricerca Admin & Collega
-        ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => {
-          document.getElementById(id).addEventListener('change', renderAdminSearch);
-          document.getElementById(id).addEventListener('input', renderAdminSearch);
-        });
-        document.getElementById('adm-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'adm'); renderAdminSearch(); });
-        document.getElementById('adm-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'adm'); renderAdminSearch(); });
-        document.getElementById('adm-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'adm'); renderAdminSearch(); });
+        // Ricerca Admin & Collega (vuota finché non filtrata)
+        ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderAdminSearch(false)));
+        document.getElementById('adm-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'adm'); renderAdminSearch(true); });
+        document.getElementById('adm-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'adm'); renderAdminSearch(true); });
+        document.getElementById('adm-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'adm'); renderAdminSearch(true); });
         document.getElementById('adm-q-reset').addEventListener('click', () => {
           ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => { document.getElementById(id).value = ''; });
-          renderAdminSearch();
+          renderAdminSearch(false);
         });
 
-        ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => {
-          document.getElementById(id).addEventListener('change', renderColSearch);
-          document.getElementById(id).addEventListener('input', renderColSearch);
-        });
-        document.getElementById('col-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'col'); renderColSearch(); });
-        document.getElementById('col-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'col'); renderColSearch(); });
-        document.getElementById('col-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'col'); renderColSearch(); });
+        ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderColSearch(false)));
+        document.getElementById('col-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'col'); renderColSearch(true); });
+        document.getElementById('col-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'col'); renderColSearch(true); });
+        document.getElementById('col-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'col'); renderColSearch(true); });
         document.getElementById('col-q-reset').addEventListener('click', () => {
           ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => { document.getElementById(id).value = ''; });
-          renderColSearch();
+          renderColSearch(false);
         });
 
         // Colleghi CRUD
-        document.getElementById('btn-cancel-col-edit').addEventListener('click', resetColleagueForm);
+        document.getElementById('btn-cancel-col-edit').addEventListener('click', () => {
+          editingColId = null;
+          document.getElementById('form-colleague').reset();
+          document.getElementById('col-form-title').textContent = 'Aggiungi collega';
+          document.getElementById('btn-cancel-col-edit').classList.add('hidden');
+        });
         document.getElementById('form-colleague').addEventListener('submit', (e) => {
           e.preventDefault();
           const name = document.getElementById('fc-name').value.trim();
           const username = document.getElementById('fc-user').value.trim().toLowerCase();
           const pin = document.getElementById('fc-pin').value.trim();
           const phone = document.getElementById('fc-phone').value.trim();
-          if (state.colleagues.some((c) => c.username.toLowerCase() === username && c.id !== editingColId)) {
-            toast('Nome utente già in uso', 'error'); return;
-          }
           if (editingColId) {
             const idx = state.colleagues.findIndex((c) => c.id === editingColId);
             if (idx >= 0) state.colleagues[idx] = { id: editingColId, name, username, pin, phone };
-            toast('Collega aggiornato', 'success');
           } else {
             state.colleagues.push({ id: uid('col'), name, username, pin, phone });
-            toast('Collega aggiunto', 'success');
           }
-          saveState(); resetColleagueForm(); renderColleaguesList();
+          saveState();
+          editingColId = null;
+          document.getElementById('form-colleague').reset();
+          document.getElementById('col-form-title').textContent = 'Aggiungi collega';
+          document.getElementById('btn-cancel-col-edit').classList.add('hidden');
+          renderColleaguesList();
+          toast('Collega salvato', 'success');
         });
 
-        document.getElementById('btn-clear-notifs').addEventListener('click', () => { state.notifications = []; saveState(); renderAdminNotifs(); toast('Storico svuotato', 'info'); });
+        // Festività CRUD
+        document.getElementById('btn-seed-holidays').addEventListener('click', () => {
+          state.holidays = defaultHolidays(adminWeekStart.getFullYear());
+          saveState();
+          renderHolidaysList();
+          renderAdminGrid();
+          toast('Festività IT caricate', 'success');
+        });
+        document.getElementById('btn-cancel-holiday').addEventListener('click', resetHolidayForm);
+        document.getElementById('form-holiday').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const item = {
+            id: editingHolidayId || uid('hol'),
+            date: document.getElementById('fh-date').value,
+            name: document.getElementById('fh-name').value.trim(),
+            colleagueId: document.getElementById('fh-colleague').value,
+            shiftType: document.getElementById('fh-shift').value,
+            notes: document.getElementById('fh-notes').value.trim(),
+            active: true
+          };
+          if (editingHolidayId) {
+            const idx = state.holidays.findIndex((x) => x.id === editingHolidayId);
+            if (idx >= 0) state.holidays[idx] = item;
+          } else {
+            state.holidays.push(item);
+          }
+          if (item.colleagueId) {
+            if (!state.overrides[item.date]) state.overrides[item.date] = {};
+            const preset = config.presetHours[item.shiftType] || { start: '', end: '' };
+            const isWork = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato'].includes(item.shiftType);
+            state.overrides[item.date][item.colleagueId] = {
+              type: item.shiftType,
+              label: item.name || item.shiftType,
+              start: isWork ? preset.start : '',
+              end: isWork ? preset.end : '',
+              start2: item.shiftType === 'Spezzato' ? '16:00' : '',
+              end2: item.shiftType === 'Spezzato' ? '20:00' : '',
+              notes: item.notes
+            };
+          }
+          saveState();
+          resetHolidayForm();
+          renderHolidaysList();
+          renderAdminGrid();
+          toast('Festività salvata', 'success');
+        });
+
+        // Notifiche & Impostazioni
+        document.getElementById('btn-clear-notifs').addEventListener('click', () => { state.notifications = []; saveState(); renderAdminNotifs(); });
         document.getElementById('btn-mark-all-read').addEventListener('click', () => {
           if (!sessionColleague) return;
           state.notifications.forEach((n) => { if (n.colleagueId === sessionColleague.id) n.read = true; });
-          saveState(); renderColNotifs();
+          saveState();
+          renderColNotifs();
+        });
+        document.getElementById('btn-enable-push').addEventListener('click', async () => {
+          try {
+            if (window.__osInstance && window.__osInstance.Slidedown && typeof window.__osInstance.Slidedown.promptPush === 'function') {
+              await window.__osInstance.Slidedown.promptPush();
+            } else if ('Notification' in window && Notification.requestPermission) {
+              await Notification.requestPermission();
+            }
+          } catch (_) {}
+          if (sessionColleague) loginOneSignalExternalId(sessionColleague.username);
+          refreshPushBanner();
         });
 
-        document.getElementById('btn-enable-push').addEventListener('click', () => {
-          window.OneSignalDeferred = window.OneSignalDeferred || [];
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            try {
-              if (sessionColleague && typeof OneSignal.login === 'function') {
-                await OneSignal.login(sessionColleague.username);
-              }
-              if (OneSignal && OneSignal.Slidedown && typeof OneSignal.Slidedown.promptPush === 'function') {
-                await OneSignal.Slidedown.promptPush();
-              } else if ('Notification' in window && Notification.requestPermission) {
-                await Notification.requestPermission();
-              }
-            } catch (e) { /* fallback */ }
-            refreshPushBanner();
-          });
+        document.getElementById('form-admin-pass').addEventListener('submit', (e) => {
+          e.preventDefault();
+          config.adminPassword = document.getElementById('set-admin-pass').value.trim();
+          saveConfig();
+          toast('Password aggiornata', 'success');
         });
-
-        document.getElementById('form-admin-pass').addEventListener('submit', (e) => { e.preventDefault(); config.adminPassword = document.getElementById('set-admin-pass').value.trim(); saveConfig(); toast('Password aggiornata', 'success'); });
         document.getElementById('form-presets').addEventListener('submit', (e) => {
           e.preventDefault();
           config.presetHours = {
-            Mattina:    { start: document.getElementById('pre-m-start').value, end: document.getElementById('pre-m-end').value },
+            Mattina: { start: document.getElementById('pre-m-start').value, end: document.getElementById('pre-m-end').value },
             Pomeriggio: { start: document.getElementById('pre-p-start').value, end: document.getElementById('pre-p-end').value },
-            Sera:       { start: document.getElementById('pre-s-start').value, end: document.getElementById('pre-s-end').value }
+            Sera: { start: document.getElementById('pre-s-start').value, end: document.getElementById('pre-s-end').value }
           };
-          saveConfig(); toast('Orari predefiniti salvati', 'success');
+          saveConfig();
+          toast('Preset salvati', 'success');
         });
         document.getElementById('form-integrations').addEventListener('submit', (e) => {
           e.preventDefault();
-          config.oneSignalAppId = document.getElementById('set-os-appid').value.trim() || DEFAULT_ONESIGNAL_APP_ID;
+          config.oneSignalAppId = document.getElementById('set-os-appid').value.trim();
           config.oneSignalRestKey = document.getElementById('set-os-restkey').value.trim();
-          config.firebaseConfigJson = document.getElementById('set-fb-config').value.trim();
-          saveConfig(); toast('Configurazioni salvate', 'success');
+          saveConfig();
+          toast('Configurazioni salvate', 'success');
         });
       }
 
-      function resetColleagueForm() {
-        editingColId = null;
-        document.getElementById('col-form-title').textContent = 'Aggiungi collega';
-        ['fc-name', 'fc-user', 'fc-pin', 'fc-phone'].forEach((id) => { document.getElementById(id).value = ''; });
-        document.getElementById('btn-cancel-col-edit').classList.add('hidden');
-        document.getElementById('btn-save-colleague').textContent = '+ Salva collega';
-      }
+      window.__onOneSignalReady = function () {
+        if (sessionRole === 'collega' && sessionColleague) {
+          loginOneSignalExternalId(sessionColleague.username);
+        }
+        refreshPushBanner();
+      };
 
       document.addEventListener('DOMContentLoaded', () => {
         loadAll();
-        updateSyncBadges('Locale', false);
         bindEvents();
-        refreshPushBanner();
         showView('login');
       });
     })();

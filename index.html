@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turni Reparto</title>
+  <style>
+    /* ==================== DESIGN TOKENS & RESET ==================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --slate-dark: #0f172a;
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --wa-soft: #f0fdf4;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.14);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==================== BUTTONS & INPUTS ==================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-dark {
+      background: var(--slate-dark);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-soft {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-soft:hover {
+      background: #e2e8f0;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-full {
+      width: 100%;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.14);
+    }
+
+    /* ==================== LOGIN VIEW ==================== */
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: linear-gradient(135deg, #e2e8f0 0%, #eff6ff 50%, #f8fafc 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .login-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 28px 24px 24px;
+      text-align: center;
+    }
+    .login-logo {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+    .login-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .login-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .login-body {
+      padding: 24px;
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .alert-info {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e3a8a;
+    }
+    .alert-warn {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .alert-wa {
+      background: var(--wa-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+    .login-footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    /* ==================== APP HEADER & TABS ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--slate-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sync-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .sync-badge.cloud {
+      color: #166534;
+      background: #dcfce7;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      overflow-x: auto;
+    }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .pill-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    /* ==================== MAIN LAYOUT & CARDS ==================== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .container-narrow {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .muted {
+      color: var(--text-soft);
+      font-size: 12.5px;
+    }
+
+    /* ==================== WEEK TOOLBAR & SHIFT TABLE ==================== */
+    .week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .week-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      min-width: 170px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    table.shift-grid {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+    }
+    table.shift-grid th,
+    table.shift-grid td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.shift-grid th:last-child,
+    table.shift-grid td:last-child {
+      border-right: none;
+    }
+    table.shift-grid thead th {
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      position: sticky;
+      top: 0;
+    }
+    table.shift-grid thead th.today-col {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    table.shift-grid tbody td.col-name-cell {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 13.5px;
+      width: 160px;
+      min-width: 140px;
+      vertical-align: middle;
+    }
+    .grid-cell {
+      cursor: pointer;
+      min-height: 70px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .grid-cell:hover {
+      background: #f1f5f9;
+    }
+    .grid-cell.empty {
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: 400;
+    }
+    .shift-chip {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      max-width: 100%;
+    }
+    .shift-hours {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .shift-note {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cell-wa-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--wa);
+      text-decoration: none;
+      background: var(--wa-soft);
+      border: 1px solid #bbf7d0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .cell-wa-link:hover {
+      background: #dcfce7;
+    }
+
+    /* Shift Type Colors */
+    .t-Mattina        { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+    .t-Pomeriggio     { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .t-Sera           { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+    .t-Personalizzato { background: #cffafe; color: #155e75; border-color: #a5f3fc; }
+    .t-Riposo         { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
+    .t-Ferie          { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .t-Malattia       { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+    .t-Permesso       { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .t-Legge104       { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
+
+    /* Status Badges (Passato / Oggi / Futuro) */
+    .status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .st-past   { background: #e2e8f0; color: #475569; }
+    .st-today  { background: #dbeafe; color: #1d4ed8; }
+    .st-future { background: #dcfce7; color: #15803d; }
+
+    /* ==================== GRIDS FOR FORMS & LISTS ==================== */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .list-item.unread {
+      border-left: 4px solid var(--primary);
+      background: #f8fbff;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .preset-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .preset-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* ==================== COLLEAGUE SHIFT CARDS ==================== */
+    .my-shift-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      background: #fff;
+      margin-bottom: 10px;
+    }
+    .my-shift-card.is-today {
+      border-left-color: var(--wa);
+      background: #f0fdf4;
+    }
+
+    /* ==================== MODALS & TOAST ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .modal-close {
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 380px);
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error   { background: #b91c1c; }
+    .toast.info    { background: #1e40af; }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-wrap"></div>
+
+  <!-- ==================== LOGIN SCREEN ==================== -->
+  <section id="login-view" class="login-wrap">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo" aria-hidden="true">&#128197;</div>
+        <h1>Turni Reparto</h1>
+        <p>Accesso privato senza email &bull; Orari e notifiche</p>
+      </div>
+      <div class="login-body">
+        <div class="segmented" role="tablist">
+          <button type="button" id="login-tab-collega" class="seg-btn active" role="tab">Collega</button>
+          <button type="button" id="login-tab-admin" class="seg-btn" role="tab">Admin</button>
+        </div>
+
+        <!-- Form Collega -->
+        <form id="form-collega-login" class="form-stack">
+          <div class="field">
+            <label for="col-username">Nome utente</label>
+            <input id="col-username" class="input" type="text" required autocomplete="username" placeholder="es. mario" />
+          </div>
+          <div class="field">
+            <label for="col-pin">PIN</label>
+            <input id="col-pin" class="input" type="password" inputmode="numeric" required placeholder="Inserisci il PIN" />
+          </div>
+          <div id="col-login-err" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Accedi ai miei turni</button>
+          <div class="alert alert-info">
+            <strong>Demo colleghi:</strong><br />
+            Utente <code>mario</code> / PIN <code>1234</code><br />
+            Utente <code>giulia</code> / PIN <code>5678</code>
+          </div>
+        </form>
+
+        <!-- Form Admin -->
+        <form id="form-admin-login" class="form-stack hidden">
+          <div class="field">
+            <label for="adm-password">Password Admin</label>
+            <input id="adm-password" class="input" type="password" required placeholder="Inserisci password admin" />
+          </div>
+          <div id="adm-login-err" class="alert alert-error hidden"></div>
+          <button type="submit" class="btn btn-dark btn-full">Entra nel Pannello Admin</button>
+          <div class="alert alert-warn">
+            <strong>Password demo:</strong> <code>admin123</code> (modificabile dalla scheda Impostazioni).
+          </div>
+        </form>
+      </div>
+    </div>
+    <p class="login-footer">
+      Stato archivio: <span id="login-sync-badge" class="sync-badge">&bull; Locale</span>
+    </p>
+  </section>
+
+  <!-- ==================== ADMIN VIEW ==================== -->
+  <section id="admin-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-icon">TR</div>
+          <div>
+            <p class="brand-title">Turni Reparto</p>
+            <p class="brand-sub">
+              <span>Pannello Admin</span>
+              <span id="admin-sync-badge" class="sync-badge">&bull; Locale</span>
+            </p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-admin-logout" class="btn btn-soft btn-sm">Esci</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" aria-label="Sezioni Admin">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-admin-tab="grid">Griglia Turni</button>
+        <button type="button" class="tab-btn" data-admin-tab="search">Cerca Turni</button>
+        <button type="button" class="tab-btn" data-admin-tab="colleagues">Colleghi (<span id="count-colleagues">0</span>)</button>
+        <button type="button" class="tab-btn" data-admin-tab="notifs">Notifiche</button>
+        <button type="button" class="tab-btn" data-admin-tab="settings">Impostazioni</button>
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- TAB: GRIGLIA TURNI -->
+      <div id="admin-tab-grid">
+        <div class="card">
+          <div class="week-bar">
+            <div class="week-nav">
+              <button type="button" id="btn-prev-week" class="btn btn-soft btn-sm" aria-label="Settimana precedente">&larr;</button>
+              <div id="week-label" class="week-label">Settimana</div>
+              <button type="button" id="btn-next-week" class="btn btn-soft btn-sm" aria-label="Settimana successiva">&rarr;</button>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button type="button" id="btn-this-week" class="btn btn-primary btn-sm">Oggi</button>
+              <span class="muted">Clicca una cella per inserire o modificare un turno</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="shift-grid">
+            <thead id="admin-grid-head"></thead>
+            <tbody id="admin-grid-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB: CERCA TURNI (ADMIN) -->
+      <div id="admin-tab-search" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Database &amp; Cerca Turni</h2>
+            <span class="muted" id="admin-search-count">0 risultati</span>
+          </div>
+          <div class="grid-4">
+            <div class="field">
+              <label for="adm-s-exact">Data esatta</label>
+              <input id="adm-s-exact" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="adm-s-from">Dal</label>
+              <input id="adm-s-from" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="adm-s-to">Al</label>
+              <input id="adm-s-to" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="adm-s-colleague">Collega</label>
+              <select id="adm-s-colleague" class="select"></select>
+            </div>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="btn btn-soft btn-sm" id="adm-q-lastmonth">Mese scorso</button>
+            <button type="button" class="btn btn-soft btn-sm" id="adm-q-thismonth">Questo mese</button>
+            <button type="button" class="btn btn-soft btn-sm" id="adm-q-nextmonth">Mese prossimo</button>
+            <button type="button" class="btn btn-soft btn-sm" id="adm-q-reset">Pulisci filtri</button>
+          </div>
+        </div>
+        <div id="admin-search-results"></div>
+      </div>
+
+      <!-- TAB: COLLEGHI -->
+      <div id="admin-tab-colleagues" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="col-form-title">Aggiungi collega</h2>
+            <button type="button" id="btn-cancel-col-edit" class="btn btn-soft btn-sm hidden">Annulla modifica</button>
+          </div>
+          <form id="form-colleague" class="grid-4">
+            <div class="field">
+              <label for="fc-name">Nome e cognome</label>
+              <input id="fc-name" class="input" type="text" required placeholder="es. Luca Bianchi" />
+            </div>
+            <div class="field">
+              <label for="fc-user">Nome utente</label>
+              <input id="fc-user" class="input" type="text" required placeholder="es. luca" />
+            </div>
+            <div class="field">
+              <label for="fc-pin">PIN accesso</label>
+              <input id="fc-pin" class="input" type="text" required placeholder="es. 4321" />
+            </div>
+            <div class="field">
+              <label for="fc-phone">WhatsApp (con prefisso)</label>
+              <input id="fc-phone" class="input" type="tel" placeholder="es. +393331234567" />
+            </div>
+            <div style="grid-column: 1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary" id="btn-save-colleague">+ Salva collega</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Elenco colleghi</h2>
+            <span class="muted">I colleghi sono in sola lettura</span>
+          </div>
+          <div id="colleagues-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: NOTIFICHE (STORICO ADMIN) -->
+      <div id="admin-tab-notifs" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Storico avvisi inviati</h2>
+            <button type="button" id="btn-clear-notifs" class="btn btn-danger btn-sm">Svuota storico</button>
+          </div>
+          <div id="admin-notifs-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB: IMPOSTAZIONI -->
+      <div id="admin-tab-settings" class="hidden">
+        <div class="grid-2">
+          <!-- Password Admin -->
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;">Password Admin</h2>
+            <form id="form-admin-pass" class="form-stack">
+              <div class="field">
+                <label for="set-admin-pass">Nuova password</label>
+                <input id="set-admin-pass" class="input" type="text" required minlength="4" />
+              </div>
+              <button type="submit" class="btn btn-dark">Aggiorna password</button>
+            </form>
+          </div>
+
+          <!-- Preset Orari -->
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:10px;">Orari predefiniti (Preset)</h2>
+            <form id="form-presets" class="form-stack">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="pre-m-start">Mattina inizio</label>
+                  <input id="pre-m-start" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label for="pre-m-end">Mattina fine</label>
+                  <input id="pre-m-end" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label>Etichetta</label>
+                  <input class="input" type="text" value="Mattina" disabled />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="pre-p-start">Pomeriggio inizio</label>
+                  <input id="pre-p-start" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label for="pre-p-end">Pomeriggio fine</label>
+                  <input id="pre-p-end" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label>Etichetta</label>
+                  <input class="input" type="text" value="Pomeriggio" disabled />
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="pre-s-start">Sera inizio</label>
+                  <input id="pre-s-start" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label for="pre-s-end">Sera fine</label>
+                  <input id="pre-s-end" class="input" type="time" />
+                </div>
+                <div class="field">
+                  <label>Etichetta</label>
+                  <input class="input" type="text" value="Sera" disabled />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Salva orari predefiniti</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- OneSignal & Firebase Opzionali -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom:6px;">Notifiche Push (OneSignal) &amp; Database Cloud (Firebase)</h2>
+          <p class="muted" style="margin-top:0; margin-bottom:14px;">
+            Campi opzionali: l'app funziona subito in locale anche se li lasci vuoti. Se inserisci i tuoi codici, verranno caricati solo in background senza rallentare l'avvio.
+          </p>
+          <form id="form-integrations" class="form-stack">
+            <div class="grid-2">
+              <div class="field">
+                <label for="set-os-appid">OneSignal App ID</label>
+                <input id="set-os-appid" class="input" type="text" placeholder="es. xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+              </div>
+              <div class="field">
+                <label for="set-os-restkey">OneSignal REST API Key</label>
+                <input id="set-os-restkey" class="input" type="password" placeholder="Chiave REST (opzionale)" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-fb-config">Firebase Config JSON (opzionale)</label>
+              <textarea id="set-fb-config" class="textarea" rows="3" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Salva configurazioni</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== COLLEAGUE VIEW ==================== -->
+  <section id="colleague-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div id="col-avatar" class="brand-icon" style="background:var(--primary);">C</div>
+          <div>
+            <p id="col-greeting" class="brand-title">Ciao</p>
+            <p class="brand-sub">
+              <span>Modalità sola lettura</span>
+              <span id="col-sync-badge" class="sync-badge">&bull; Locale</span>
+            </p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="btn-col-logout" class="btn btn-soft btn-sm">Esci</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="tabs-bar" aria-label="Sezioni Collega">
+      <div class="tabs-inner">
+        <button type="button" class="tab-btn active" data-col-tab="shifts">I miei Turni</button>
+        <button type="button" class="tab-btn" data-col-tab="search">Cerca Turni</button>
+        <button type="button" class="tab-btn" data-col-tab="notifs">
+          Notifiche <span id="col-unread-badge" class="pill-count hidden">0</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="container-narrow">
+      <!-- Banner Push OneSignal -->
+      <div class="card alert-info" style="margin-bottom:16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:13.5px;">Notifiche sul telefono</strong>
+            <div style="font-size:12px; margin-top:2px;">
+              Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi alla schermata Home</em>, poi apri l'icona e attiva le notifiche.
+            </div>
+          </div>
+          <button type="button" id="btn-enable-push" class="btn btn-primary btn-sm">Attiva notifiche sul telefono</button>
+        </div>
+      </div>
+
+      <!-- TAB: I MIEI TURNI -->
+      <div id="col-tab-shifts">
+        <div class="card">
+          <div class="week-bar">
+            <div class="week-nav">
+              <button type="button" id="btn-col-prev-week" class="btn btn-soft btn-sm">&larr;</button>
+              <div id="col-week-label" class="week-label">Settimana</div>
+              <button type="button" id="btn-col-next-week" class="btn btn-soft btn-sm">&rarr;</button>
+            </div>
+            <button type="button" id="btn-col-this-week" class="btn btn-primary btn-sm">Oggi</button>
+          </div>
+        </div>
+        <div id="col-shifts-list"></div>
+      </div>
+
+      <!-- TAB: CERCA TURNI (COLLEGA) -->
+      <div id="col-tab-search" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Cerca i tuoi turni</h2>
+            <span class="muted" id="col-search-count">0 risultati</span>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="col-s-exact">Data esatta</label>
+              <input id="col-s-exact" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="col-s-from">Dal</label>
+              <input id="col-s-from" class="input" type="date" />
+            </div>
+            <div class="field">
+              <label for="col-s-to">Al</label>
+              <input id="col-s-to" class="input" type="date" />
+            </div>
+          </div>
+          <div class="quick-row">
+            <button type="button" class="btn btn-soft btn-sm" id="col-q-lastmonth">Mese scorso</button>
+            <button type="button" class="btn btn-soft btn-sm" id="col-q-thismonth">Questo mese</button>
+            <button type="button" class="btn btn-soft btn-sm" id="col-q-nextmonth">Mese prossimo</button>
+            <button type="button" class="btn btn-soft btn-sm" id="col-q-reset">Pulisci filtri</button>
+          </div>
+        </div>
+        <div id="col-search-results"></div>
+      </div>
+
+      <!-- TAB: NOTIFICHE (COLLEGA) -->
+      <div id="col-tab-notifs" class="hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Le tue notifiche</h2>
+            <button type="button" id="btn-mark-all-read" class="btn btn-soft btn-sm">Segna tutte lette</button>
+          </div>
+          <div id="col-notifs-list"></div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== MODAL: MODIFICA / INSERISCI TURNO ==================== -->
+  <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="sm-title" class="modal-title">Assegna turno</h3>
+          <p id="sm-subtitle" class="muted" style="margin:2px 0 0;"></p>
+        </div>
+        <button type="button" id="sm-close" class="modal-close" aria-label="Chiudi">&times;</button>
+      </div>
+
+      <div class="preset-pills" id="sm-presets"></div>
+
+      <form id="form-shift" class="form-stack">
+        <div class="field">
+          <label for="sm-label">Etichetta / Tipo turno</label>
+          <input id="sm-label" class="input" type="text" required placeholder="es. Mattina, Personalizzato, Riposo" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="sm-start">Ora inizio</label>
+            <input id="sm-start" class="input" type="time" />
+          </div>
+          <div class="field">
+            <label for="sm-end">Ora fine</label>
+            <input id="sm-end" class="input" type="time" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="sm-notes">Note (opzionale)</label>
+          <textarea id="sm-notes" class="textarea" rows="2" placeholder="es. Copertura cassa, cambio con Giulia..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="sm-delete" class="btn btn-danger hidden" style="margin-right:auto;">Elimina turno</button>
+          <button type="button" id="sm-cancel" class="btn btn-soft">Annulla</button>
+          <button type="submit" class="btn btn-primary">Salva e notifica</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: AVVISO WHATSAPP DOPO SALVATAGGIO ==================== -->
+  <div id="wa-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wa-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="wa-title" class="modal-title">Turno salvato!</h3>
+          <p class="muted" style="margin:2px 0 0;">La notifica interna è stata registrata per il collega.</p>
+        </div>
+        <button type="button" id="wa-close" class="modal-close" aria-label="Chiudi">&times;</button>
+      </div>
+      <div id="wa-preview" class="alert alert-wa" style="margin-bottom:14px; white-space:pre-line;"></div>
+      <div class="modal-actions">
+        <button type="button" id="wa-skip" class="btn btn-soft">Chiudi</button>
+        <a id="wa-send-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa">Avvisa su WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JS APP ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // -------------------- COSTANTI E FALLBACK SICURO LOCALSTORAGE --------------------
+      const LS_STATE = 'turni_reparto_v3_state';
+      const LS_CONFIG = 'turni_reparto_v3_config';
+
+      const PRESET_NAMES = [
+        'Mattina', 'Pomeriggio', 'Sera', 'Personalizzato',
+        'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'
+      ];
+      const NO_HOURS_PRESETS = ['Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
+      const DAYS_SHORT = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+      const DAYS_LONG = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+      const MONTHS_SHORT = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+
+      // Stato in memoria (sempre disponibile anche se localStorage è bloccato)
+      let state = {
+        colleagues: [],
+        shifts: [],
+        notifications: []
+      };
+
+      let config = {
+        adminPassword: 'admin123',
+        oneSignalAppId: '',
+        oneSignalRestKey: '',
+        firebaseConfigJson: '',
+        presetHours: {
+          Mattina:    { start: '07:00', end: '13:30' },
+          Pomeriggio: { start: '13:30', end: '20:00' },
+          Sera:       { start: '20:00', end: '23:30' }
+        }
+      };
+
+      let sessionRole = null;       // 'admin' | 'collega' | null
+      let sessionColleague = null;  // oggetto collega corrente
+      let adminWeekStart = getMonday(new Date());
+      let colWeekStart = getMonday(new Date());
+      let editingColId = null;
+      let editingShiftCtx = null;   // { colleagueId, dateStr, existingShift }
+      let selectedPresetType = 'Mattina';
+      let oneSignalLoaded = false;
+
+      // Utility sicura per leggere/scrivere su localStorage senza errori in sandbox
+      function safeGetLS(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (e) { /* localStorage bloccato */ }
+        return null;
+      }
+
+      function safeSetLS(key, val) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (e) { /* localStorage bloccato */ }
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // -------------------- DATE HELPERS --------------------
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function toISO(date) {
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+      }
+
+      function parseISO(str) {
+        const parts = String(str || '').split('-');
+        if (parts.length !== 3) return new Date();
+        return new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      }
+
+      function getMonday(d) {
+        const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        const day = dt.getDay();
+        const diff = day === 0 ? -6 : 1 - day;
+        dt.setDate(dt.getDate() + diff);
+        return dt;
+      }
+
+      function addDays(d, days) {
+        const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        dt.setDate(dt.getDate() + days);
+        return dt;
+      }
+
+      function formatWeekLabel(mon) {
+        const sun = addDays(mon, 6);
+        return mon.getDate() + ' ' + MONTHS_SHORT[mon.getMonth()] + ' - ' + sun.getDate() + ' ' + MONTHS_SHORT[sun.getMonth()] + ' ' + sun.getFullYear();
+      }
+
+      function formatDateIT(iso) {
+        const dt = parseISO(iso);
+        const dayIdx = (dt.getDay() + 6) % 7;
+        return DAYS_LONG[dayIdx] + ' ' + dt.getDate() + ' ' + MONTHS_SHORT[dt.getMonth()] + ' ' + dt.getFullYear();
+      }
+
+      function getDayStatus(iso) {
+        const todayIso = toISO(new Date());
+        if (iso < todayIso) return { text: 'Passato', cls: 'st-past' };
+        if (iso > todayIso) return { text: 'Futuro', cls: 'st-future' };
+        return { text: 'Oggi', cls: 'st-today' };
+      }
+
+      function typeClass(type) {
+        const clean = String(type || 'Personalizzato').replace(/\s+/g, '');
+        const allowed = ['Mattina', 'Pomeriggio', 'Sera', 'Personalizzato', 'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge104'];
+        return allowed.includes(clean) ? 't-' + clean : 't-Personalizzato';
+      }
+
+      // -------------------- DATI DEMO & PERSISTENZA --------------------
+      function seedDemoData() {
+        const mon = getMonday(new Date());
+        const c1 = { id: 'col_mario', name: 'Mario Rossi', username: 'mario', pin: '1234', phone: '+393331112233' };
+        const c2 = { id: 'col_giulia', name: 'Giulia Verdi', username: 'giulia', pin: '5678', phone: '+393334445566' };
+        const shifts = [
+          { id: uid('sh'), colleagueId: c1.id, date: toISO(addDays(mon, 0)), type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', notes: 'Apertura reparto' },
+          { id: uid('sh'), colleagueId: c1.id, date: toISO(addDays(mon, 1)), type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', notes: '' },
+          { id: uid('sh'), colleagueId: c1.id, date: toISO(addDays(mon, 2)), type: 'Riposo', label: 'Riposo', start: '', end: '', notes: '' },
+          { id: uid('sh'), colleagueId: c1.id, date: toISO(addDays(mon, 4)), type: 'Personalizzato', label: 'Inventario', start: '08:30', end: '15:00', notes: 'Controllo scorte' },
+          { id: uid('sh'), colleagueId: c2.id, date: toISO(addDays(mon, 0)), type: 'Pomeriggio', label: 'Pomeriggio', start: '13:30', end: '20:00', notes: '' },
+          { id: uid('sh'), colleagueId: c2.id, date: toISO(addDays(mon, 1)), type: 'Mattina', label: 'Mattina', start: '07:00', end: '13:30', notes: 'Cassa 1' },
+          { id: uid('sh'), colleagueId: c2.id, date: toISO(addDays(mon, 3)), type: 'Sera', label: 'Sera', start: '20:00', end: '23:30', notes: '' }
+        ];
+        const notifications = [
+          {
+            id: uid('nf'),
+            colleagueId: c1.id,
+            colleagueName: c1.name,
+            message: 'Turno assegnato: ' + formatDateIT(shifts[0].date) + ' - Mattina (07:00-13:30)',
+            createdAt: Date.now() - 3600000,
+            read: false
+          }
+        ];
+        return { colleagues: [c1, c2], shifts, notifications };
+      }
+
+      function loadAll() {
+        const rawCfg = safeGetLS(LS_CONFIG);
+        if (rawCfg) {
+          try {
+            const parsed = JSON.parse(rawCfg);
+            if (parsed && typeof parsed === 'object') {
+              config = Object.assign({}, config, parsed);
+              if (parsed.presetHours) {
+                config.presetHours = Object.assign({}, config.presetHours, parsed.presetHours);
+              }
+            }
+          } catch (e) { /* usa config di default */ }
+        }
+
+        const rawState = safeGetLS(LS_STATE);
+        if (rawState) {
+          try {
+            const parsed = JSON.parse(rawState);
+            if (parsed && Array.isArray(parsed.colleagues) && parsed.colleagues.length > 0) {
+              state.colleagues = parsed.colleagues;
+              state.shifts = Array.isArray(parsed.shifts) ? parsed.shifts : [];
+              state.notifications = Array.isArray(parsed.notifications) ? parsed.notifications : [];
+              return;
+            }
+          } catch (e) { /* ricrea demo */ }
+        }
+
+        state = seedDemoData();
+        saveState();
+      }
+
+      function saveState() {
+        safeSetLS(LS_STATE, JSON.stringify(state));
+      }
+
+      function saveConfig() {
+        safeSetLS(LS_CONFIG, JSON.stringify(config));
+      }
+
+      // -------------------- TOAST & BADGE --------------------
+      function toast(msg, kind) {
+        const wrap = document.getElementById('toast-container');
+        if (!wrap) return;
+        const el = document.createElement('div');
+        el.className = 'toast ' + (kind || '');
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3200);
+      }
+
+      function updateSyncBadges(text, isCloud) {
+        ['login-sync-badge', 'admin-sync-badge', 'col-sync-badge'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = '• ' + text;
+          el.className = isCloud ? 'sync-badge cloud' : 'sync-badge';
+        });
+      }
+
+      // -------------------- WHATSAPP LINK BUILDER --------------------
+      function buildWhatsAppUrl(phone, text) {
+        const digits = String(phone || '').replace(/[^\d]/g, '');
+        const encoded = encodeURIComponent(text);
+        if (digits) return 'https://wa.me/' + digits + '?text=' + encoded;
+        return 'https://wa.me/?text=' + encoded;
+      }
+
+      function formatShiftMessage(colName, shift, actionLabel) {
+        const hours = (shift.start || shift.end)
+          ? ' (' + (shift.start || '--:--') + ' - ' + (shift.end || '--:--') + ')'
+          : '';
+        const note = shift.notes ? '\nNote: ' + shift.notes : '';
+        return 'Ciao ' + colName + ', ' + actionLabel + ':\n' +
+          formatDateIT(shift.date) + '\n' +
+          (shift.label || shift.type) + hours + note;
+      }
+
+      // -------------------- NAVIGAZIONE SCHERMATE --------------------
+      function showView(name) {
+        document.getElementById('login-view').classList.toggle('hidden', name !== 'login');
+        document.getElementById('admin-view').classList.toggle('hidden', name !== 'admin');
+        document.getElementById('colleague-view').classList.toggle('hidden', name !== 'collega');
+      }
+
+      function switchAdminTab(tab) {
+        document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.adminTab === tab);
+        });
+        ['grid', 'search', 'colleagues', 'notifs', 'settings'].forEach((t) => {
+          const panel = document.getElementById('admin-tab-' + t);
+          if (panel) panel.classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'grid') renderAdminGrid();
+        if (tab === 'search') { populateAdminSearchSelect(); renderAdminSearch(); }
+        if (tab === 'colleagues') renderColleaguesList();
+        if (tab === 'notifs') renderAdminNotifs();
+        if (tab === 'settings') fillSettingsForm();
+      }
+
+      function switchColTab(tab) {
+        document.querySelectorAll('[data-col-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.colTab === tab);
+        });
+        ['shifts', 'search', 'notifs'].forEach((t) => {
+          const panel = document.getElementById('col-tab-' + t);
+          if (panel) panel.classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'shifts') renderColShifts();
+        if (tab === 'search') renderColSearch();
+        if (tab === 'notifs') renderColNotifs();
+      }
+
+      // -------------------- RENDER ADMIN: GRIGLIA TURNI --------------------
+      function renderAdminGrid() {
+        document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
+        document.getElementById('week-label').textContent = formatWeekLabel(adminWeekStart);
+
+        const todayIso = toISO(new Date());
+        const head = document.getElementById('admin-grid-head');
+        const body = document.getElementById('admin-grid-body');
+
+        let headHtml = '<tr><th style="text-align:left; min-width:140px;">Collega</th>';
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(adminWeekStart, i);
+          const iso = toISO(d);
+          const isToday = iso === todayIso;
+          headHtml += '<th class="' + (isToday ? 'today-col' : '') + '">' +
+            DAYS_SHORT[i] + '<br><span style="font-size:13px; color:' + (isToday ? '#1e40af' : '#0f172a') + ';">' +
+            d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</span></th>';
+        }
+        headHtml += '</tr>';
+        head.innerHTML = headHtml;
+
+        if (state.colleagues.length === 0) {
+          body.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:28px; color:#64748b;">Nessun collega presente. Vai nella scheda <strong>Colleghi</strong> per aggiungerne uno.</td></tr>';
+          return;
+        }
+
+        let bodyHtml = '';
+        state.colleagues.forEach((col) => {
+          bodyHtml += '<tr><td class="col-name-cell">' + esc(col.name) +
+            '<div class="muted" style="font-weight:500;">@' + esc(col.username) + '</div></td>';
+
+          for (let i = 0; i < 7; i++) {
+            const iso = toISO(addDays(adminWeekStart, i));
+            const sh = state.shifts.find((s) => s.colleagueId === col.id && s.date === iso);
+            if (!sh) {
+              bodyHtml += '<td><div class="grid-cell empty" data-col="' + esc(col.id) + '" data-date="' + iso + '" title="Aggiungi turno">+</div></td>';
+            } else {
+              const hours = (sh.start || sh.end) ? (esc(sh.start || '--:--') + '–' + esc(sh.end || '--:--')) : '';
+              const waMsg = formatShiftMessage(col.name, sh, 'promemoria turno');
+              const waUrl = buildWhatsAppUrl(col.phone, waMsg);
+              bodyHtml += '<td><div class="grid-cell" data-col="' + esc(col.id) + '" data-date="' + iso + '">' +
+                '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span>' +
+                (hours ? '<span class="shift-hours">' + hours + '</span>' : '') +
+                (sh.notes ? '<span class="shift-note" title="' + esc(sh.notes) + '">' + esc(sh.notes) + '</span>' : '') +
+                '<a class="cell-wa-link" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>' +
+                '</div></td>';
+            }
+          }
+          bodyHtml += '</tr>';
+        });
+        body.innerHTML = bodyHtml;
+
+        body.querySelectorAll('.grid-cell').forEach((cell) => {
+          cell.addEventListener('click', (e) => {
+            if (e.target && e.target.dataset && e.target.dataset.stop) return;
+            openShiftModal(cell.dataset.col, cell.dataset.date);
+          });
+        });
+      }
+
+      // -------------------- MODAL TURNO --------------------
+      function renderPresetPills() {
+        const wrap = document.getElementById('sm-presets');
+        wrap.innerHTML = PRESET_NAMES.map((name) => {
+          return '<button type="button" class="preset-pill ' + (selectedPresetType === name ? 'active' : '') + '" data-preset="' + esc(name) + '">' + esc(name) + '</button>';
+        }).join('');
+
+        wrap.querySelectorAll('.preset-pill').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.preset;
+            selectedPresetType = p;
+            document.getElementById('sm-label').value = p;
+            if (config.presetHours[p]) {
+              document.getElementById('sm-start').value = config.presetHours[p].start || '';
+              document.getElementById('sm-end').value = config.presetHours[p].end || '';
+            } else if (NO_HOURS_PRESETS.includes(p)) {
+              document.getElementById('sm-start').value = '';
+              document.getElementById('sm-end').value = '';
+            }
+            renderPresetPills();
+          });
+        });
+      }
+
+      function openShiftModal(colleagueId, dateStr) {
+        const col = state.colleagues.find((c) => c.id === colleagueId);
+        if (!col) return;
+        const existing = state.shifts.find((s) => s.colleagueId === colleagueId && s.date === dateStr) || null;
+        editingShiftCtx = { colleagueId, dateStr, existing };
+
+        document.getElementById('sm-title').textContent = existing ? 'Modifica turno' : 'Nuovo turno';
+        document.getElementById('sm-subtitle').textContent = col.name + ' • ' + formatDateIT(dateStr);
+
+        if (existing) {
+          selectedPresetType = existing.type || 'Personalizzato';
+          document.getElementById('sm-label').value = existing.label || existing.type || '';
+          document.getElementById('sm-start').value = existing.start || '';
+          document.getElementById('sm-end').value = existing.end || '';
+          document.getElementById('sm-notes').value = existing.notes || '';
+          document.getElementById('sm-delete').classList.remove('hidden');
+        } else {
+          selectedPresetType = 'Mattina';
+          document.getElementById('sm-label').value = 'Mattina';
+          document.getElementById('sm-start').value = config.presetHours.Mattina.start || '07:00';
+          document.getElementById('sm-end').value = config.presetHours.Mattina.end || '13:30';
+          document.getElementById('sm-notes').value = '';
+          document.getElementById('sm-delete').classList.add('hidden');
+        }
+        renderPresetPills();
+        document.getElementById('shift-modal').classList.remove('hidden');
+      }
+
+      function closeShiftModal() {
+        document.getElementById('shift-modal').classList.add('hidden');
+        editingShiftCtx = null;
+      }
+
+      function openWhatsAppModal(col, message) {
+        document.getElementById('wa-preview').textContent = message;
+        document.getElementById('wa-send-link').href = buildWhatsAppUrl(col.phone, message);
+        document.getElementById('wa-modal').classList.remove('hidden');
+      }
+
+      function createNotification(col, message) {
+        state.notifications.unshift({
+          id: uid('nf'),
+          colleagueId: col.id,
+          colleagueName: col.name,
+          message,
+          createdAt: Date.now(),
+          read: false
+        });
+        // Mantiene le ultime 200 notifiche
+        if (state.notifications.length > 200) {
+          state.notifications = state.notifications.slice(0, 200);
+        }
+        // Tenta push OneSignal in background solo se configurato
+        if (config.oneSignalAppId && config.oneSignalRestKey) {
+          sendOneSignalPush(col.username, message);
+        }
+      }
+
+      function sendOneSignalPush(username, message) {
+        try {
+          fetch('https://api.onesignal.com/notifications', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': 'Key ' + config.oneSignalRestKey
+            },
+            body: JSON.stringify({
+              app_id: config.oneSignalAppId,
+              include_aliases: { external_id: [username] },
+              target_channel: 'push',
+              headings: { it: 'Turni Reparto', en: 'Turni Reparto' },
+              contents: { it: message, en: message }
+            })
+          }).catch(() => {});
+        } catch (e) { /* silenzioso */ }
+      }
+
+      // -------------------- RENDER ADMIN: CERCA TURNI --------------------
+      function populateAdminSearchSelect() {
+        const sel = document.getElementById('adm-s-colleague');
+        const current = sel.value;
+        sel.innerHTML = '<option value="">Tutti i colleghi</option>' +
+          state.colleagues.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
+        sel.value = current;
+      }
+
+      function setMonthRange(offset, prefix) {
+        const now = new Date();
+        const first = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        const last = new Date(now.getFullYear(), now.getMonth() + offset + 1, 0);
+        document.getElementById(prefix + '-s-exact').value = '';
+        document.getElementById(prefix + '-s-from').value = toISO(first);
+        document.getElementById(prefix + '-s-to').value = toISO(last);
+      }
+
+      function renderAdminSearch() {
+        const exact = document.getElementById('adm-s-exact').value;
+        const from = document.getElementById('adm-s-from').value;
+        const to = document.getElementById('adm-s-to').value;
+        const colFilter = document.getElementById('adm-s-colleague').value;
+
+        let list = state.shifts.slice();
+        if (colFilter) list = list.filter((s) => s.colleagueId === colFilter);
+        if (exact) {
+          list = list.filter((s) => s.date === exact);
+        } else {
+          if (from) list = list.filter((s) => s.date >= from);
+          if (to) list = list.filter((s) => s.date <= to);
+        }
+        list.sort((a, b) => a.date.localeCompare(b.date));
+
+        document.getElementById('admin-search-count').textContent = list.length + (list.length === 1 ? ' risultato' : ' risultati');
+        const wrap = document.getElementById('admin-search-results');
+
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato con questi filtri.</div>';
+          return;
+        }
+
+        wrap.innerHTML = list.map((s) => {
+          const col = state.colleagues.find((c) => c.id === s.colleagueId) || { id: '', name: 'Collega rimosso', phone: '' };
+          const st = getDayStatus(s.date);
+          const hours = (s.start || s.end) ? (esc(s.start || '--:--') + ' - ' + esc(s.end || '--:--')) : 'Nessun orario';
+          const waUrl = buildWhatsAppUrl(col.phone, formatShiftMessage(col.name, s, 'promemoria turno'));
+          return '<div class="list-item">' +
+            '<div>' +
+              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+                '<strong>' + esc(formatDateIT(s.date)) + '</strong>' +
+                '<span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
+                '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span>' +
+              '</div>' +
+              '<div class="muted"><strong>' + esc(col.name) + '</strong> &bull; ' + hours + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+              '<button type="button" class="btn btn-soft btn-sm btn-edit-res" data-col="' + esc(s.colleagueId) + '" data-date="' + esc(s.date) + '">Modifica</button>' +
+              '<a class="btn btn-wa btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        wrap.querySelectorAll('.btn-edit-res').forEach((btn) => {
+          btn.addEventListener('click', () => openShiftModal(btn.dataset.col, btn.dataset.date));
+        });
+      }
+
+      // -------------------- RENDER ADMIN: COLLEGHI --------------------
+      function renderColleaguesList() {
+        document.getElementById('count-colleagues').textContent = String(state.colleagues.length);
+        const wrap = document.getElementById('colleagues-list');
+        if (state.colleagues.length === 0) {
+          wrap.innerHTML = '<p class="muted">Nessun collega registrato.</p>';
+          return;
+        }
+        wrap.innerHTML = state.colleagues.map((c) => {
+          return '<div class="list-item">' +
+            '<div>' +
+              '<strong>' + esc(c.name) + '</strong>' +
+              '<div class="muted">Utente: <code>' + esc(c.username) + '</code> &bull; PIN: <code>' + esc(c.pin) + '</code>' +
+              (c.phone ? ' &bull; WA: ' + esc(c.phone) : ' &bull; WA: non impostato') + '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:6px;">' +
+              '<button type="button" class="btn btn-soft btn-sm btn-col-edit" data-id="' + esc(c.id) + '">Modifica</button>' +
+              '<button type="button" class="btn btn-danger btn-sm btn-col-del" data-id="' + esc(c.id) + '">Elimina</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        wrap.querySelectorAll('.btn-col-edit').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const c = state.colleagues.find((x) => x.id === btn.dataset.id);
+            if (!c) return;
+            editingColId = c.id;
+            document.getElementById('col-form-title').textContent = 'Modifica collega';
+            document.getElementById('fc-name').value = c.name;
+            document.getElementById('fc-user').value = c.username;
+            document.getElementById('fc-pin').value = c.pin;
+            document.getElementById('fc-phone').value = c.phone || '';
+            document.getElementById('btn-cancel-col-edit').classList.remove('hidden');
+            document.getElementById('btn-save-colleague').textContent = 'Salva modifiche';
+          });
+        });
+
+        wrap.querySelectorAll('.btn-col-del').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            const c = state.colleagues.find((x) => x.id === id);
+            if (!c) return;
+            state.colleagues = state.colleagues.filter((x) => x.id !== id);
+            state.shifts = state.shifts.filter((s) => s.colleagueId !== id);
+            saveState();
+            renderColleaguesList();
+            toast('Collega rimosso: ' + c.name, 'info');
+          });
+        });
+      }
+
+      // -------------------- RENDER ADMIN: NOTIFICHE & IMPOSTAZIONI --------------------
+      function renderAdminNotifs() {
+        const wrap = document.getElementById('admin-notifs-list');
+        if (state.notifications.length === 0) {
+          wrap.innerHTML = '<p class="muted">Nessun avviso registrato al momento.</p>';
+          return;
+        }
+        wrap.innerHTML = state.notifications.map((n) => {
+          const dt = new Date(n.createdAt || Date.now());
+          const stamp = dt.toLocaleDateString('it-IT') + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+          return '<div class="list-item">' +
+            '<div>' +
+              '<strong>' + esc(n.colleagueName || 'Collega') + '</strong>' +
+              '<div style="font-size:13px; margin-top:2px;">' + esc(n.message) + '</div>' +
+            '</div>' +
+            '<span class="muted">' + stamp + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function fillSettingsForm() {
+        document.getElementById('set-admin-pass').value = config.adminPassword;
+        document.getElementById('pre-m-start').value = config.presetHours.Mattina.start;
+        document.getElementById('pre-m-end').value = config.presetHours.Mattina.end;
+        document.getElementById('pre-p-start').value = config.presetHours.Pomeriggio.start;
+        document.getElementById('pre-p-end').value = config.presetHours.Pomeriggio.end;
+        document.getElementById('pre-s-start').value = config.presetHours.Sera.start;
+        document.getElementById('pre-s-end').value = config.presetHours.Sera.end;
+        document.getElementById('set-os-appid').value = config.oneSignalAppId || '';
+        document.getElementById('set-os-restkey').value = config.oneSignalRestKey || '';
+        document.getElementById('set-fb-config').value = config.firebaseConfigJson || '';
+      }
+
+      // -------------------- RENDER COLLEGA --------------------
+      function updateColUnreadBadge() {
+        if (!sessionColleague) return;
+        const count = state.notifications.filter((n) => n.colleagueId === sessionColleague.id && !n.read).length;
+        const badge = document.getElementById('col-unread-badge');
+        badge.textContent = String(count);
+        badge.classList.toggle('hidden', count === 0);
+      }
+
+      function renderColShifts() {
+        if (!sessionColleague) return;
+        document.getElementById('col-week-label').textContent = formatWeekLabel(colWeekStart);
+        const todayIso = toISO(new Date());
+        const wrap = document.getElementById('col-shifts-list');
+
+        let html = '';
+        for (let i = 0; i < 7; i++) {
+          const d = addDays(colWeekStart, i);
+          const iso = toISO(d);
+          const sh = state.shifts.find((s) => s.colleagueId === sessionColleague.id && s.date === iso);
+          const isToday = iso === todayIso;
+          if (!sh) {
+            html += '<div class="my-shift-card ' + (isToday ? 'is-today' : '') + '">' +
+              '<div><strong>' + DAYS_LONG[i] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</strong>' +
+              (isToday ? ' <span class="status-tag st-today">Oggi</span>' : '') +
+              '<div class="muted">Nessun turno assegnato</div></div>' +
+              '<span class="shift-chip t-Riposo">—</span></div>';
+          } else {
+            const hours = (sh.start || sh.end) ? (esc(sh.start || '--:--') + ' - ' + esc(sh.end || '--:--')) : 'Intera giornata';
+            html += '<div class="my-shift-card ' + (isToday ? 'is-today' : '') + '">' +
+              '<div><strong>' + DAYS_LONG[i] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</strong>' +
+              (isToday ? ' <span class="status-tag st-today">Oggi</span>' : '') +
+              '<div class="muted">' + hours + (sh.notes ? ' &bull; ' + esc(sh.notes) : '') + '</div></div>' +
+              '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span></div>';
+          }
+        }
+        wrap.innerHTML = html;
+        updateColUnreadBadge();
+      }
+
+      function renderColSearch() {
+        if (!sessionColleague) return;
+        const exact = document.getElementById('col-s-exact').value;
+        const from = document.getElementById('col-s-from').value;
+        const to = document.getElementById('col-s-to').value;
+
+        let list = state.shifts.filter((s) => s.colleagueId === sessionColleague.id);
+        if (exact) {
+          list = list.filter((s) => s.date === exact);
+        } else {
+          if (from) list = list.filter((s) => s.date >= from);
+          if (to) list = list.filter((s) => s.date <= to);
+        }
+        list.sort((a, b) => a.date.localeCompare(b.date));
+
+        document.getElementById('col-search-count').textContent = list.length + (list.length === 1 ? ' risultato' : ' risultati');
+        const wrap = document.getElementById('col-search-results');
+
+        if (list.length === 0) {
+          wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>';
+          return;
+        }
+        wrap.innerHTML = list.map((s) => {
+          const st = getDayStatus(s.date);
+          const hours = (s.start || s.end) ? (esc(s.start || '--:--') + ' - ' + esc(s.end || '--:--')) : 'Intera giornata';
+          return '<div class="list-item">' +
+            '<div>' +
+              '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px;">' +
+                '<strong>' + esc(formatDateIT(s.date)) + '</strong>' +
+                '<span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
+              '</div>' +
+              '<div class="muted">' + hours + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div>' +
+            '</div>' +
+            '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderColNotifs() {
+        if (!sessionColleague) return;
+        const list = state.notifications.filter((n) => n.colleagueId === sessionColleague.id);
+        const wrap = document.getElementById('col-notifs-list');
+        if (list.length === 0) {
+          wrap.innerHTML = '<p class="muted">Non hai ancora ricevuto notifiche.</p>';
+        } else {
+          wrap.innerHTML = list.map((n) => {
+            const dt = new Date(n.createdAt || Date.now());
+            const stamp = dt.toLocaleDateString('it-IT') + ' ' + dt.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+            return '<div class="list-item ' + (!n.read ? 'unread' : '') + '">' +
+              '<div style="font-size:13.5px;">' + esc(n.message) + '</div>' +
+              '<span class="muted">' + stamp + '</span>' +
+            '</div>';
+          }).join('');
+        }
+        updateColUnreadBadge();
+      }
+
+      // -------------------- ONESIGNAL LAZY-LOAD (SOLO SU RICHIESTA) --------------------
+      function loadOneSignalBackground() {
+        if (!config.oneSignalAppId || oneSignalLoaded) return;
+        oneSignalLoaded = true;
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+        sc.async = true;
+        sc.onload = function () {
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          window.OneSignalDeferred.push(async function (OneSignal) {
+            try {
+              await OneSignal.init({ appId: config.oneSignalAppId, allowLocalhostAsSecureOrigin: true });
+              if (sessionRole === 'collega' && sessionColleague) {
+                await OneSignal.login(sessionColleague.username);
+              }
+            } catch (e) { /* silenzioso */ }
+          });
+        };
+        document.head.appendChild(sc);
+      }
+
+      // -------------------- COLLEGAMENTO EVENTI DOM --------------------
+      function bindEvents() {
+        // Switch Login Collega / Admin
+        const tabCol = document.getElementById('login-tab-collega');
+        const tabAdm = document.getElementById('login-tab-admin');
+        const formCol = document.getElementById('form-collega-login');
+        const formAdm = document.getElementById('form-admin-login');
+
+        tabCol.addEventListener('click', () => {
+          tabCol.classList.add('active'); tabAdm.classList.remove('active');
+          formCol.classList.remove('hidden'); formAdm.classList.add('hidden');
+        });
+        tabAdm.addEventListener('click', () => {
+          tabAdm.classList.add('active'); tabCol.classList.remove('active');
+          formAdm.classList.remove('hidden'); formCol.classList.add('hidden');
+        });
+
+        // Submit Login Collega
+        formCol.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const user = document.getElementById('col-username').value.trim().toLowerCase();
+          const pin = document.getElementById('col-pin').value.trim();
+          const err = document.getElementById('col-login-err');
+          const found = state.colleagues.find((c) => c.username.toLowerCase() === user && String(c.pin) === pin);
+          if (!found) {
+            err.textContent = 'Nome utente o PIN non validi.';
+            err.classList.remove('hidden');
+            return;
+          }
+          err.classList.add('hidden');
+          sessionRole = 'collega';
+          sessionColleague = found;
+          document.getElementById('col-avatar').textContent = (found.name || 'C').charAt(0).toUpperCase();
+          document.getElementById('col-greeting').textContent = 'Ciao, ' + found.name;
+          showView('collega');
+          switchColTab('shifts');
+          if (config.oneSignalAppId) loadOneSignalBackground();
+        });
+
+        // Submit Login Admin
+        formAdm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pass = document.getElementById('adm-password').value;
+          const err = document.getElementById('adm-login-err');
+          if (pass !== config.adminPassword) {
+            err.textContent = 'Password admin errata.';
+            err.classList.remove('hidden');
+            return;
+          }
+          err.classList.add('hidden');
+          sessionRole = 'admin';
+          sessionColleague = null;
+          showView('admin');
+          switchAdminTab('grid');
+        });
+
+        // Logout
+        document.getElementById('btn-admin-logout').addEventListener('click', () => {
+          sessionRole = null;
+          document.getElementById('adm-password').value = '';
+          showView('login');
+        });
+        document.getElementById('btn-col-logout').addEventListener('click', () => {
+          sessionRole = null;
+          sessionColleague = null;
+          document.getElementById('col-pin').value = '';
+          showView('login');
+        });
+
+        // Tabs Admin & Collega
+        document.querySelectorAll('[data-admin-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchAdminTab(btn.dataset.adminTab));
+        });
+        document.querySelectorAll('[data-col-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchColTab(btn.dataset.colTab));
+        });
+
+        // Navigazione settimane Admin
+        document.getElementById('btn-prev-week').addEventListener('click', () => { adminWeekStart = addDays(adminWeekStart, -7); renderAdminGrid(); });
+        document.getElementById('btn-next-week').addEventListener('click', () => { adminWeekStart = addDays(adminWeekStart, 7); renderAdminGrid(); });
+        document.getElementById('btn-this-week').addEventListener('click', () => { adminWeekStart = getMonday(new Date()); renderAdminGrid(); });
+
+        // Navigazione settimane Collega
+        document.getElementById('btn-col-prev-week').addEventListener('click', () => { colWeekStart = addDays(colWeekStart, -7); renderColShifts(); });
+        document.getElementById('btn-col-next-week').addEventListener('click', () => { colWeekStart = addDays(colWeekStart, 7); renderColShifts(); });
+        document.getElementById('btn-col-this-week').addEventListener('click', () => { colWeekStart = getMonday(new Date()); renderColShifts(); });
+
+        // Modal turno
+        document.getElementById('sm-close').addEventListener('click', closeShiftModal);
+        document.getElementById('sm-cancel').addEventListener('click', closeShiftModal);
+        document.getElementById('form-shift').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!editingShiftCtx) return;
+          const col = state.colleagues.find((c) => c.id === editingShiftCtx.colleagueId);
+          if (!col) return;
+
+          const data = {
+            id: editingShiftCtx.existing ? editingShiftCtx.existing.id : uid('sh'),
+            colleagueId: editingShiftCtx.colleagueId,
+            date: editingShiftCtx.dateStr,
+            type: selectedPresetType || 'Personalizzato',
+            label: document.getElementById('sm-label').value.trim() || selectedPresetType,
+            start: document.getElementById('sm-start').value,
+            end: document.getElementById('sm-end').value,
+            notes: document.getElementById('sm-notes').value.trim()
+          };
+
+          const isEdit = Boolean(editingShiftCtx.existing);
+          if (isEdit) {
+            const idx = state.shifts.findIndex((s) => s.id === data.id);
+            if (idx >= 0) state.shifts[idx] = data;
+          } else {
+            state.shifts.push(data);
+          }
+
+          const msg = formatShiftMessage(col.name, data, isEdit ? 'turno modificato' : 'nuovo turno assegnato');
+          createNotification(col, msg);
+          saveState();
+          closeShiftModal();
+          renderAdminGrid();
+          renderAdminSearch();
+          toast('Turno salvato e notifica creata', 'success');
+          openWhatsAppModal(col, msg);
+        });
+
+        document.getElementById('sm-delete').addEventListener('click', () => {
+          if (!editingShiftCtx || !editingShiftCtx.existing) return;
+          const col = state.colleagues.find((c) => c.id === editingShiftCtx.colleagueId);
+          const removed = editingShiftCtx.existing;
+          state.shifts = state.shifts.filter((s) => s.id !== removed.id);
+          if (col) {
+            createNotification(col, 'Turno annullato: ' + formatDateIT(removed.date) + ' (' + (removed.label || removed.type) + ')');
+          }
+          saveState();
+          closeShiftModal();
+          renderAdminGrid();
+          renderAdminSearch();
+          toast('Turno eliminato', 'info');
+        });
+
+        // Modal WhatsApp
+        document.getElementById('wa-close').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
+        document.getElementById('wa-skip').addEventListener('click', () => document.getElementById('wa-modal').classList.add('hidden'));
+
+        // Ricerca Admin
+        ['adm-s-exact', 'adm-s-from', 'adm-s-to', 'adm-s-colleague'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', renderAdminSearch);
+          document.getElementById(id).addEventListener('input', renderAdminSearch);
+        });
+        document.getElementById('adm-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'adm'); renderAdminSearch(); });
+        document.getElementById('adm-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'adm'); renderAdminSearch(); });
+        document.getElementById('adm-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'adm'); renderAdminSearch(); });
+        document.getElementById('adm-q-reset').addEventListener('click', () => {
+          document.getElementById('adm-s-exact').value = '';
+          document.getElementById('adm-s-from').value = '';
+          document.getElementById('adm-s-to').value = '';
+          document.getElementById('adm-s-colleague').value = '';
+          renderAdminSearch();
+        });
+
+        // Ricerca Collega
+        ['col-s-exact', 'col-s-from', 'col-s-to'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', renderColSearch);
+          document.getElementById(id).addEventListener('input', renderColSearch);
+        });
+        document.getElementById('col-q-lastmonth').addEventListener('click', () => { setMonthRange(-1, 'col'); renderColSearch(); });
+        document.getElementById('col-q-thismonth').addEventListener('click', () => { setMonthRange(0, 'col'); renderColSearch(); });
+        document.getElementById('col-q-nextmonth').addEventListener('click', () => { setMonthRange(1, 'col'); renderColSearch(); });
+        document.getElementById('col-q-reset').addEventListener('click', () => {
+          document.getElementById('col-s-exact').value = '';
+          document.getElementById('col-s-from').value = '';
+          document.getElementById('col-s-to').value = '';
+          renderColSearch();
+        });
+
+        // Colleghi CRUD
+        document.getElementById('btn-cancel-col-edit').addEventListener('click', resetColleagueForm);
+        document.getElementById('form-colleague').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('fc-name').value.trim();
+          const username = document.getElementById('fc-user').value.trim().toLowerCase();
+          const pin = document.getElementById('fc-pin').value.trim();
+          const phone = document.getElementById('fc-phone').value.trim();
+
+          const dup = state.colleagues.find((c) => c.username.toLowerCase() === username && c.id !== editingColId);
+          if (dup) {
+            toast('Nome utente già in uso', 'error');
+            return;
+          }
+
+          if (editingColId) {
+            const idx = state.colleagues.findIndex((c) => c.id === editingColId);
+            if (idx >= 0) {
+              state.colleagues[idx] = { id: editingColId, name, username, pin, phone };
+            }
+            toast('Collega aggiornato', 'success');
+          } else {
+            state.colleagues.push({ id: uid('col'), name, username, pin, phone });
+            toast('Collega aggiunto', 'success');
+          }
+          saveState();
+          resetColleagueForm();
+          renderColleaguesList();
+        });
+
+        // Notifiche Admin & Collega
+        document.getElementById('btn-clear-notifs').addEventListener('click', () => {
+          state.notifications = [];
+          saveState();
+          renderAdminNotifs();
+          toast('Storico notifiche svuotato', 'info');
+        });
+        document.getElementById('btn-mark-all-read').addEventListener('click', () => {
+          if (!sessionColleague) return;
+          state.notifications.forEach((n) => {
+            if (n.colleagueId === sessionColleague.id) n.read = true;
+          });
+          saveState();
+          renderColNotifs();
+        });
+
+        // Pulsante Attiva Notifiche sul telefono (Collega)
+        document.getElementById('btn-enable-push').addEventListener('click', () => {
+          if (!config.oneSignalAppId) {
+            toast('Notifiche interne attive! Per il push esterno configura OneSignal nelle Impostazioni Admin.', 'info');
+            return;
+          }
+          loadOneSignalBackground();
+          if ('Notification' in window && Notification.requestPermission) {
+            Notification.requestPermission().then((perm) => {
+              if (perm === 'granted') toast('Notifiche attivate sul dispositivo!', 'success');
+              else toast('Permesso notifiche non concesso dal browser.', 'error');
+            }).catch(() => {});
+          } else {
+            toast('Su iPhone aggiungi prima il sito alla schermata Home.', 'info');
+          }
+        });
+
+        // Impostazioni
+        document.getElementById('form-admin-pass').addEventListener('submit', (e) => {
+          e.preventDefault();
+          config.adminPassword = document.getElementById('set-admin-pass').value.trim();
+          saveConfig();
+          toast('Password Admin aggiornata', 'success');
+        });
+        document.getElementById('form-presets').addEventListener('submit', (e) => {
+          e.preventDefault();
+          config.presetHours = {
+            Mattina:    { start: document.getElementById('pre-m-start').value, end: document.getElementById('pre-m-end').value },
+            Pomeriggio: { start: document.getElementById('pre-p-start').value, end: document.getElementById('pre-p-end').value },
+            Sera:       { start: document.getElementById('pre-s-start').value, end: document.getElementById('pre-s-end').value }
+          };
+          saveConfig();
+          toast('Orari predefiniti salvati', 'success');
+        });
+        document.getElementById('form-integrations').addEventListener('submit', (e) => {
+          e.preventDefault();
+          config.oneSignalAppId = document.getElementById('set-os-appid').value.trim();
+          config.oneSignalRestKey = document.getElementById('set-os-restkey').value.trim();
+          config.firebaseConfigJson = document.getElementById('set-fb-config').value.trim();
+          saveConfig();
+          toast('Configurazioni salvate', 'success');
+        });
+      }
+
+      function resetColleagueForm() {
+        editingColId = null;
+        document.getElementById('col-form-title').textContent = 'Aggiungi collega';
+        document.getElementById('fc-name').value = '';
+        document.getElementById('fc-user').value = '';
+        document.getElementById('fc-pin').value = '';
+        document.getElementById('fc-phone').value = '';
+        document.getElementById('btn-cancel-col-edit').classList.add('hidden');
+        document.getElementById('btn-save-colleague').textContent = '+ Salva collega';
+      }
+
+      // -------------------- AVVIO ISTANTANEO --------------------
+      document.addEventListener('DOMContentLoaded', () => {
+        loadAll();
+        updateSyncBadges('Locale', false);
+        bindEvents();
+        showView('login');
+      });
+    })();
+  </script>
+</body>
+</html>

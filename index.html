@@ -83,23 +83,68 @@
       text-decoration: none;
       white-space: nowrap;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: var(--radius-sm); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-dark { background: var(--slate-dark); color: #fff; }
-    .btn-dark:hover { background: #1e293b; }
-    .btn-wa { background: var(--wa); color: #fff; }
-    .btn-wa:hover { background: var(--wa-hover); }
-    .btn-soft { background: var(--surface-alt); border-color: var(--border); color: var(--text); }
-    .btn-soft:hover { background: #e2e8f0; }
-    .btn-warn { background: var(--warn-soft); border-color: #fde68a; color: #92400e; }
-    .btn-warn:hover { background: #fef3c7; }
-    .btn-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
-    .btn-danger:hover { background: #fee2e2; }
-    .btn-full { width: 100%; }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: var(--radius-sm);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-dark {
+      background: var(--slate-dark);
+      color: #fff;
+    }
+    .btn-dark:hover {
+      background: #1e293b;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-soft {
+      background: var(--surface-alt);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-soft:hover {
+      background: #e2e8f0;
+    }
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: #fde68a;
+      color: #92400e;
+    }
+    .btn-warn:hover {
+      background: #fef3c7;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fee2e2;
+    }
+    .btn-full {
+      width: 100%;
+    }
 
-    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
     .field label {
       font-size: 11.5px;
       font-weight: 700;
@@ -150,132 +195,431 @@
       text-align: center;
     }
     .login-logo {
-      width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 16px;
-      background: rgba(255, 255, 255, 0.14); display: flex; align-items: center; justify-content: center; font-size: 24px;
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
     }
-    .login-header h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
-    .login-header p { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; }
-    .login-body { padding: 24px; }
+    .login-header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .login-header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .login-body {
+      padding: 24px;
+    }
     .segmented {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px;
-      background: var(--bg); border-radius: var(--radius-md); margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
     }
     .seg-btn {
-      border: none; background: transparent; padding: 10px; border-radius: 9px;
-      font-size: 13.5px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
     }
-    .seg-btn.active { background: #fff; color: var(--primary); box-shadow: var(--shadow-sm); }
-    .form-stack { display: flex; flex-direction: column; gap: 14px; }
-    .alert { padding: 10px 12px; border-radius: var(--radius-md); font-size: 12.5px; line-height: 1.4; }
-    .alert-info { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #1e3a8a; }
-    .alert-warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #92400e; }
-    .alert-error { background: var(--danger-soft); border: 1px solid #fecaca; color: var(--danger); font-weight: 600; }
-    .alert-wa { background: var(--wa-soft); border: 1px solid #bbf7d0; color: #166534; }
-    .login-footer { margin-top: 16px; font-size: 12px; color: var(--text-soft); text-align: center; }
+    .seg-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .alert {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .alert-info {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: #1e3a8a;
+    }
+    .alert-warn {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .alert-error {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-weight: 600;
+    }
+    .alert-wa {
+      background: var(--wa-soft);
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+    .login-footer {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: center;
+    }
 
     /* ==================== APP HEADER & TABS ==================== */
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--border); padding: 10px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
     }
     .topbar-inner {
-      max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
     .brand-icon {
-      width: 38px; height: 38px; border-radius: 12px; background: var(--slate-dark); color: #fff;
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--slate-dark);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
     }
-    .brand-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .brand-sub { margin: 0; font-size: 11.5px; color: var(--text-soft); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .sync-badge { display: inline-block; font-size: 11px; font-weight: 700; color: #475569; background: #e2e8f0; padding: 1px 7px; border-radius: 999px; }
-    .sync-badge.cloud { color: #166534; background: #dcfce7; }
-    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sync-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .sync-badge.cloud {
+      color: #166534;
+      background: #dcfce7;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
 
-    .tabs-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 12px; overflow-x: auto; }
-    .tabs-inner { max-width: 1180px; margin: 0 auto; display: flex; gap: 4px; }
-    .tab-btn {
-      border: none; background: transparent; padding: 12px 14px; font-size: 13px; font-weight: 700;
-      color: var(--text-soft); border-bottom: 2.5px solid transparent; cursor: pointer; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 6px;
+    .tabs-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      overflow-x: auto;
     }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
     .pill-count {
-      display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px;
-      padding: 0 5px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 10.5px; font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
     }
 
     /* ==================== MAIN LAYOUT & CARDS ==================== */
-    .container { max-width: 1180px; margin: 0 auto; padding: 16px; }
-    .container-narrow { max-width: 820px; margin: 0 auto; padding: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm); padding: 16px; margin-bottom: 16px;
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .card-title { margin: 0; font-size: 15.5px; font-weight: 800; }
-    .muted { color: var(--text-soft); font-size: 12.5px; }
+    .container-narrow {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+    .muted {
+      color: var(--text-soft);
+      font-size: 12.5px;
+    }
 
     /* ==================== WEEK TOOLBAR & SHIFT TABLE ==================== */
-    .week-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .week-nav { display: flex; align-items: center; gap: 8px; }
-    .week-label { font-size: 15px; font-weight: 800; color: var(--text); text-align: center; min-width: 170px; }
-    .week-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .table-wrap { overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); background: #fff; }
-    table.shift-grid { width: 100%; min-width: 820px; border-collapse: collapse; }
-    table.shift-grid th, table.shift-grid td {
-      border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px; vertical-align: top; text-align: left;
+    .week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    table.shift-grid th:last-child, table.shift-grid td:last-child { border-right: none; }
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .week-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      text-align: center;
+      min-width: 170px;
+    }
+    .week-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    table.shift-grid {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+    }
+    table.shift-grid th,
+    table.shift-grid td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    table.shift-grid th:last-child,
+    table.shift-grid td:last-child {
+      border-right: none;
+    }
     table.shift-grid thead th {
-      background: var(--surface-alt); font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; position: sticky; top: 0;
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+      position: sticky;
+      top: 0;
     }
-    table.shift-grid thead th.today-col { background: var(--primary-soft); color: var(--primary); }
-    table.shift-grid thead th.weekend-col { background: #fffbeb; color: #92400e; border-bottom: 2px solid var(--warn); }
-    table.shift-grid tbody td.weekend-col { background: #fffdf5; }
+    table.shift-grid thead th.today-col {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    table.shift-grid thead th.weekend-col {
+      background: #fffbeb;
+      color: #92400e;
+      border-bottom: 2px solid var(--warn);
+    }
+    table.shift-grid tbody td.weekend-col {
+      background: #fffdf5;
+    }
     table.shift-grid tbody td.col-name-cell {
-      background: var(--surface-alt); font-weight: 700; font-size: 13.5px; width: 165px; min-width: 145px; vertical-align: middle;
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 13.5px;
+      width: 160px;
+      min-width: 140px;
+      vertical-align: middle;
     }
     .grid-cell {
-      cursor: pointer; min-height: 76px; padding: 6px; border-radius: var(--radius-sm);
-      transition: background-color 0.12s, border-color 0.12s; display: flex; flex-direction: column; gap: 4px;
+      cursor: pointer;
+      min-height: 74px;
+      padding: 6px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.12s, border-color 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
       border: 1px solid transparent;
     }
-    .grid-cell:hover { background: #f1f5f9; }
+    .grid-cell:hover {
+      background: #f1f5f9;
+    }
     .grid-cell.is-override {
       border-color: #f59e0b;
       background: #fffbeb;
     }
-    .grid-cell.empty { align-items: center; justify-content: center; color: #94a3b8; font-size: 18px; font-weight: 400; }
-    .cell-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+    .grid-cell.empty {
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 18px;
+      font-weight: 400;
+    }
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
     .override-badge {
-      display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800;
-      background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
     }
     .shift-chip {
-      display: inline-block; padding: 3px 8px; border-radius: 7px; font-size: 11.5px; font-weight: 700; border: 1px solid transparent; max-width: 100%;
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      max-width: 100%;
     }
-    .shift-hours { font-size: 11.5px; font-weight: 600; color: var(--text-muted); }
-    .shift-note { font-size: 10.5px; color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shift-hours {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .shift-note {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
     .cell-wa-link {
-      align-self: flex-start; display: inline-flex; align-items: center; gap: 3px; font-size: 10.5px; font-weight: 700;
-      color: var(--wa); text-decoration: none; background: var(--wa-soft); border: 1px solid #bbf7d0; padding: 2px 6px; border-radius: 6px; margin-top: 2px;
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--wa);
+      text-decoration: none;
+      background: var(--wa-soft);
+      border: 1px solid #bbf7d0;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-top: 2px;
     }
-    .cell-wa-link:hover { background: #dcfce7; }
+    .cell-wa-link:hover {
+      background: #dcfce7;
+    }
 
     /* Shift Type Colors */
     .t-Mattina        { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
     .t-Pomeriggio     { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
     .t-Sera           { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
     .t-Personalizzato { background: #cffafe; color: #155e75; border-color: #a5f3fc; }
+    .t-Spezzato       { background: #ffedd5; color: #9a3412; border-color: #fed7aa; }
     .t-Riposo         { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
     .t-Ferie          { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
     .t-Malattia       { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
     .t-Permesso       { background: #fef3c7; color: #92400e; border-color: #fde68a; }
     .t-Legge104       { background: #ccfbf1; color: #115e59; border-color: #99f6e4; }
 
-    .status-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    /* Status Badges */
+    .status-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
     .st-past   { background: #e2e8f0; color: #475569; }
     .st-today  { background: #dbeafe; color: #1d4ed8; }
     .st-future { background: #dcfce7; color: #15803d; }
@@ -284,55 +628,171 @@
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
 
-    .quick-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
     .list-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px;
-      border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); margin-bottom: 10px; flex-wrap: wrap;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .list-item.unread { border-left: 4px solid var(--primary); background: #f8fbff; }
+    .list-item.unread {
+      border-left: 4px solid var(--primary);
+      background: #f8fbff;
+    }
 
-    .preset-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
     .preset-pill {
-      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border-strong);
-      background: var(--surface-alt); font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
     }
-    .preset-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .preset-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
 
-    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--text); cursor: pointer; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
 
+    .split-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--surface-alt);
+    }
+
+    /* ==================== COLLEAGUE SHIFT CARDS ==================== */
     .my-shift-card {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px;
-      border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: var(--radius-md); background: #fff; margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      background: #fff;
+      margin-bottom: 10px;
     }
-    .my-shift-card.is-today { border-left-color: var(--wa); background: #f0fdf4; }
-    .my-shift-card.is-override { border-left-color: var(--warn); background: #fffbeb; }
+    .my-shift-card.is-today {
+      border-left-color: var(--wa);
+      background: #f0fdf4;
+    }
+    .my-shift-card.is-override {
+      border-left-color: var(--warn);
+      background: #fffbeb;
+    }
 
     /* ==================== MODALS & TOAST ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 60; background: rgba(15, 23, 42, 0.55);
-      display: flex; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
     .modal-box {
-      width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
-      background: #fff; border-radius: 20px; box-shadow: var(--shadow-lg); padding: 20px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px;
     }
-    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
     .modal-close {
-      border: none; background: var(--bg); color: var(--text-muted); width: 32px; height: 32px;
-      border-radius: 50%; cursor: pointer; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+      border: none;
+      background: var(--bg);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
 
     .toast-wrap {
-      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 80;
-      display: flex; flex-direction: column; gap: 8px; width: min(92vw, 380px); pointer-events: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 380px);
+      pointer-events: none;
     }
     .toast {
-      background: #0f172a; color: #fff; padding: 11px 14px; border-radius: 12px;
-      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-md); text-align: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      text-align: center;
     }
     .toast.success { background: #15803d; }
     .toast.error   { background: #b91c1c; }
@@ -349,7 +809,7 @@
       <div class="login-header">
         <div class="login-logo" aria-hidden="true">&#128197;</div>
         <h1>Turni Reparto</h1>
-        <p>Accesso privato senza email &bull; Pianificazione settimanale e notifiche</p>
+        <p>Accesso privato senza email &bull; Orari e notifiche</p>
       </div>
       <div class="login-body">
         <div class="segmented" role="tablist">
@@ -441,7 +901,7 @@
             </div>
           </div>
           <div class="muted" style="margin-top:8px;">
-            Modello settimanale (<code>weekBase</code>) + eccezioni su data (<code>overrides</code>). Le celle con bordo ambra sono modifiche manuali o weekend e restano protette salvo scelta esplicita.
+            Modello settimanale (<code>weekBase</code>) + eccezioni su data (<code>overrides</code>). Le celle con bordo ambra restano protette salvo scelta esplicita.
           </div>
         </div>
 
@@ -493,6 +953,7 @@
             </div>
           </form>
         </div>
+
         <div class="card">
           <div class="card-header">
             <h2 class="card-title">Elenco colleghi</h2>
@@ -523,6 +984,7 @@
               <button type="submit" class="btn btn-dark">Aggiorna password</button>
             </form>
           </div>
+
           <div class="card">
             <h2 class="card-title" style="margin-bottom:10px;">Orari predefiniti (Preset)</h2>
             <form id="form-presets" class="form-stack">
@@ -549,7 +1011,7 @@
         <div class="card">
           <h2 class="card-title" style="margin-bottom:6px;">Notifiche Push (OneSignal) &amp; Database Cloud (Firebase)</h2>
           <p class="muted" style="margin-top:0; margin-bottom:14px;">
-            L'SDK OneSignal v16 è attivo nell'intestazione con App ID <code>67057e31-9741-4d38-b7fb-fa6597e088ff</code>. Puoi configurare qui la REST API Key per l'invio push automatico o un override di App ID.
+            SDK OneSignal v16 attivo nell'intestazione con App ID <code>67057e31-9741-4d38-b7fb-fa6597e088ff</code>.
           </p>
           <form id="form-integrations" class="form-stack">
             <div class="grid-2">
@@ -588,11 +1050,12 @@
     </nav>
 
     <main class="container-narrow">
-      <div class="card alert-info" style="margin-bottom:16px;">
+      <!-- Banner Push OneSignal (si colora di verde quando attivo/iscritto) -->
+      <div id="push-status-banner" class="card alert-info" style="margin-bottom:16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
           <div>
-            <strong style="font-size:13.5px;">Notifiche sul telefono</strong>
-            <div style="font-size:12px; margin-top:2px;">
+            <strong id="push-status-title" style="font-size:13.5px;">Notifiche sul telefono</strong>
+            <div id="push-status-desc" style="font-size:12px; margin-top:2px;">
               Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi alla schermata Home</em>, poi apri l'icona e attiva le notifiche.
             </div>
           </div>
@@ -647,7 +1110,7 @@
     </main>
   </section>
 
-  <!-- ==================== MODAL: MODIFICA / ECCEZIONE SINGOLO GIORNO ==================== -->
+  <!-- ==================== MODAL: MODIFICA / ECCEZIONE TURNO ==================== -->
   <div id="shift-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sm-title">
     <div class="modal-box">
       <div class="modal-head">
@@ -663,12 +1126,21 @@
       <form id="form-shift" class="form-stack">
         <div class="field">
           <label for="sm-label">Etichetta / Tipo turno</label>
-          <input id="sm-label" class="input" type="text" required placeholder="es. Mattina, Personalizzato, Riposo" />
+          <input id="sm-label" class="input" type="text" required placeholder="es. Mattina, Spezzato, Riposo" />
         </div>
         <div class="grid-2">
           <div class="field"><label for="sm-start">Ora inizio</label><input id="sm-start" class="input" type="time" /></div>
           <div class="field"><label for="sm-end">Ora fine</label><input id="sm-end" class="input" type="time" /></div>
         </div>
+
+        <div id="sm-split-wrap" class="split-box hidden">
+          <div class="muted" style="font-weight:700; margin-bottom:8px;">Seconda fascia (turno spezzato)</div>
+          <div class="grid-2">
+            <div class="field"><label for="sm-start2">Ora inizio 2</label><input id="sm-start2" class="input" type="time" /></div>
+            <div class="field"><label for="sm-end2">Ora fine 2</label><input id="sm-end2" class="input" type="time" /></div>
+          </div>
+        </div>
+
         <div class="field">
           <label for="sm-notes">Note (opzionale)</label>
           <textarea id="sm-notes" class="textarea" rows="2" placeholder="es. Cambio concordato, copertura weekend..."></textarea>
@@ -722,6 +1194,13 @@
           <div class="field"><label for="pw-start">Ora inizio</label><input id="pw-start" class="input" type="time" /></div>
           <div class="field"><label for="pw-end">Ora fine</label><input id="pw-end" class="input" type="time" /></div>
         </div>
+        <div id="pw-split-wrap" class="split-box hidden">
+          <div class="muted" style="font-weight:700; margin-bottom:8px;">Seconda fascia (turno spezzato)</div>
+          <div class="grid-2">
+            <div class="field"><label for="pw-start2">Ora inizio 2</label><input id="pw-start2" class="input" type="time" /></div>
+            <div class="field"><label for="pw-end2">Ora fine 2</label><input id="pw-end2" class="input" type="time" /></div>
+          </div>
+        </div>
         <label class="checkbox-row">
           <input type="checkbox" id="pw-preserve-overrides" checked />
           <span>Non sovrascrivere le eccezioni manuali (<code>override</code>) già presenti</span>
@@ -757,12 +1236,12 @@
     (function () {
       'use strict';
 
-      const LS_STATE = 'turni_reparto_v4_state';
+      const LS_STATE = 'turni_reparto_v5_state';
       const LS_CONFIG = 'turni_reparto_v3_config';
       const DEFAULT_ONESIGNAL_APP_ID = '67057e31-9741-4d38-b7fb-fa6597e088ff';
 
       const PRESET_NAMES = [
-        'Mattina', 'Pomeriggio', 'Sera', 'Personalizzato',
+        'Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato',
         'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'
       ];
       const NO_HOURS_PRESETS = ['Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge 104'];
@@ -772,8 +1251,9 @@
 
       let state = {
         colleagues: [],
-        weekBase: {},          // weekBase[weekKey][colleagueId] = [ { type, label, start, end, notes } x 7 ]
-        overrides: {},         // overrides[isoDate][colleagueId] = { type, label, start, end, notes, manual, weekend }
+        shifts: [],
+        weekBase: {},
+        overrides: {},
         lastNotifiedSnapshot: { weekBase: {}, overrides: {} },
         notifications: []
       };
@@ -856,12 +1336,12 @@
       }
       function typeClass(type) {
         const clean = String(type || 'Personalizzato').replace(/\s+/g, '');
-        const allowed = ['Mattina', 'Pomeriggio', 'Sera', 'Personalizzato', 'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge104'];
+        const allowed = ['Mattina', 'Pomeriggio', 'Sera', 'Spezzato', 'Personalizzato', 'Riposo', 'Ferie', 'Malattia', 'Permesso', 'Legge104'];
         return allowed.includes(clean) ? 't-' + clean : 't-Personalizzato';
       }
 
-      // -------------------- MODELLO SETTIMANALE & OVERRIDE --------------------
-      function makeShiftObj(type, label, start, end, notes) {
+      // -------------------- SHIFT & OVERRIDE HELPERS --------------------
+      function makeShiftObj(type, label, start, end, notes, start2, end2) {
         const isNoHours = NO_HOURS_PRESETS.includes(type);
         const preset = config.presetHours[type] || { start: '', end: '' };
         return {
@@ -869,8 +1349,17 @@
           label: label || type || 'Mattina',
           start: start !== undefined ? start : (isNoHours ? '' : (preset.start || '')),
           end: end !== undefined ? end : (isNoHours ? '' : (preset.end || '')),
+          start2: start2 || '',
+          end2: end2 || '',
           notes: notes || ''
         };
+      }
+
+      function formatShiftHours(sh) {
+        const first = (sh.start || sh.end) ? ((sh.start || '--:--') + '–' + (sh.end || '--:--')) : '';
+        const second = (sh.start2 || sh.end2) ? ((sh.start2 || '--:--') + '–' + (sh.end2 || '--:--')) : '';
+        if (first && second) return first + ' / ' + second;
+        return first || second || '';
       }
 
       function ensureWeekBase(weekKey, source = state) {
@@ -878,13 +1367,13 @@
         source.colleagues.forEach((c) => {
           if (!Array.isArray(source.weekBase[weekKey][c.id]) || source.weekBase[weekKey][c.id].length !== 7) {
             source.weekBase[weekKey][c.id] = [
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, ''),
-              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '')
+              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', config.presetHours.Mattina.start, config.presetHours.Mattina.end, '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
             ];
           }
         });
@@ -895,18 +1384,54 @@
         const ov = dayOv && dayOv[colleagueId];
         if (ov && ov.manual) {
           return {
-            shift: makeShiftObj(ov.type, ov.label, ov.start, ov.end, ov.notes),
+            shift: makeShiftObj(ov.type, ov.label, ov.start, ov.end, ov.notes, ov.start2, ov.end2),
             isOverride: true,
             isWeekend: dayIndex >= 5
           };
         }
         const baseArr = (source.weekBase && source.weekBase[weekKey] && source.weekBase[weekKey][colleagueId]) || [];
-        const base = baseArr[dayIndex] || makeShiftObj('Riposo', 'Riposo', '', '', '');
+        const base = baseArr[dayIndex] || makeShiftObj('Riposo', 'Riposo', '', '', '', '', '');
         return {
-          shift: makeShiftObj(base.type, base.label, base.start, base.end, base.notes),
+          shift: makeShiftObj(base.type, base.label, base.start, base.end, base.notes, base.start2, base.end2),
           isOverride: false,
           isWeekend: dayIndex >= 5
         };
+      }
+
+      function syncMaterializedShifts() {
+        const list = [];
+        const weekKeys = new Set(Object.keys(state.weekBase));
+        weekKeys.add(getWeekKey(adminWeekStart));
+        weekKeys.forEach((wk) => {
+          const match = /^(\d{4})-W(\d{2})$/.exec(wk);
+          if (!match) return;
+          const jan4 = new Date(Date.UTC(Number(match[1]), 0, 4));
+          const jan4Day = jan4.getUTCDay() || 7;
+          const monUtc = new Date(jan4);
+          monUtc.setUTCDate(jan4.getUTCDate() - (jan4Day - 1) + (Number(match[2]) - 1) * 7);
+          const mon = new Date(monUtc.getUTCFullYear(), monUtc.getUTCMonth(), monUtc.getUTCDate());
+          for (let i = 0; i < 7; i++) {
+            const iso = toISO(addDays(mon, i));
+            state.colleagues.forEach((col) => {
+              const eff = getEffectiveShift(wk, i, iso, col.id, state);
+              list.push({
+                id: wk + '_' + iso + '_' + col.id,
+                colleagueId: col.id,
+                date: iso,
+                dayIndex: i,
+                isOverride: eff.isOverride,
+                type: eff.shift.type,
+                label: eff.shift.label,
+                start: eff.shift.start,
+                end: eff.shift.end,
+                start2: eff.shift.start2,
+                end2: eff.shift.end2,
+                notes: eff.shift.notes
+              });
+            });
+          }
+        });
+        state.shifts = list;
       }
 
       function seedDemoData() {
@@ -917,29 +1442,29 @@
         const weekBase = {
           [wk]: {
             [c1.id]: [
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Apertura reparto'),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', ''),
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', ''),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', ''),
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '')
+              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Apertura reparto', '', ''),
+              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
+              makeShiftObj('Spezzato', 'Spezzato', '07:30', '12:00', 'Rientro cassa', '16:00', '20:00'),
+              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
             ],
             [c2.id]: [
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', ''),
-              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Cassa 1'),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', ''),
-              makeShiftObj('Sera', 'Sera', '20:00', '23:30', ''),
-              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', ''),
-              makeShiftObj('Riposo', 'Riposo', '', '', '')
+              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
+              makeShiftObj('Mattina', 'Mattina', '07:00', '13:30', 'Cassa 1', '', ''),
+              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
+              makeShiftObj('Sera', 'Sera', '20:00', '23:30', '', '', ''),
+              makeShiftObj('Pomeriggio', 'Pomeriggio', '13:30', '20:00', '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', ''),
+              makeShiftObj('Riposo', 'Riposo', '', '', '', '', '')
             ]
           }
         };
         const sunIso = toISO(addDays(mon, 6));
         const overrides = {
           [sunIso]: {
-            [c1.id]: Object.assign(makeShiftObj('Personalizzato', 'Inventario', '08:00', '13:00', 'Weekend congelato'), { manual: true, weekend: true })
+            [c1.id]: Object.assign(makeShiftObj('Personalizzato', 'Inventario', '08:00', '13:00', 'Weekend congelato', '', ''), { manual: true, weekend: true })
           }
         };
         const notifications = [
@@ -954,6 +1479,7 @@
         ];
         return {
           colleagues: [c1, c2],
+          shifts: [],
           weekBase,
           overrides,
           lastNotifiedSnapshot: { weekBase: cloneObj(weekBase), overrides: cloneObj(overrides) },
@@ -980,21 +1506,27 @@
             const p = JSON.parse(rawState);
             if (p && Array.isArray(p.colleagues) && p.colleagues.length > 0) {
               state.colleagues = p.colleagues;
+              state.shifts = Array.isArray(p.shifts) ? p.shifts : [];
               state.weekBase = p.weekBase && typeof p.weekBase === 'object' ? p.weekBase : {};
               state.overrides = p.overrides && typeof p.overrides === 'object' ? p.overrides : {};
               state.lastNotifiedSnapshot = p.lastNotifiedSnapshot && typeof p.lastNotifiedSnapshot === 'object'
                 ? p.lastNotifiedSnapshot
                 : { weekBase: cloneObj(state.weekBase), overrides: cloneObj(state.overrides) };
               state.notifications = Array.isArray(p.notifications) ? p.notifications : [];
+              syncMaterializedShifts();
               return;
             }
           } catch (e) { /* seed */ }
         }
         state = seedDemoData();
+        syncMaterializedShifts();
         saveState();
       }
 
-      function saveState() { safeSetLS(LS_STATE, JSON.stringify(state)); }
+      function saveState() {
+        syncMaterializedShifts();
+        safeSetLS(LS_STATE, JSON.stringify(state));
+      }
       function saveConfig() { safeSetLS(LS_CONFIG, JSON.stringify(config)); }
 
       // -------------------- TOAST & SYNC --------------------
@@ -1017,6 +1549,50 @@
         });
       }
 
+      // -------------------- PUSH STATUS BANNER (VERDE QUANDO ATTIVO) --------------------
+      async function refreshPushBanner() {
+        const banner = document.getElementById('push-status-banner');
+        const title = document.getElementById('push-status-title');
+        const desc = document.getElementById('push-status-desc');
+        const btn = document.getElementById('btn-enable-push');
+        if (!banner || !title || !desc || !btn) return;
+
+        let isGranted = ('Notification' in window && Notification.permission === 'granted');
+        let isSubscribed = false;
+
+        try {
+          if (window.OneSignal && window.OneSignal.User && window.OneSignal.User.PushSubscription) {
+            isSubscribed = Boolean(window.OneSignal.User.PushSubscription.optedIn);
+          }
+        } catch (e) { /* ignore */ }
+
+        if (isGranted || isSubscribed) {
+          banner.className = 'card alert-wa';
+          title.textContent = 'Notifiche attive sul telefono';
+          desc.textContent = 'Dispositivo collegato per ricevere gli avvisi dei turni.';
+          btn.className = 'btn btn-wa btn-sm';
+          btn.textContent = 'Notifiche attive';
+        } else {
+          banner.className = 'card alert-info';
+          title.textContent = 'Notifiche sul telefono';
+          desc.innerHTML = 'Su <strong>Android</strong> tocca il pulsante qui accanto. Su <strong>iPhone (Safari)</strong> prima premi <em>Condividi &rarr; Aggiungi alla schermata Home</em>, poi apri l\'icona e attiva le notifiche.';
+          btn.className = 'btn btn-primary btn-sm';
+          btn.textContent = 'Attiva notifiche sul telefono';
+        }
+      }
+
+      function loginOneSignalUser(username) {
+        try {
+          window.OneSignalDeferred = window.OneSignalDeferred || [];
+          window.OneSignalDeferred.push(async function(OneSignal) {
+            if (OneSignal && typeof OneSignal.login === 'function') {
+              await OneSignal.login(username);
+            }
+            refreshPushBanner();
+          });
+        } catch (e) { /* silenzioso */ }
+      }
+
       // -------------------- DELTA & NOTIFICHE ANTI-SPAM --------------------
       function computeWeekDeltaByColleague(weekMonday) {
         const wk = getWeekKey(weekMonday);
@@ -1035,6 +1611,8 @@
               before.shift.label === after.shift.label &&
               before.shift.start === after.shift.start &&
               before.shift.end === after.shift.end &&
+              before.shift.start2 === after.shift.start2 &&
+              before.shift.end2 === after.shift.end2 &&
               before.shift.notes === after.shift.notes &&
               before.isOverride === after.isOverride;
             if (!same) {
@@ -1048,30 +1626,26 @@
               });
             }
           }
-          if (changes.length > 0) {
-            result[col.id] = { colleague: col, changes };
-          }
+          if (changes.length > 0) result[col.id] = { colleague: col, changes };
         });
         return result;
       }
 
-      function formatShiftLine(sh) {
-        const h = (sh.start || sh.end) ? (' (' + (sh.start || '--:--') + '-' + (sh.end || '--:--') + ')') : '';
-        return (sh.label || sh.type) + h;
-      }
-
-      function buildSingleDayMessage(col, iso, afterShift, isOverride) {
-        const tag = isOverride ? ' [Eccezione]' : '';
-        const note = afterShift.notes ? '\nNote: ' + afterShift.notes : '';
-        return 'Ciao ' + col.name + ', turno aggiornato' + tag + ':\n' +
-          formatDateIT(iso) + ' -> ' + formatShiftLine(afterShift) + note;
+      function formatShiftMessage(colName, shift, actionLabel) {
+        const hours = formatShiftHours(shift);
+        const hText = hours ? ' (' + hours + ')' : '';
+        const note = shift.notes ? '\nNote: ' + shift.notes : '';
+        return 'Ciao ' + colName + ', ' + actionLabel + ':\n' +
+          formatDateIT(shift.date || shift.iso) + '\n' +
+          (shift.label || shift.type) + hText + note;
       }
 
       function buildWeeklySummaryMessage(col, weekMonday, changes) {
         const wk = getWeekKey(weekMonday);
         const lines = changes.map((ch) => {
           const tag = ch.isOverride ? ' [Override]' : (ch.isWeekend ? ' [Weekend]' : '');
-          return '• ' + DAYS_SHORT[ch.dayIndex] + ' ' + ch.iso.slice(5) + tag + ': ' + formatShiftLine(ch.after);
+          const h = formatShiftHours(ch.after);
+          return '• ' + DAYS_SHORT[ch.dayIndex] + ' ' + ch.iso.slice(5) + tag + ': ' + (ch.after.label || ch.after.type) + (h ? ' (' + h + ')' : '');
         });
         return 'Ciao ' + col.name + ', riepilogo turni ' + wk + ' (' + formatWeekLabel(weekMonday) + '):\n' + lines.join('\n');
       }
@@ -1161,7 +1735,7 @@
         const head = document.getElementById('admin-grid-head');
         const body = document.getElementById('admin-grid-body');
 
-        let headHtml = '<tr><th style="text-align:left; min-width:150px;">Collega</th>';
+        let headHtml = '<tr><th style="text-align:left; min-width:140px;">Collega</th>';
         for (let i = 0; i < 7; i++) {
           const d = addDays(adminWeekStart, i);
           const iso = toISO(d);
@@ -1183,8 +1757,8 @@
             const iso = toISO(addDays(adminWeekStart, i));
             const eff = getEffectiveShift(wk, i, iso, col.id, state);
             const sh = eff.shift;
-            const hours = (sh.start || sh.end) ? (esc(sh.start || '--:--') + '–' + esc(sh.end || '--:--')) : 'Nessun orario';
-            const waUrl = buildWhatsAppUrl(col.phone, buildSingleDayMessage(col, iso, sh, eff.isOverride));
+            const hours = formatShiftHours(sh);
+            const waUrl = buildWhatsAppUrl(col.phone, formatShiftMessage(col.name, Object.assign({}, sh, { date: iso }), eff.isOverride ? 'eccezione turno' : 'promemoria turno'));
             const tdCls = i >= 5 ? 'weekend-col' : '';
             bodyHtml += '<td class="' + tdCls + '">' +
               '<div class="grid-cell ' + (eff.isOverride ? 'is-override' : '') + '" data-col="' + esc(col.id) + '" data-date="' + iso + '" data-idx="' + i + '">' +
@@ -1192,7 +1766,7 @@
                   '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span>' +
                   (eff.isOverride ? '<span class="override-badge">Modificato</span>' : '') +
                 '</div>' +
-                '<span class="shift-hours">' + hours + '</span>' +
+                (hours ? '<span class="shift-hours">' + esc(hours) + '</span>' : '') +
                 (sh.notes ? '<span class="shift-note" title="' + esc(sh.notes) + '">' + esc(sh.notes) + '</span>' : '') +
                 '<a class="cell-wa-link" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer" data-stop="1">WhatsApp</a>' +
               '</div></td>';
@@ -1209,7 +1783,24 @@
         });
       }
 
-      // -------------------- MODAL SINGOLO GIORNO / OVERRIDE --------------------
+      // -------------------- MODAL TURNO & SPEZZATO --------------------
+      function toggleSplitFields(wrapId, start2Id, end2Id, show, presetDefault) {
+        const wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+        wrap.classList.toggle('hidden', !show);
+        if (show) {
+          const s2 = document.getElementById(start2Id);
+          const e2 = document.getElementById(end2Id);
+          if (presetDefault) {
+            if (!s2.value) s2.value = '16:00';
+            if (!e2.value) e2.value = '20:00';
+          }
+        } else {
+          document.getElementById(start2Id).value = '';
+          document.getElementById(end2Id).value = '';
+        }
+      }
+
       function renderPresetPills(containerId, activeType, onPick) {
         const wrap = document.getElementById(containerId);
         wrap.innerHTML = PRESET_NAMES.map((name) =>
@@ -1233,23 +1824,35 @@
         document.getElementById('sm-label').value = eff.shift.label || eff.shift.type || '';
         document.getElementById('sm-start').value = eff.shift.start || '';
         document.getElementById('sm-end').value = eff.shift.end || '';
+        document.getElementById('sm-start2').value = eff.shift.start2 || '';
+        document.getElementById('sm-end2').value = eff.shift.end2 || '';
         document.getElementById('sm-notes').value = eff.shift.notes || '';
         document.getElementById('sm-manual-override').checked = eff.isOverride || dayIndex >= 5;
         document.getElementById('sm-reset-override').classList.toggle('hidden', !eff.isOverride);
 
-        renderPresetPills('sm-presets', selectedPresetType, (p) => {
+        const isSplit = selectedPresetType === 'Spezzato' || Boolean(eff.shift.start2 || eff.shift.end2);
+        toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', isSplit, false);
+
+        const onPick = (p) => {
           selectedPresetType = p;
           document.getElementById('sm-label').value = p;
-          if (config.presetHours[p]) {
-            document.getElementById('sm-start').value = config.presetHours[p].start || '';
-            document.getElementById('sm-end').value = config.presetHours[p].end || '';
-          } else if (NO_HOURS_PRESETS.includes(p)) {
-            document.getElementById('sm-start').value = '';
-            document.getElementById('sm-end').value = '';
+          if (p === 'Spezzato') {
+            if (!document.getElementById('sm-start').value) document.getElementById('sm-start').value = '07:30';
+            if (!document.getElementById('sm-end').value) document.getElementById('sm-end').value = '12:00';
+            toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', true, true);
+          } else {
+            toggleSplitFields('sm-split-wrap', 'sm-start2', 'sm-end2', false, false);
+            if (config.presetHours[p]) {
+              document.getElementById('sm-start').value = config.presetHours[p].start || '';
+              document.getElementById('sm-end').value = config.presetHours[p].end || '';
+            } else if (NO_HOURS_PRESETS.includes(p)) {
+              document.getElementById('sm-start').value = '';
+              document.getElementById('sm-end').value = '';
+            }
           }
-          renderPresetPills('sm-presets', selectedPresetType, arguments.callee);
-        });
-
+          renderPresetPills('sm-presets', selectedPresetType, onPick);
+        };
+        renderPresetPills('sm-presets', selectedPresetType, onPick);
         document.getElementById('shift-modal').classList.remove('hidden');
       }
 
@@ -1258,7 +1861,6 @@
         editingShiftCtx = null;
       }
 
-      // -------------------- MODAL PIANIFICA SETTIMANA --------------------
       function openPlanWeekModal() {
         const wk = getWeekKey(adminWeekStart);
         document.getElementById('pw-subtitle').textContent = 'Settimana ' + wk + ' (' + formatWeekLabel(adminWeekStart) + ')';
@@ -1269,17 +1871,27 @@
         document.getElementById('pw-label').value = 'Mattina';
         document.getElementById('pw-start').value = config.presetHours.Mattina.start || '07:00';
         document.getElementById('pw-end').value = config.presetHours.Mattina.end || '13:30';
+        document.getElementById('pw-start2').value = '';
+        document.getElementById('pw-end2').value = '';
         document.getElementById('pw-preserve-overrides').checked = true;
+        toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', false, false);
 
         const onPick = (p) => {
           planPresetType = p;
           document.getElementById('pw-label').value = p;
-          if (config.presetHours[p]) {
-            document.getElementById('pw-start').value = config.presetHours[p].start || '';
-            document.getElementById('pw-end').value = config.presetHours[p].end || '';
-          } else if (NO_HOURS_PRESETS.includes(p)) {
-            document.getElementById('pw-start').value = '';
-            document.getElementById('pw-end').value = '';
+          if (p === 'Spezzato') {
+            if (!document.getElementById('pw-start').value) document.getElementById('pw-start').value = '07:30';
+            if (!document.getElementById('pw-end').value) document.getElementById('pw-end').value = '12:00';
+            toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', true, true);
+          } else {
+            toggleSplitFields('pw-split-wrap', 'pw-start2', 'pw-end2', false, false);
+            if (config.presetHours[p]) {
+              document.getElementById('pw-start').value = config.presetHours[p].start || '';
+              document.getElementById('pw-end').value = config.presetHours[p].end || '';
+            } else if (NO_HOURS_PRESETS.includes(p)) {
+              document.getElementById('pw-start').value = '';
+              document.getElementById('pw-end').value = '';
+            }
           }
           renderPresetPills('pw-presets', planPresetType, onPick);
         };
@@ -1287,7 +1899,7 @@
         document.getElementById('plan-week-modal').classList.remove('hidden');
       }
 
-      // -------------------- RENDER SEZIONI SECONDARIE --------------------
+      // -------------------- RENDER RICERCA, COLLEGHI, NOTIFICHE --------------------
       function populateAdminSearchSelect() {
         const sel = document.getElementById('adm-s-colleague');
         const cur = sel.value;
@@ -1305,48 +1917,14 @@
         document.getElementById(prefix + '-s-to').value = toISO(last);
       }
 
-      function collectAllMaterializedShifts() {
-        const rows = [];
-        const weekKeys = new Set(Object.keys(state.weekBase));
-        weekKeys.add(getWeekKey(adminWeekStart));
-        weekKeys.forEach((wk) => {
-          const match = /^(\d{4})-W(\d{2})$/.exec(wk);
-          if (!match) return;
-          const jan4 = new Date(Date.UTC(Number(match[1]), 0, 4));
-          const jan4Day = jan4.getUTCDay() || 7;
-          const monUtc = new Date(jan4);
-          monUtc.setUTCDate(jan4.getUTCDate() - (jan4Day - 1) + (Number(match[2]) - 1) * 7);
-          const mon = new Date(monUtc.getUTCFullYear(), monUtc.getUTCMonth(), monUtc.getUTCDate());
-          for (let i = 0; i < 7; i++) {
-            const iso = toISO(addDays(mon, i));
-            state.colleagues.forEach((col) => {
-              const eff = getEffectiveShift(wk, i, iso, col.id, state);
-              rows.push({
-                colleagueId: col.id,
-                colleagueName: col.name,
-                phone: col.phone,
-                date: iso,
-                dayIndex: i,
-                isOverride: eff.isOverride,
-                type: eff.shift.type,
-                label: eff.shift.label,
-                start: eff.shift.start,
-                end: eff.shift.end,
-                notes: eff.shift.notes
-              });
-            });
-          }
-        });
-        return rows;
-      }
-
       function renderAdminSearch() {
+        syncMaterializedShifts();
         const exact = document.getElementById('adm-s-exact').value;
         const from = document.getElementById('adm-s-from').value;
         const to = document.getElementById('adm-s-to').value;
         const colFilter = document.getElementById('adm-s-colleague').value;
 
-        let list = collectAllMaterializedShifts();
+        let list = state.shifts.slice();
         if (colFilter) list = list.filter((s) => s.colleagueId === colFilter);
         if (exact) list = list.filter((s) => s.date === exact);
         else {
@@ -1362,9 +1940,10 @@
           return;
         }
         wrap.innerHTML = list.map((s) => {
+          const col = state.colleagues.find((c) => c.id === s.colleagueId) || { name: 'Collega', phone: '' };
           const st = getDayStatus(s.date);
-          const hours = (s.start || s.end) ? (esc(s.start || '--:--') + ' - ' + esc(s.end || '--:--')) : 'Nessun orario';
-          const waUrl = buildWhatsAppUrl(s.phone, buildSingleDayMessage({ name: s.colleagueName }, s.date, s, s.isOverride));
+          const hours = formatShiftHours(s) || 'Nessun orario';
+          const waUrl = buildWhatsAppUrl(col.phone, formatShiftMessage(col.name, s, 'promemoria turno'));
           return '<div class="list-item">' +
             '<div>' +
               '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
@@ -1373,7 +1952,7 @@
                 '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span>' +
                 (s.isOverride ? '<span class="override-badge">Modificato</span>' : '') +
               '</div>' +
-              '<div class="muted"><strong>' + esc(s.colleagueName) + '</strong> &bull; ' + hours + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div>' +
+              '<div class="muted"><strong>' + esc(col.name) + '</strong> &bull; ' + esc(hours) + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div>' +
             '</div>' +
             '<div style="display:flex; gap:6px;">' +
               '<button type="button" class="btn btn-soft btn-sm btn-edit-res" data-col="' + esc(s.colleagueId) + '" data-date="' + esc(s.date) + '" data-idx="' + s.dayIndex + '">Modifica</button>' +
@@ -1465,12 +2044,12 @@
           const eff = getEffectiveShift(wk, i, iso, sessionColleague.id, state);
           const sh = eff.shift;
           const isToday = iso === todayIso;
-          const hours = (sh.start || sh.end) ? (esc(sh.start || '--:--') + ' - ' + esc(sh.end || '--:--')) : 'Intera giornata';
+          const hours = formatShiftHours(sh) || 'Intera giornata';
           html += '<div class="my-shift-card ' + (isToday ? 'is-today ' : '') + (eff.isOverride ? 'is-override' : '') + '">' +
             '<div><strong>' + DAYS_LONG[i] + ' ' + d.getDate() + ' ' + MONTHS_SHORT[d.getMonth()] + '</strong>' +
             (isToday ? ' <span class="status-tag st-today">Oggi</span>' : '') +
             (eff.isOverride ? ' <span class="override-badge">Modificato</span>' : '') +
-            '<div class="muted">' + hours + (sh.notes ? ' &bull; ' + esc(sh.notes) : '') + '</div></div>' +
+            '<div class="muted">' + esc(hours) + (sh.notes ? ' &bull; ' + esc(sh.notes) : '') + '</div></div>' +
             '<span class="shift-chip ' + typeClass(sh.type) + '">' + esc(sh.label || sh.type) + '</span></div>';
         }
         wrap.innerHTML = html;
@@ -1479,10 +2058,11 @@
 
       function renderColSearch() {
         if (!sessionColleague) return;
+        syncMaterializedShifts();
         const exact = document.getElementById('col-s-exact').value;
         const from = document.getElementById('col-s-from').value;
         const to = document.getElementById('col-s-to').value;
-        let list = collectAllMaterializedShifts().filter((s) => s.colleagueId === sessionColleague.id);
+        let list = state.shifts.filter((s) => s.colleagueId === sessionColleague.id);
         if (exact) list = list.filter((s) => s.date === exact);
         else {
           if (from) list = list.filter((s) => s.date >= from);
@@ -1494,10 +2074,10 @@
         if (!list.length) { wrap.innerHTML = '<div class="card" style="text-align:center; color:#64748b;">Nessun turno trovato.</div>'; return; }
         wrap.innerHTML = list.map((s) => {
           const st = getDayStatus(s.date);
-          const hours = (s.start || s.end) ? (esc(s.start || '--:--') + ' - ' + esc(s.end || '--:--')) : 'Intera giornata';
+          const hours = formatShiftHours(s) || 'Intera giornata';
           return '<div class="list-item"><div><strong>' + esc(formatDateIT(s.date)) + '</strong> <span class="status-tag ' + st.cls + '">' + st.text + '</span>' +
             (s.isOverride ? ' <span class="override-badge">Modificato</span>' : '') +
-            '<div class="muted">' + hours + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div></div>' +
+            '<div class="muted">' + esc(hours) + (s.notes ? ' &bull; ' + esc(s.notes) : '') + '</div></div>' +
             '<span class="shift-chip ' + typeClass(s.type) + '">' + esc(s.label || s.type) + '</span></div>';
         }).join('');
       }
@@ -1515,17 +2095,6 @@
           }).join('');
         }
         updateColUnreadBadge();
-      }
-
-      function loginOneSignalUser(username) {
-        try {
-          window.OneSignalDeferred = window.OneSignalDeferred || [];
-          window.OneSignalDeferred.push(async function(OneSignal) {
-            if (OneSignal && typeof OneSignal.login === 'function') {
-              await OneSignal.login(username);
-            }
-          });
-        } catch (e) { /* silenzioso */ }
       }
 
       // -------------------- EVENTI --------------------
@@ -1552,6 +2121,7 @@
           document.getElementById('col-greeting').textContent = 'Ciao, ' + found.name;
           showView('collega');
           switchColTab('shifts');
+          refreshPushBanner();
         });
 
         formAdm.addEventListener('submit', (e) => {
@@ -1597,9 +2167,11 @@
             document.getElementById('pw-label').value.trim() || planPresetType,
             document.getElementById('pw-start').value,
             document.getElementById('pw-end').value,
-            ''
+            '',
+            document.getElementById('pw-start2').value,
+            document.getElementById('pw-end2').value
           );
-          const riposoObj = makeShiftObj('Riposo', 'Riposo', '', '', '');
+          const riposoObj = makeShiftObj('Riposo', 'Riposo', '', '', '', '', '');
 
           const targets = target === '__ALL__' ? state.colleagues : state.colleagues.filter((c) => c.id === target);
           targets.forEach((col) => {
@@ -1610,18 +2182,13 @@
               const hasManual = Boolean(state.overrides[iso] && state.overrides[iso][col.id] && state.overrides[iso][col.id].manual);
 
               if (scope === 'weekend') {
-                if (isWeekend) {
-                  if (!preserveOverrides || !hasManual) {
-                    if (!state.overrides[iso]) state.overrides[iso] = {};
-                    state.overrides[iso][col.id] = Object.assign(cloneObj(shiftObj), { manual: true, weekend: true });
-                  }
+                if (isWeekend && (!preserveOverrides || !hasManual)) {
+                  if (!state.overrides[iso]) state.overrides[iso] = {};
+                  state.overrides[iso][col.id] = Object.assign(cloneObj(shiftObj), { manual: true, weekend: true });
                 }
               } else if (scope === 'weekdays') {
-                if (!isWeekend) {
-                  baseArr[i] = cloneObj(shiftObj);
-                } else if (!preserveOverrides || !hasManual) {
-                  baseArr[i] = cloneObj(riposoObj);
-                }
+                if (!isWeekend) baseArr[i] = cloneObj(shiftObj);
+                else if (!preserveOverrides || !hasManual) baseArr[i] = cloneObj(riposoObj);
               } else {
                 baseArr[i] = cloneObj(shiftObj);
                 if (!preserveOverrides && state.overrides[iso]) delete state.overrides[iso][col.id];
@@ -1656,7 +2223,7 @@
           toast('Weekend ripristinato alla base settimanale', 'success');
         });
 
-        // Salva settimana e invia UNA notifica riepilogativa per collega (solo delta reale)
+        // Salva settimana e invia UNA notifica riepilogativa per collega
         document.getElementById('btn-save-week-notify').addEventListener('click', () => {
           const deltaMap = computeWeekDeltaByColleague(adminWeekStart);
           const entries = Object.values(deltaMap);
@@ -1693,9 +2260,7 @@
             if (!Object.keys(state.overrides[dateStr]).length) delete state.overrides[dateStr];
           }
           const effAfter = getEffectiveShift(weekKey, dayIndex, dateStr, colleagueId, state);
-          if (col) {
-            createNotification(col, buildSingleDayMessage(col, dateStr, effAfter.shift, false));
-          }
+          if (col) createNotification(col, formatShiftMessage(col.name, Object.assign({}, effAfter.shift, { date: dateStr }), 'turno ripristinato a base'));
           saveState();
           closeShiftModal();
           renderAdminGrid();
@@ -1714,7 +2279,9 @@
             document.getElementById('sm-label').value.trim() || selectedPresetType,
             document.getElementById('sm-start').value,
             document.getElementById('sm-end').value,
-            document.getElementById('sm-notes').value.trim()
+            document.getElementById('sm-notes').value.trim(),
+            document.getElementById('sm-start2').value,
+            document.getElementById('sm-end2').value
           );
           const asManual = document.getElementById('sm-manual-override').checked;
 
@@ -1730,7 +2297,7 @@
             }
           }
 
-          const msg = buildSingleDayMessage(col, dateStr, sh, asManual);
+          const msg = formatShiftMessage(col.name, Object.assign({}, sh, { date: dateStr }), asManual ? 'eccezione turno salvata' : 'turno aggiornato');
           createNotification(col, msg);
           saveState();
           closeShiftModal();
@@ -1802,16 +2369,16 @@
           window.OneSignalDeferred = window.OneSignalDeferred || [];
           window.OneSignalDeferred.push(async function(OneSignal) {
             try {
+              if (sessionColleague && typeof OneSignal.login === 'function') {
+                await OneSignal.login(sessionColleague.username);
+              }
               if (OneSignal && OneSignal.Slidedown && typeof OneSignal.Slidedown.promptPush === 'function') {
                 await OneSignal.Slidedown.promptPush();
-                return;
+              } else if ('Notification' in window && Notification.requestPermission) {
+                await Notification.requestPermission();
               }
             } catch (e) { /* fallback */ }
-            if ('Notification' in window && Notification.requestPermission) {
-              Notification.requestPermission().then((perm) => {
-                toast(perm === 'granted' ? 'Notifiche attivate sul dispositivo!' : 'Permesso non concesso.', perm === 'granted' ? 'success' : 'error');
-              });
-            }
+            refreshPushBanner();
           });
         });
 
@@ -1846,6 +2413,7 @@
         loadAll();
         updateSyncBadges('Locale', false);
         bindEvents();
+        refreshPushBanner();
         showView('login');
       });
     })();
